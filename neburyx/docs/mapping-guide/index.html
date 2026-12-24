@@ -1,0 +1,4508 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+      
+      
+      
+        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/mapping-guide/">
+      
+      
+        <link rel="prev" href="../using-neburyx/">
+      
+      
+        <link rel="next" href="../filtered-expansion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Mapping guide - Neburyx documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mapping-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Neburyx documentation" class="md-header__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neburyx documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Mapping guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neburyx documentation" class="md-nav__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neburyx documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try-with-demo-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install without cloning, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-seed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo data, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-locally/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neburyx user guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-neburyx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-mapping-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a mapping is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-minimal-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A minimal mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-yaml-is-accepted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What YAML is accepted
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-ai-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The ai section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-auth-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The auth section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-server-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The server section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-entity-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An entity type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screening-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screening roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-relationship-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A relationship type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-for-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles for analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derived-relationships-and-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derived relationships and presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#built-in-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#style-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Style rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-budgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The budgets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The budgets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-most-one-read-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The most one read returns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The most one read returns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identifiers-have-a-fixed-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identifiers have a fixed cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drafting-a-mapping-with-neburyx-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drafting a mapping with neburyx init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reloading-the-mapping-while-you-edit-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reloading the mapping while you edit it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking a mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read-only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-reason" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The reason
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-degree-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The degree counts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-mapping-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The mapping checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A worked example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-investigations-when-a-mapping-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved investigations when a mapping changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to go next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtered-expansion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered expansion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layouts and physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pattern definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aml-typologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AML typologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch the AI features on
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watchlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watchlists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-lookup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-rebind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A source pointed at another database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source state with several API copies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-timeout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query timeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cancellation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuzz-suite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input fuzz suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/supernode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supernode benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ranked-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking the neighbors of a supernode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ai-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/audit-durable-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durable audit of a read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kit-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kit artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unused-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding unused code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working on the documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All pages, with a line on each
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-mapping-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a mapping is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-minimal-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A minimal mapping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-yaml-is-accepted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What YAML is accepted
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-ai-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The ai section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-auth-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The auth section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-server-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The server section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-entity-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An entity type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#screening-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Screening roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-relationship-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A relationship type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-for-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles for analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derived-relationships-and-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derived relationships and presets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#built-in-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#style-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Style rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-budgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The budgets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The budgets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-most-one-read-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The most one read returns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The most one read returns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identifiers-have-a-fixed-cap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identifiers have a fixed cap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drafting-a-mapping-with-neburyx-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drafting a mapping with neburyx init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reloading-the-mapping-while-you-edit-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reloading the mapping while you edit it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking a mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read-only
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-reason" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The reason
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-degree-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The degree counts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-mapping-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The mapping checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A worked example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-investigations-when-a-mapping-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved investigations when a mapping changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to go next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mapping-guide">Mapping guide<a class="headerlink" href="#mapping-guide" title="Permanent link">&para;</a></h1>
+<p>A <strong>mapping</strong> tells Neburyx what your Neo4j graph means: which labels are entity types, which relationship types connect them, which property identifies each record, and which properties may be searched, filtered, shown or masked. This guide takes you from an empty file to a mapping that passes <code>test-source</code>.</p>
+<p>Every YAML example in this guide is a complete mapping file, and a test loads each one with the product's own loader, so the examples stay true.</p>
+<h2 id="what-a-mapping-is">What a mapping is<a class="headerlink" href="#what-a-mapping-is" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A mapping is one YAML file. It holds a list of <strong>sources</strong>. A source is one Neo4j database. A <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">domain pack</a> holds one source per file; investigations never combine sources.</li>
+<li>Neburyx reads <strong>only the properties the mapping names</strong>. The mapping is also the projection list: a property that is not mapped is never read and never shown.</li>
+<li>The file holds names, not queries. Neburyx reads the database through its built-in templates and through the read-only, parameterized queries the operator writes in the <code>intents.json</code> of the <a href="../ai-preview/#the-ask-folder">Ask folder</a>; both run through the gate, with values only as parameters. No query typed in the app and no query written by a model reaches the database.</li>
+<li>The path of the file is given by the environment variable <code>NEBURYX_CONFIG</code>. The credentials are named by environment variable (<code>auth</code>), never written in the file.</li>
+<li>Give Neburyx a login that can only read. <code>test-source</code> (below) checks it. The test needs the application's audit store too: every read of a source is stored in the audit log before it is answered, so <code>test-source</code> stops with a failure when the store cannot take a write.</li>
+</ul>
+<h2 id="a-minimal-mapping">A minimal mapping<a class="headerlink" href="#a-minimal-mapping" title="Permanent link">&para;</a></h2>
+<p>Only an entity type's <code>type</code>, <code>label</code> and <code>stable_id</code> are required. Everything else has a default.</p>
+<pre><code class="language-yaml">sources:
+  - id: my-graph
+    uri: &quot;neo4j+s://graph.example.test:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: GRAPH_USER, password_env: GRAPH_PASSWORD }
+    entities:
+      - type: customer
+        label: Customer
+        stable_id: customerId
+</code></pre>
+<ul>
+<li><code>type</code> is the name Neburyx uses for the entity type; <code>label</code> is the label the nodes carry in your graph.</li>
+<li><code>stable_id</code> is the property that identifies a record, and it must be unique (see <a href="#the-mapping-checks">the mapping checks</a>).</li>
+<li><code>uri</code> has the scheme <code>neo4j</code>, <code>neo4j+s</code>, <code>neo4j+ssc</code>, <code>bolt</code>, <code>bolt+s</code> or <code>bolt+ssc</code>, a host, and no credentials in it.</li>
+<li><code>id</code> is the name you give the source. Letters, digits, dots, underscores and hyphens; at most 64 characters.</li>
+</ul>
+<p>A mapping may name a relationship type between two entity types:</p>
+<pre><code class="language-yaml">sources:
+  - id: my-graph
+    uri: &quot;neo4j+s://graph.example.test:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: GRAPH_USER, password_env: GRAPH_PASSWORD }
+    entities:
+      - type: customer
+        label: Customer
+        stable_id: customerId
+      - type: account
+        label: Account
+        stable_id: accountId
+    relationships:
+      - type: HOLDS_ACCOUNT
+        from: customer
+        to: account
+</code></pre>
+<h2 id="what-yaml-is-accepted">What YAML is accepted<a class="headerlink" href="#what-yaml-is-accepted" title="Permanent link">&para;</a></h2>
+<p>A mapping file is a strict subset of YAML 1.2: block or flow mappings, sequences and scalars; plain, single-quoted and double-quoted strings; and comments. The product refuses everything else, with the line and column and never the value: any <code>%YAML</code> directive other than 1.2, any <code>%TAG</code> directive, explicit tags of any kind (<code>!!str</code> included), anchors, aliases, merge keys, keys that are not plain text, block scalars (<code>|</code> and <code>&gt;</code>), more than one document, duplicate keys, and any parser error or warning.</p>
+<p>An anchor, for example, is refused:</p>
+<p>```yaml invalid
+sources:
+  - id: my-graph
+    uri: "neo4j+s://graph.example.test:7687"
+    database: neo4j
+    auth: { kind: basic, username_env: GRAPH_USER, password_env: GRAPH_PASSWORD }
+    entities:
+      - type: customer
+        label: Customer
+        stable_id: customerId
+    style_rules: [&amp;anchor 1]</p>
+<pre><code>
+The message, as the product prints it:
+
+&lt;!-- message: anchor --&gt;
+```text
+(line 10, column 27): uses an anchor, which a mapping does not allow
+</code></pre>
+<p>A message names the problem and, when the loader has them, its path in the file and the identifiers involved, followed by the line and column in brackets: <code>&lt;path&gt; (&lt;context&gt;) (line N, column M): &lt;reason&gt;</code>. A refusal by the YAML rules has only the position. A message never repeats a <code>uri</code>, <code>auth</code> or <code>link</code> value. At most ten problems are listed, then "and N more".</p>
+<h2 id="the-keys">The keys<a class="headerlink" href="#the-keys" title="Permanent link">&para;</a></h2>
+<p>Each table lists every key the product accepts at that level. "Required" means the file is refused without it. The depth for a few keys is in the <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">domain packs page</a>.</p>
+<h3 id="the-file">The file<a class="headerlink" href="#the-file" title="Permanent link">&para;</a></h3>
+<!-- keys: file -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sources</code></td>
+<td>yes</td>
+<td>The list of sources. The product reads every source in the file</td>
+</tr>
+<tr>
+<td><code>retention</code></td>
+<td>no</td>
+<td>How long deleted investigations, export files and evidence packs are kept. It belongs to the deployment, not to a source</td>
+</tr>
+<tr>
+<td><code>ai</code></td>
+<td>no</td>
+<td>The older switch of the AI preview, which decides the Enterprise edition and audit together with <code>NEBURYX_PROFILE=enterprise</code>; the AI features do not need it</td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td>no</td>
+<td>How a person is identified. It belongs to the deployment, not to a source</td>
+</tr>
+<tr>
+<td><code>server</code></td>
+<td>no</td>
+<td>The address browsers use and the proxies in front of the application. Read only with a sign-in mode set</td>
+</tr>
+</tbody>
+</table>
+<h3 id="retention">Retention<a class="headerlink" href="#retention" title="Permanent link">&para;</a></h3>
+<p>The <code>retention</code> block is optional, and so is each key in it. Each of the first two is a whole number of days from 1 to 365; <code>evidence_packs_days</code> is a whole number of days from 1 to 36500 (a sanity cap of about a hundred years, not a recommendation). A change to any of them applies after the API restarts. The settings are described in <a href="../configuration/#retention">configuration</a>.</p>
+<!-- keys: retention -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deleted_investigations_days</code></td>
+<td>no</td>
+<td>How many days after a person deletes an investigation it can still be restored. The default is 30</td>
+</tr>
+<tr>
+<td><code>exports_days</code></td>
+<td>no</td>
+<td>How many days a file made by an export is kept. The default is 7</td>
+</tr>
+<tr>
+<td><code>evidence_packs_days</code></td>
+<td>no</td>
+<td>How many days a stored evidence pack is kept before a daily task removes it. There is no default: left out, packs are kept for ever</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-ai-section">The ai section<a class="headerlink" href="#the-ai-section" title="Permanent link">&para;</a></h3>
+<p>The <code>ai</code> block is optional and holds one key. It belongs to the deployment, not to a source. The AI features (Ask, the AI case summary, the assistant) start wherever an AI provider key is set and do not need this block; <code>preview: true</code> together with the environment variable <code>NEBURYX_PROFILE=enterprise</code> is the older switch, which still decides the edition and the enterprise audit; the server refuses to start when only one of the two is set.</p>
+<!-- keys: ai -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preview</code></td>
+<td>no</td>
+<td><code>true</code> is the older switch of the AI preview, together with <code>NEBURYX_PROFILE=enterprise</code></td>
+</tr>
+</tbody>
+</table>
+<p>Everything else about Ask (the provider, the model, the key, the limits, prompt caching and the folder of intents) is set in the environment, not in the mapping file. A mapping file that still has one of the old keys (<code>provider</code>, <code>model</code>, <code>key</code>, <code>effort</code>, <code>timeout_ms</code>, <code>max_retries</code>, <code>max_tokens</code>, <code>cache</code>) is refused at start, and the message names the variable that replaces it. The variables, the folder and the upgrade are in <a href="../ai-preview/">Switch the AI features on</a>.</p>
+<h3 id="the-auth-section">The auth section<a class="headerlink" href="#the-auth-section" title="Permanent link">&para;</a></h3>
+<p>The top-level <code>auth</code> block says how a person is identified. It is not the <code>auth</code> of a source (<code>sources[].auth</code>), which names the login Neburyx uses to read that Neo4j database. Without the block, or without its <code>mode</code>, there is no sign-in: everyone who reaches the application acts as one local user. With <code>user_based</code>, people sign in with accounts Neburyx keeps (<a href="../identity/">Set up sign-in</a>). With <code>sso</code> people sign in at an OpenID Connect provider and get a role from its groups (<a href="../identity/#single-sign-on">Single sign-on</a>). With a mode set <code>server.public_url</code> is required.</p>
+<!-- keys: sign-in -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td>no</td>
+<td><code>user_based</code> for accounts kept in Neburyx, or <code>sso</code> for the organization's identity provider</td>
+</tr>
+<tr>
+<td><code>organization</code></td>
+<td>no</td>
+<td>The organization's name, 1 to 300 characters. It is shown to visitors who have not signed in, so do not put anything private in it</td>
+</tr>
+<tr>
+<td><code>totp_key_env</code></td>
+<td>no</td>
+<td>The name of the environment variable that holds the key of the authenticator secrets. <code>user_based</code> does not start without it; see <a href="../configuration/#sign-in">configuration</a></td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>no</td>
+<td>How long a sign-in lasts: <code>idle_minutes</code> (5 to 720, 30 by default) and <code>absolute_hours</code> (up to 168, 12 by default, never shorter than the idle limit)</td>
+</tr>
+<tr>
+<td><code>lockout</code></td>
+<td>no</td>
+<td>When an account is locked after failed passwords or codes: <code>attempts</code> (3 to 100, 10 by default) and <code>minutes</code> (1 to 1440, 15 by default); see <a href="../configuration/#failed-and-repeated-sign-ins">configuration</a></td>
+</tr>
+<tr>
+<td><code>break_glass</code></td>
+<td>no</td>
+<td>With <code>mode: sso</code> only. <code>allowed_cidrs</code> lists the addresses and ranges the <a href="../configuration/#the-break-glass-account">break-glass sign-in</a> is open to; an empty list is refused</td>
+</tr>
+<tr>
+<td><code>sign_in_limits</code></td>
+<td>no</td>
+<td>Attempts admitted in any 60 seconds: <code>per_name</code> (1 to 100, 5 by default), <code>per_address</code> (1 to 1000, 5 by default) and <code>total</code> (10 to 10000, 300 by default)</td>
+</tr>
+<tr>
+<td><code>sso</code></td>
+<td>no</td>
+<td>The identity provider. Required with <code>mode: sso</code> and refused with any other mode</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: sso -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>issuer</code></td>
+<td>yes</td>
+<td>The provider's issuer address, written exactly as the provider names itself (a final <code>/</code> counts): <code>https</code>, or <code>http</code> on this machine only, with no user name, password, query or fragment</td>
+</tr>
+<tr>
+<td><code>client_id</code></td>
+<td>yes</td>
+<td>The client ID the provider gave this installation</td>
+</tr>
+<tr>
+<td><code>client_secret_env</code></td>
+<td>yes</td>
+<td>The name of the environment variable that holds the client secret. The secret itself never goes in this file</td>
+</tr>
+<tr>
+<td><code>scopes</code></td>
+<td>no</td>
+<td>A list of up to 20 further scopes to ask the provider for, such as one that releases groups. <code>openid profile email</code> are always asked for</td>
+</tr>
+<tr>
+<td><code>groups_claim</code></td>
+<td>no</td>
+<td>The claim of the ID token that lists a person's groups; <code>groups</code> when not given. A standard claim about the person or the token, such as <code>email</code> or <code>sub</code>, is not accepted</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td>no</td>
+<td>The provider's groups that give each role: the keys <code>administrator</code>, <code>investigator</code> and <code>viewer</code>, each a list of group names. See below</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-yaml">auth:
+  mode: sso
+  sso:
+    issuer: &quot;https://id.example.com&quot;
+    client_id: neburyx
+    client_secret_env: NEBURYX_OIDC_CLIENT_SECRET
+server:
+  public_url: &quot;https://neburyx.example.com&quot;
+sources: []
+</code></pre>
+<p>A person's role comes from the groups their provider puts in the ID token's <code>groups</code> claim, or in the claim <code>groups_claim</code> names, and from nowhere else; it is set again at every sign-in. A configured name matches a group exactly, letter case and spaces included. A person in groups of several roles gets the highest, administrator above investigator above viewer. A person in no configured group has no role: they can sign in and sign out, and nothing else. The provider must be set up to put the groups in the ID token, and may need a scope for it (<code>scopes</code>).</p>
+<p>Each role takes up to 100 group names of 1 to 255 characters. The claim is read as a list of names, and one name as text counts as a list of one. It cannot be read when it is anything else, lists more than 1,000 entries, holds a name of more than 255 characters, an empty one, or one with a NUL or half a character, or the token says the provider left the list out or cut it (<code>_claim_names</code>, or <code>hasgroups</code>): the person then has no role, loses one they had, and a warning in the log (<code>identity.groups_unreadable</code>) names the claim and none of what it holds, with <code>cause</code> <code>left-out</code> when the provider left the list out of the token or cut it, and <code>invalid</code> otherwise. A token with no such claim gives no role.</p>
+<p>At every sign-in the same list makes the person's teams: one for each group it names, whether or not the group gives a role, and the person leaves the teams of groups it no longer names. A token with no claim, or an empty list, takes the person out of all of them; a claim that cannot be read leaves their teams as they were. A team gives no access. The record of what changed holds counts alone, never a group name.</p>
+<p>The server starts with a warning when no group is mapped to any role.</p>
+<pre><code class="language-yaml">auth:
+  mode: sso
+  sso:
+    issuer: &quot;https://id.example.com&quot;
+    client_id: neburyx
+    client_secret_env: NEBURYX_OIDC_CLIENT_SECRET
+    roles:
+      administrator: [platform-owners]
+      investigator: [case-team, review-team]
+      viewer: [auditors]
+server:
+  public_url: &quot;https://neburyx.example.com&quot;
+sources: []
+</code></pre>
+<p>At the provider, register <code>&lt;public URL&gt;/v1/auth/oidc/callback</code> as the redirect address, where <code>&lt;public URL&gt;</code> is the origin of <code>server.public_url</code>, the address people open the installation at: the scheme, the host name in small letters, and the port only where it is not the default, with no <code>/</code> after it. The server does not start when the variable is unset or empty. It does not call the provider at start, so a provider that is down does not stop it.</p>
+<p>Also register <code>&lt;public URL&gt;/signin</code> as the sign-out return address (the post-logout redirect address). Signing out ends the session here first and then sends the browser to the provider's end-session address, which returns to that page. No ID token is sent, so a provider may ask the person to confirm. Where the provider names no such address, or cannot be asked, the browser goes to the sign-in page and the person stays signed in at the provider.</p>
+<pre><code class="language-yaml">auth:
+  organization: Example Organization
+sources: []
+</code></pre>
+<p>The mode is fixed at the first start of the server: it is stored in the application database, and a server whose mapping names another mode does not start. To turn sign-in on, use a fresh application database. Do not remove the <code>auth</code> block and run a release that predates this check, which would not compare the mode. A change to the block applies after a restart.</p>
+<h3 id="the-server-section">The server section<a class="headerlink" href="#the-server-section" title="Permanent link">&para;</a></h3>
+<p>The top-level <code>server</code> block is read only where <code>auth.mode</code> is set.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public_url</code></td>
+<td>with a mode</td>
+<td>The address browsers use: <code>https://</code> and a host, or <code>http://</code> for <code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code> alone. No path, query or user name</td>
+</tr>
+<tr>
+<td><code>trusted_proxies</code></td>
+<td>no</td>
+<td>The addresses or CIDR ranges of the reverse proxies whose <code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> are believed. Without it, no forwarding header is read</td>
+</tr>
+</tbody>
+</table>
+<p>The application does not serve TLS itself, so an <code>https</code> address needs a reverse proxy that ends TLS: a request is accepted when it comes from a trusted proxy that sends <code>X-Forwarded-Proto: https</code>; the proxy must overwrite what a client sent, and append or overwrite <code>X-Forwarded-For</code> with the address it received the request from. Over loopback <code>http</code> the request's <code>Host</code> must be that of the public address; outside a container the application must listen on a loopback address, and inside one the port must be published on loopback only. Any other request for sign-in or for a person is refused.</p>
+<p>Cookies are not separated by port, so keep the host name of the public address for services you trust alike; loopback <code>http</code> assumes that every program on the machine is trusted.</p>
+<h3 id="a-source">A source<a class="headerlink" href="#a-source" title="Permanent link">&para;</a></h3>
+<!-- keys: source -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>The source's name. Not a word the API uses as the first part of its own paths</td>
+</tr>
+<tr>
+<td><code>uri</code></td>
+<td>yes</td>
+<td>Where the database is, with a Neo4j or Bolt scheme and no credentials</td>
+</tr>
+<tr>
+<td><code>database</code></td>
+<td>yes</td>
+<td>The database name on that server</td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td>yes</td>
+<td>The environment variables that hold the login</td>
+</tr>
+<tr>
+<td><code>synthetic</code></td>
+<td>no</td>
+<td><code>true</code> marks a graph made of synthetic data and shows the <em>Synthetic data</em> badge. Where a sign-in mode is set and every source is marked synthetic, the sign-in page shows <em>Synthetic data</em> to visitors who have not signed in</td>
+</tr>
+<tr>
+<td><code>demo_case</code></td>
+<td>no</td>
+<td>The entity and case reference the product opens first; only on a synthetic source. See <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#the-demo-case">the demo case</a></td>
+</tr>
+<tr>
+<td><code>budgets</code></td>
+<td>no</td>
+<td>Limits, each up to its ceiling, see <a href="#the-budgets">the budgets</a></td>
+</tr>
+<tr>
+<td><code>vocabulary</code></td>
+<td>no</td>
+<td>What this domain calls the case reference</td>
+</tr>
+<tr>
+<td><code>entities</code></td>
+<td>yes</td>
+<td>The entity types, at least one</td>
+</tr>
+<tr>
+<td><code>relationships</code></td>
+<td>no</td>
+<td>The relationship types between entity types</td>
+</tr>
+<tr>
+<td><code>derived</code></td>
+<td>no</td>
+<td>Relationships Neburyx computes along a path of mapped types; always shown as derived</td>
+</tr>
+<tr>
+<td><code>patterns</code></td>
+<td>no</td>
+<td>Built-in patterns: a template bound to your types, with labels, or a definition written in your types (see <a href="#built-in-definitions">built-in definitions</a>)</td>
+</tr>
+<tr>
+<td><code>style_rules</code></td>
+<td>no</td>
+<td>How a node looks when one of its values matches a condition, declared once and explained in the legend; see <a href="#style-rules">style rules</a></td>
+</tr>
+</tbody>
+</table>
+<!-- keys: auth -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td>yes</td>
+<td>Only <code>basic</code></td>
+</tr>
+<tr>
+<td><code>username_env</code></td>
+<td>yes</td>
+<td>The name of the environment variable that holds the user name</td>
+</tr>
+<tr>
+<td><code>password_env</code></td>
+<td>yes</td>
+<td>The name of the environment variable that holds the password</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: vocabulary -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>case_ref</code></td>
+<td>no</td>
+<td>What the case reference is called in this domain</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: demo_case -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td>yes</td>
+<td>The entity the demo case opens on</td>
+</tr>
+<tr>
+<td><code>case_ref</code></td>
+<td>yes</td>
+<td>The case reference the investigation carries</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: demo_case.entity -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td>One of the source's entity types</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>The stable ID of an entity of that type</td>
+</tr>
+</tbody>
+</table>
+<h3 id="an-entity-type">An entity type<a class="headerlink" href="#an-entity-type" title="Permanent link">&para;</a></h3>
+<!-- keys: entity -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td>The name Neburyx uses for the type</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>yes</td>
+<td>The label the nodes carry in your graph</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>A plain-text meaning of the type, 1 to 300 characters with no control characters. The assistant may quote it, as a cited line, when an analyst asks what the type means. Write what the type is, not a verdict or a policy: a description that holds a word of the assistant's verdict list is not used (the assistant answers a question about the type as if it had no description) and the start-up log names the type with a warning, <code>assistant.description_withheld</code>, without the text</td>
+</tr>
+<tr>
+<td><code>stable_id</code></td>
+<td>yes</td>
+<td>The property that identifies a record; must be unique. It may be a <code>pii</code> field: the type is then <em>keyed</em>, see <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#an-entity-type-whose-identifier-is-personal-data">keyed identifiers</a></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>no</td>
+<td>A title built from properties, such as <code>"Account {accountId}"</code>. Without one, the title is the stable ID. A title built from a <code>pii</code> field is masked with it</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>no</td>
+<td>Properties that search reads. Each needs an index</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>no</td>
+<td>Indexed values that appear on other records; used only to list related records</td>
+</tr>
+<tr>
+<td><code>pii</code></td>
+<td>no</td>
+<td>Critical fields: maskable on demand. A bare name, or <code>{ property, class }</code>; see <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#an-entity-type-whose-identifier-is-personal-data">keyed identifiers</a></td>
+</tr>
+<tr>
+<td><code>filterable</code></td>
+<td>no</td>
+<td>Properties the client may filter loaded items by, and that a filtered expansion may name in a condition (see <a href="../filtered-expansion/">filtered expansion</a>)</td>
+</tr>
+<tr>
+<td><code>kinds</code></td>
+<td>no</td>
+<td>The kind of a filterable property, by name: one of <code>text</code>, <code>number</code>, <code>boolean</code>, <code>date</code>, <code>dateTime</code>, <code>localDateTime</code>, <code>time</code>, <code>localTime</code>. Screens show it beside the property; a property without one is shown as <code>unknown</code>. A kind decides how the Filters panel offers the property (a choice of values for <code>text</code> and <code>boolean</code>, a range for <code>number</code> and the date and time kinds) and what a saved property filter means: a saved filter keeps the kind it was made with, and when the mapping later declares another kind the filter is dropped (listed as "the kind of value changed"). A kind never changes what a pattern does. Declaring <code>kinds</code> changes the source's configuration hash, so the source is checked again and open investigations on it show that the mapping changed; an older image refuses the key, so remove <code>kinds</code> before rolling back</td>
+</tr>
+<tr>
+<td><code>property_display</code></td>
+<td>no</td>
+<td>How screens name a property and the unit it is measured in, by property name: <code>{ amount: { label: amount, unit: USD } }</code>. <code>label</code> (at most 80 characters, plain text) replaces the property name in the Filters panel; <code>unit</code> (at most 20) is written after the label of a range ("Transaction amount · USD"), while a choice of values keeps "property filter" ("Account status · property filter"); each is optional, one at least is given, and a name must be a property the type names. Values are never relabelled: they show as the source holds them. Declaring it changes the source's configuration hash; an older image refuses the key, so remove it before rolling back</td>
+</tr>
+<tr>
+<td><code>sortable</code></td>
+<td>no</td>
+<td>Properties a page may be ranked by: an expansion ranked by a property on the server (see <a href="../filtered-expansion/">filtered expansion</a>)</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td>no</td>
+<td>An <code>https</code> template that opens the record in your own system; see <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#links-to-a-source-record">links</a></td>
+</tr>
+<tr>
+<td><code>link_carries_value</code></td>
+<td>no</td>
+<td><code>true</code> allows a link on a keyed type to carry the value itself</td>
+</tr>
+<tr>
+<td><code>display</code></td>
+<td>no</td>
+<td>How the type looks</td>
+</tr>
+<tr>
+<td><code>degree</code></td>
+<td>no</td>
+<td>A property you keep yourself that holds a node's relationship count, used above the cap; see <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#degree-counts-you-maintain-yourself">degree counts</a></td>
+</tr>
+<tr>
+<td><code>analysis_role</code></td>
+<td>no</td>
+<td><code>identifier</code> marks a type whose values are compared across records; <code>actor</code> marks a type whose records are the parties of a link</td>
+</tr>
+<tr>
+<td><code>identifier_value_property</code></td>
+<td>no</td>
+<td>on an <code>identifier</code> type: the property that holds the identifier's value; it is one the type already reads</td>
+</tr>
+<tr>
+<td><code>intermediary</code></td>
+<td>no</td>
+<td>marks a type that stands for a link between two others: <code>first_leg</code> and <code>second_leg</code> (two different stored relationship types, the first ending at this type and the second starting at it), and optionally <code>value_property</code>, <code>time_property</code> and <code>unit</code> or <code>unit_property</code>, all properties the type already reads; a type has one role, so it is not also an <code>identifier</code> or an <code>actor</code></td>
+</tr>
+<tr>
+<td><code>screening</code></td>
+<td>no</td>
+<td>Which properties carry a name and which carry an identifier, for screening against the lists you approved; see <a href="#screening-roles">Screening roles</a></td>
+</tr>
+</tbody>
+</table>
+<!-- keys: display -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>no</td>
+<td>The name shown on the canvas, in the legend and in menus; without one, the label is shown exactly as written</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>no</td>
+<td>One of the product's fixed icons</td>
+</tr>
+<tr>
+<td><code>key_properties</code></td>
+<td>no</td>
+<td>The properties shown first; without them, the stable ID, then the <code>search</code> and <code>filterable</code> properties in listed order, without <code>pii</code> properties, at most three</td>
+</tr>
+<tr>
+<td><code>state_property</code></td>
+<td>no</td>
+<td>The property that gives the "Type · state" line on a node</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: pii -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>property</code></td>
+<td>yes</td>
+<td>The property that holds personal data</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td>no</td>
+<td>Picks the shape of the mask: <code>name</code>, <code>email</code>, <code>phone</code>, <code>date</code> or <code>text</code>. A field with no class, or a class that does not fit, gets the full mask</td>
+</tr>
+</tbody>
+</table>
+<p>While masking is on, a query of the <a href="../ai-preview/#the-ask-folder">Ask folder</a> that touches a <code>pii</code> property is refused, so that nobody can search, filter or sort by a value they are not shown. A property of the same name counts on any entity type, and so does a use the query text does not name; <a href="../ai-preview/#file-queries-while-masking-is-on">the rules</a> say which. The shipped by-name queries of the two domain packs filter by a <code>pii</code> name, so they are refused while masking is on.</p>
+<!-- keys: degree -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td>A relationship type this entity has in the mapping</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>yes</td>
+<td><code>out</code> or <code>in</code></td>
+</tr>
+<tr>
+<td><code>property</code></td>
+<td>yes</td>
+<td>The node property that holds the count for that pair</td>
+</tr>
+<tr>
+<td><code>observed_at</code></td>
+<td>no</td>
+<td>A node property that holds when the count was computed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="screening-roles">Screening roles<a class="headerlink" href="#screening-roles" title="Permanent link">&para;</a></h3>
+<p>An entity type may say which of its properties carry a name and which carry an identifier, so that screening against the lists you approved (see <a href="../watchlists/">Watchlists</a>) compares those values and nothing else. A mapping without a <code>screening</code> block behaves exactly as it did before, and an entity type without one is reported as not screened, never as "no match".</p>
+<!-- keys: screening -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>names</code></td>
+<td>no</td>
+<td>Properties that carry a name</td>
+</tr>
+<tr>
+<td><code>identifiers</code></td>
+<td>no</td>
+<td>Properties that carry an identifier, each with the kind your lists use for it</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: screening.identifier -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>property</code></td>
+<td>yes</td>
+<td>The property that carries the identifier</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>yes</td>
+<td>The kind of the identifier as your lists name it, such as <code>phone</code> (plain text, at most 128 characters)</td>
+</tr>
+</tbody>
+</table>
+<p>The rules, each refused when the mapping loads (and by <code>neburyx test-source</code>), with the entity type's place in the file:</p>
+<ul>
+<li>The block names at least one property.</li>
+<li>A property is one the entity type already reads (its stable ID, title, <code>search</code>, <code>reference</code>, <code>pii</code> or <code>filterable</code> properties, or the ones its <code>display</code> shows): a role never widens what Neburyx reads.</li>
+<li>A property is named once in the block.</li>
+</ul>
+<pre><code class="language-yaml">sources:
+  - id: screening-example
+    uri: &quot;bolt://graph.example.test:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: EXAMPLE_USER, password_env: EXAMPLE_PASSWORD }
+    entities:
+      - type: person
+        label: Person
+        stable_id: personId
+        pii: [{ property: fullName, class: name }, { property: phone, class: phone }]
+        screening: { names: [fullName], identifiers: [{ property: phone, kind: phone }] }
+</code></pre>
+<p>A domain pack ships these as defaults; the mapping file you run is the only source, so copy a pack and change or delete its block in your own file. Nothing restores one you removed.</p>
+<h3 id="a-relationship-type">A relationship type<a class="headerlink" href="#a-relationship-type" title="Permanent link">&para;</a></h3>
+<!-- keys: relationship -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>yes</td>
+<td>The relationship type in your graph</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>yes</td>
+<td>The entity type at the start</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>yes</td>
+<td>The entity type at the end</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>A plain-text meaning of the relationship type, 1 to 300 characters with no control characters. The assistant may quote it, as a cited line, when an analyst asks what the type means. Write what the type is, not a verdict or a policy: a description that holds a word of the assistant's verdict list is not used (the assistant answers a question about the type as if it had no description) and the start-up log names the type with a warning, <code>assistant.description_withheld</code>, without the text</td>
+</tr>
+<tr>
+<td><code>stable_id</code></td>
+<td>no</td>
+<td>Recommended: with it each relationship is an item of its own and pages continue without a repeat; without it the type is shown as aggregate relationships. See <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#a-relationship-type-that-is-paged">a paged relationship type</a></td>
+</tr>
+<tr>
+<td><code>observed_at</code></td>
+<td>no</td>
+<td>The temporal property used to order and filter, and the one an expansion's time window follows: a relationship type with no <code>observed_at</code> is not filtered by a window</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>no</td>
+<td>Properties that refer to source records. Each needs an index</td>
+</tr>
+<tr>
+<td><code>filterable</code></td>
+<td>no</td>
+<td>Properties the client may filter loaded relationships by, and that a filtered expansion may name in a condition (see <a href="../filtered-expansion/">filtered expansion</a>)</td>
+</tr>
+<tr>
+<td><code>kinds</code></td>
+<td>no</td>
+<td>As for an entity type; a key is a filterable property, or the row's <code>observed_at</code></td>
+</tr>
+<tr>
+<td><code>property_display</code></td>
+<td>no</td>
+<td>As for an entity type; a key is a property the row names (stable ID, <code>observed_at</code>, evidence or filterable)</td>
+</tr>
+<tr>
+<td><code>sortable</code></td>
+<td>no</td>
+<td>Properties a page may be ranked by: an expansion ranked by a property on the server (see <a href="../filtered-expansion/">filtered expansion</a>)</td>
+</tr>
+<tr>
+<td><code>evidence_link</code></td>
+<td>no</td>
+<td>An <code>https</code> template for opening an evidence record in your own system; see <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#links-to-a-source-record">links</a></td>
+</tr>
+<tr>
+<td><code>analysis</code></td>
+<td>no</td>
+<td>The roles of the relationship type for analysis: its value, time and unit; see below</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: analysis -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value_property</code></td>
+<td>no</td>
+<td>The property that carries the amount</td>
+</tr>
+<tr>
+<td><code>time_property</code></td>
+<td>no</td>
+<td>The property that carries when</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>no</td>
+<td>The unit as fixed plain text, such as a currency code</td>
+</tr>
+<tr>
+<td><code>unit_property</code></td>
+<td>no</td>
+<td>The property that holds the unit of each relationship</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the assistant shows of a property.</strong> The assistant (the AI preview) cites lines the server writes from what the gate returned, and the line of an element it reads through a tool carries the same properties as the line of an element in the view: the properties the mapping projects for the type, masked as the view is masked. An amount is therefore shown when its property is listed among the entity type's <code>key_properties</code> or <code>filterable</code> properties. An amount on a stored relationship (one with a <code>stable_id</code>) is shown when it is listed as the relationship type's <code>filterable</code>; a relationship with no <code>stable_id</code> is an aggregate and shows no property. The mapping needs no other key for it.</p>
+<h3 id="roles-for-analysis">Roles for analysis<a class="headerlink" href="#roles-for-analysis" title="Permanent link">&para;</a></h3>
+<p>Optional keys say which parts of a source carry meaning for analysis. A mapping that has none of them behaves exactly as it did before, and the file you give Neburyx is the only place a role comes from: nothing is merged in from a pack, and a role you remove stays removed.</p>
+<ul>
+<li><code>analysis_role: identifier</code> on an entity type marks a type whose values are compared across records, such as a device or a phone number.</li>
+<li><code>analysis_role: actor</code> on an entity type marks a type whose records are the parties of a link, such as the two ends of a transfer.</li>
+<li><code>identifier_value_property</code> on an <code>identifier</code> type names the property that holds the identifier's value itself (the number or address). It must be a property the type already reads. If that property has a <code>pii</code> class, the class goes with it.</li>
+<li><code>intermediary</code> on an entity type marks a type that stands for a link between two others. It gives <code>first_leg</code> and <code>second_leg</code>, two different stored relationship types (each has a <code>stable_id</code>): the first ends at this type and the second starts at it. It may also give <code>value_property</code>, <code>time_property</code> and a unit (<code>unit</code> or <code>unit_property</code>), each a property of this type that the type already reads.</li>
+<li><code>analysis</code> on a relationship type names the property that carries the amount (<code>value_property</code>), the property that carries when (<code>time_property</code>) and the unit, either as fixed text (<code>unit</code>) or as a property of each relationship (<code>unit_property</code>).</li>
+</ul>
+<p>The rules, each refused when the mapping loads (and by <code>neburyx test-source</code>), with the key and its place in the file:</p>
+<ul>
+<li>An entity type has one role: <code>identifier</code>, <code>actor</code> or <code>intermediary</code>, not two. <code>identifier_value_property</code> is set only on an <code>identifier</code> type.</li>
+<li>Each leg of an <code>intermediary</code> is a relationship type of the source with a <code>stable_id</code>; the two legs are different types, the first ends at the intermediary type and the second starts at it. Its value, time and unit properties follow the same rules as the <code>analysis</code> block below (three different properties, none of them the type's <code>stable_id</code>, a unit only with a value), and are properties the type already reads.</li>
+<li>The <code>analysis</code> block names at least one role.</li>
+<li>A role property is one the relationship type already reads: its <code>observed_at</code>, an <code>evidence</code> property or a <code>filterable</code> property. A role never widens what Neburyx reads, so add the property to <code>evidence</code> or <code>filterable</code> first.</li>
+<li><code>value_property</code>, <code>time_property</code> and <code>unit_property</code> are three different properties, and none of them is the relationship type's <code>stable_id</code>.</li>
+<li>A unit needs a <code>value_property</code>, and <code>unit</code> and <code>unit_property</code> are not given together. A <code>unit</code> is plain text of 1 to 20 characters.</li>
+</ul>
+<pre><code class="language-yaml">sources:
+  - id: roles-example
+    uri: &quot;bolt://graph.example.test:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: EXAMPLE_USER, password_env: EXAMPLE_PASSWORD }
+    entities:
+      - type: phone
+        label: Phone
+        stable_id: number
+        analysis_role: identifier
+      - type: person
+        label: Person
+        stable_id: personId
+    relationships:
+      - type: PAID
+        from: person
+        to: person
+        stable_id: eventId
+        observed_at: paidAt
+        filterable: [amount]
+        analysis:
+          value_property: amount
+          time_property: paidAt
+          unit: XYZ
+</code></pre>
+<p>A domain pack ships roles as defaults in its <code>neburyx.yaml</code>. The mapping file you run is the only source of roles: copy a pack, then change or delete its roles in your own file. Nothing restores a role you removed.</p>
+<h3 id="derived-relationships-and-presets">Derived relationships and presets<a class="headerlink" href="#derived-relationships-and-presets" title="Permanent link">&para;</a></h3>
+<!-- keys: derived -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>The name of the rule</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>yes</td>
+<td>The entity type at the start</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>yes</td>
+<td>The entity type at the end</td>
+</tr>
+<tr>
+<td><code>via</code></td>
+<td>yes</td>
+<td>The path that links them: an odd number of entries, at least three, alternating relationship type and entity type</td>
+</tr>
+<tr>
+<td><code>rule_version</code></td>
+<td>yes</td>
+<td>A whole number from 1; raise it when the rule changes</td>
+</tr>
+<tr>
+<td><code>stop_list_property</code></td>
+<td>no</td>
+<td>A property that marks values to ignore, such as a device shared by many. A node of an entity type the rule's chain passes through whose property is <code>true</code> is on the stop list: patterns and this rule skip it, every read of the node marks it with the quality flag <code>stop-listed</code> (never the property or its value, unless the type reads the property itself), and the Assistant's <code>shared_identifiers</code> leaves it out and counts it</td>
+</tr>
+</tbody>
+</table>
+<!-- keys: pattern -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>The name of the pattern; no two patterns of a source share one</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>The name shown to the person</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>no</td>
+<td>With <code>bind</code>, and without a <code>definition</code>: a built-in template, <code>shared-attribute</code> or <code>linked-entities</code></td>
+</tr>
+<tr>
+<td><code>bind</code></td>
+<td>no</td>
+<td>With <code>template</code>: binds the template to your types: <code>anchor</code>, <code>attribute</code> and <code>via</code> for <code>shared-attribute</code>; <code>anchor</code>, <code>target</code> and <code>via</code> for <code>linked-entities</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td>no</td>
+<td>The labels of the preset's inputs (with a template)</td>
+</tr>
+<tr>
+<td><code>definition</code></td>
+<td>no</td>
+<td>Instead of <code>template</code> and <code>bind</code>: a pattern definition in your types, as the pattern builder writes one: a start type and one to four steps, which may use a fan, a time order (with an optional maximum delay) or a cycle (see <a href="../pattern-definition/">the pattern definition</a>)</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>With a definition: one plain sentence for the list, at most 160 characters</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>no</td>
+<td>With a definition: the section it is listed in, at most 40 characters</td>
+</tr>
+<tr>
+<td><code>tag</code></td>
+<td>no</td>
+<td>With a definition: the small label beside the name, at most 12 characters</td>
+</tr>
+</tbody>
+</table>
+<h3 id="built-in-definitions">Built-in definitions<a class="headerlink" href="#built-in-definitions" title="Permanent link">&para;</a></h3>
+<p>A <code>patterns</code> entry with a <code>definition</code> is a built-in pattern an analyst runs from the Patterns panel without building it: it names your own entity and relationship types, so it is declared in your mapping. It holds no query text and is checked when the mapping loads, exactly as a saved definition is checked against the source (a type or relationship the mapping does not have, a time order on a relationship with no time property, a fan above <code>heavy_op_threshold</code>, a cycle longer than <code>max_hops</code>): a definition that fails stops the load, naming the pattern and the problem codes and where they are, never a value. An entry has a definition or a template, not both.</p>
+<h3 id="style-rules">Style rules<a class="headerlink" href="#style-rules" title="Permanent link">&para;</a></h3>
+<p>A style rule changes how a node looks when one value it carries matches a condition. It is declared in the mapping, applies to one entity type, and is explained in the legend under "Style rules · from neburyx.yaml". A new rule needs only an edit of the file and a reload (see <a href="#reloading-the-mapping-while-you-edit-it">reloading the mapping</a>).</p>
+<pre><code class="language-yaml">sources:
+  - id: orders
+    uri: neo4j+s://graph.example.test:7687
+    database: neo4j
+    auth: { kind: basic, username_env: ORDERS_USER, password_env: ORDERS_PASSWORD }
+    entities:
+      - type: purchase
+        label: Purchase
+        stable_id: purchaseId
+        filterable: [status, total]
+        kinds: { total: number }
+        display: { icon: document, key_properties: [total, status], state_property: status }
+    style_rules:
+      - id: held-purchase
+        label: Held for review
+        applies_to: purchase
+        when: { property: status, op: eq, value: held }
+        effect: { badge: amber }
+      - id: large-purchase
+        label: Large purchase
+        applies_to: purchase
+        when: { property: total, op: gt, value: 2000 }
+        effect: { size: larger }
+</code></pre>
+<p>A rule has these keys: <code>id</code> (unique in the source), <code>label</code> (the legend's text, at most 80 characters), <code>applies_to</code> (one entity type of the mapping; relationship types are not supported), <code>when</code> and <code>effect</code>.</p>
+<ul>
+<li><strong>One condition.</strong> <code>when</code> is <code>{ property, op, value }</code>: no expression and no text a database reads. The operators are <code>eq</code>, <code>in</code> (a list of 1 to 20 values), <code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code> and <code>between</code> (a list of two values, the low end and the high end, both included). <code>eq</code> and <code>in</code> suit any mapped property. The ordering operators (<code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code>, <code>between</code>) need a <strong>filterable</strong> property with a declared kind of <code>number</code>, a date kind or a time kind (<code>kinds</code>, see <a href="#an-entity-type">an entity type</a>); declaring it also makes the property available to the expand filters.</li>
+<li><strong>How values compare.</strong> A value is compared by the kind of data the node carries: numbers by numeric value, <code>dateTime</code> as a moment in time, and the other kinds as the local value they are. A value of another kind does not match; nothing is converted, so the text <code>"2450"</code> does not match the number 2450. A value that is missing, masked or removed by your access policy gives no match.</li>
+<li><strong>One effect.</strong> <code>effect</code> has exactly one of <code>badge</code> or <code>color</code> (a tone: <code>amber</code>, <code>red</code>, <code>green</code>, <code>blue</code> or <code>gray</code>), <code>icon</code> (one of the icon keys of the mapping) or <code>size</code> (<code>larger</code>).</li>
+<li><strong>Which rule wins.</strong> For one kind of effect on one node, the first matching rule in the file wins. A node that matches several rules shows each kind of effect once, and the legend says which rule applies where two rules of one type and one kind overlap.</li>
+<li><strong>Personal data.</strong> A rule on a <code>pii</code> property is refused, so a rule cannot change how an item looks from a value the person is not allowed to see. Rules run after your access policy, and a rule never causes a read of the source.</li>
+</ul>
+<p>A rule that cannot be used stops the mapping from loading, naming the path of what is wrong and the reason, never a value: a property marked <code>pii</code>, a property that is not mapped for the type, a type that is not an entity type of the source, an <code>id</code> used twice, an operator that does not suit the property's declared kind, a value that does not suit it, or an effect that is not exactly one of the four.</p>
+<h3 id="the-budgets">The budgets<a class="headerlink" href="#the-budgets" title="Permanent link">&para;</a></h3>
+<p>A mapping may set a value up to the ceiling, never above it; the keys the table below gives "no ceiling" are not capped, <code>ranked_read_max_neighbors</code> among them, because a source sets that one from what its own graph measures (a higher value reads more before a ranking is refused, and the read budgets still bound each read). <code>default_page</code> is 10 to 50 and not above <code>max_page</code>; when <code>max_page</code> is below 25 and <code>default_page</code> is omitted, the default page is <code>max_page</code>.</p>
+<p><code>max_value_bytes</code> is 1024 bytes unless the mapping sets it, and may be set up to 16384: the default covers the measured size of nearly every mapped value with a margin, and the ceiling is the most a mapping may raise the bound to; it does not bound a read by itself, see <a href="#the-most-one-read-returns">the most one read returns</a>. Its minimum is the size of the full mask, so a masked value always fits. The default is the next power of two at or above 16 times the p99.9 size of the values of a measured sample of mapped values (34 bytes, so 1024 bytes); the ceiling is 16 times the default (16384 bytes); the minimum is the byte length of the full mask (18 bytes). The sample is of short structured fields: it is a floor, so raise the bound up to the ceiling when your values are longer. A text value over the bound is cut to the longest start that fits, at a character boundary (a character drawn from several code points, such as a flag or an accented letter written in two parts, may be split); any other value over the bound (a number, a date or time, a point, a list or a map) is left out, since part of it would read as another value. Either way the property carries <code>truncated</code> with the limit that applied, and a title over the bound is cut the same way and labelled on its <code>display</code>. A masked value is never cut: the mask is made from the whole value, and a mask longer than the bound is shown as the full mask.</p>
+<!-- budgets -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Minimum</th>
+<th>Ceiling</th>
+<th>Default</th>
+<th>What it limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timeout_ms</code></td>
+<td>1</td>
+<td>10000</td>
+<td>5000</td>
+<td>How long one read may run. It is also how long the product waits to make a connection to the source, and a slow lookup of the source's name counts against it: if the name takes several seconds to resolve, raise it or give an address in <code>uri</code></td>
+</tr>
+<tr>
+<td><code>max_page</code></td>
+<td>1</td>
+<td>50</td>
+<td>50</td>
+<td>The largest page a read may return</td>
+</tr>
+<tr>
+<td><code>default_page</code></td>
+<td>10</td>
+<td>50</td>
+<td>25</td>
+<td>The page size when none is asked for</td>
+</tr>
+<tr>
+<td><code>max_hops</code></td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+<td>The most hops a read may take: the gate refuses a request for more than the lower of this and the template's own maximum, with <code>QUERY_BUDGET_EXCEEDED</code> and <code>details.maxHops</code></td>
+</tr>
+<tr>
+<td><code>path_results_cap</code></td>
+<td>1</td>
+<td>25</td>
+<td>25</td>
+<td>The most results a path read (<code>POST /v1/graph/paths</code>) may ask for: the gate refuses a larger <code>limit</code> with <code>QUERY_BUDGET_EXCEEDED</code></td>
+</tr>
+<tr>
+<td><code>user_concurrency</code></td>
+<td>1</td>
+<td>8</td>
+<td>2</td>
+<td>Reads one person may have running on the source</td>
+</tr>
+<tr>
+<td><code>source_concurrency</code></td>
+<td>1</td>
+<td>256</td>
+<td>32</td>
+<td>Reads running on the source at once</td>
+</tr>
+<tr>
+<td><code>queue_wait_ms</code></td>
+<td>1</td>
+<td>5000</td>
+<td>2000</td>
+<td>How long a read waits for a slot before the answer is <code>SOURCE_BUSY</code></td>
+</tr>
+<tr>
+<td><code>breaker_failures</code></td>
+<td>1</td>
+<td>100</td>
+<td>5</td>
+<td>Timed-out reads in the window that open the circuit breaker, see <a href="../circuit-breaker/">the circuit breaker</a></td>
+</tr>
+<tr>
+<td><code>breaker_window_ms</code></td>
+<td>1000</td>
+<td>600000</td>
+<td>60000</td>
+<td>The window those timeouts are counted in</td>
+</tr>
+<tr>
+<td><code>breaker_cooldown_ms</code></td>
+<td>1000</td>
+<td>600000</td>
+<td>30000</td>
+<td>How long the breaker stays open</td>
+</tr>
+<tr>
+<td><code>ranked_read_max_neighbors</code></td>
+<td>1</td>
+<td>no ceiling</td>
+<td>100000</td>
+<td>The most relationships a ranking of a node's neighbors may have to match before it is read: a ranking over a node whose relationships of the types it reads are above this is refused before the read, with an offer of a narrower read. The default is derived from the measurements in <a href="../benchmarks/ranked-read/">benchmarks/ranked-read.md</a>; a source on a slower server sets it lower</td>
+</tr>
+<tr>
+<td><code>heavy_op_threshold</code></td>
+<td>1</td>
+<td>no ceiling</td>
+<td>500</td>
+<td>The number of relationships above which a node counts as heavy: its count stops there and is reported as a lower bound, and an expansion estimated above it is warned about before it is sent (the warning never refuses)</td>
+</tr>
+<tr>
+<td><code>requests_per_minute</code></td>
+<td>1</td>
+<td>no ceiling</td>
+<td>120</td>
+<td>Requests one person may make on the source in any 60 seconds, see <a href="../concurrency/">concurrency</a></td>
+</tr>
+<tr>
+<td><code>max_value_bytes</code></td>
+<td>18</td>
+<td>16384</td>
+<td>1024</td>
+<td>The most bytes one property value or title may take in a result, counted as UTF-8 for text and as compact JSON for any other value. It does not apply to identifiers, which have a fixed cap of their own, see <a href="#identifiers-have-a-fixed-cap">identifiers</a></td>
+</tr>
+</tbody>
+</table>
+<h4 id="the-most-one-read-returns">The most one read returns<a class="headerlink" href="#the-most-one-read-returns" title="Permanent link">&para;</a></h4>
+<p><code>max_value_bytes</code> bounds each value, not the read as a whole, and its ceiling alone does not keep one read bounded; each identifier is held to the fixed cap instead, see <a href="#identifiers-have-a-fixed-cap">identifiers</a>. The figure below is a worst case for a given mapping and budgets: the most bytes the items of one read can take as JSON. It is reached only by a read whose every value is at the bound and made of characters that JSON escapes. <code>max_page</code> sets how many results a page holds, and <code>heavy_op_threshold</code> sets how many nodes and relationships a file query may return. <code>properties</code> is the most mapped properties of one entity or relationship type, and <code>longest_name</code> is the longest type name or property key of the mapping, in bytes. <code>max_stable_id_bytes</code> is the fixed cap of an identifier, and <code>elements_per_result</code> is the most nodes and relationships one result can return. That is a shared-attribute match with the shared nodes it shows and the relationships to each, or a path of <code>max_hops</code> at its ceiling. The <code>*_envelope</code> terms are the fixed bytes around a property, a node or relationship, a cursor and a page that hold no value. These terms, <code>max_stable_id_bytes</code> and <code>elements_per_result</code> are constants of the product.</p>
+<p>The factors that set the figure are these:</p>
+<ul>
+<li>JSON escaping of text: a value of <code>max_value_bytes</code> takes at most six times as many bytes in JSON, when every character is escaped.</li>
+<li>JSON escaping of an identifier: an identifier of <code>max_stable_id_bytes</code> takes at most six times as many bytes in JSON, whatever <code>max_value_bytes</code> is.</li>
+<li>Evidence doubling: a property of an element can be shown a second time as evidence, so the figure counts each property twice, the second time at the size of an identifier.</li>
+<li>The number of mapped properties and the longest name: each property carries its name, so the figure grows with both.</li>
+<li><code>heavy_op_threshold</code>, which has no ceiling: when it is above the most elements a page of results can hold, it sets the number of elements, so the figure grows with it without limit.</li>
+</ul>
+<p>For a reference mapping with five mapped properties on its widest type and a longest name of 9 bytes, at the default budgets (<code>max_value_bytes</code> 1024, <code>max_page</code> 50, <code>heavy_op_threshold</code> 500), the figure is 51,327,142 bytes. A mapping with more or longer properties, a higher <code>max_value_bytes</code> or a higher <code>heavy_op_threshold</code> has a larger figure. It is a worst case, not a size a read is expected to reach: a value at the bound seldom escapes to six bytes a character.</p>
+<!-- read-bytes -->
+
+<pre><code class="language-text">value = 6 * max_value_bytes + 2
+identifier = 6 * max_stable_id_bytes + 2
+name = 6 * longest_name + 2
+property = name + value + property_envelope
+evidence = name + identifier + property_envelope
+element = properties * (property + evidence) + value + 5 * identifier + 4 * name + element_envelope
+elements = max(heavy_op_threshold, max_page * elements_per_result + 2)
+cursor = value + 2 * identifier + cursor_envelope
+read = elements * element + cursor + page_envelope
+</code></pre>
+<p>Each kind of item that carries a value of the source counts in the figure, and each is kept to its bound in one of three ways. The bound step cuts a value or leaves it out with a label. The identifier rule leaves out an identifier over the fixed cap and never cuts it, since part of an identifier would name another record. The cursor check withholds the cursor of a next page whose position would show a value over the bound or a stable ID over the cap.</p>
+<!-- read-kinds -->
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Kept to the bound by</th>
+<th>Term</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>property values</td>
+<td>cut</td>
+<td><code>property</code>, one for each mapped property of an element</td>
+</tr>
+<tr>
+<td>titles</td>
+<td>cut</td>
+<td>one <code>value</code> of an element</td>
+</tr>
+<tr>
+<td>unreferenced records</td>
+<td>cut</td>
+<td>an element</td>
+</tr>
+<tr>
+<td>aggregate-sample members</td>
+<td>cut</td>
+<td>an element</td>
+</tr>
+<tr>
+<td>evidence records</td>
+<td>identifier</td>
+<td><code>evidence</code>, one for each mapped property of an element</td>
+</tr>
+<tr>
+<td>links and matches</td>
+<td>identifier</td>
+<td>the stable IDs of an element, of its ends and of the link to it: the <code>identifier</code> terms of an element</td>
+</tr>
+<tr>
+<td>cursor</td>
+<td>cursor check</td>
+<td><code>cursor</code></td>
+</tr>
+</tbody>
+</table>
+<h5 id="identifiers-have-a-fixed-cap">Identifiers have a fixed cap<a class="headerlink" href="#identifiers-have-a-fixed-cap" title="Permanent link">&para;</a></h5>
+<p>An identifier (the stable ID of a record or a relationship, an evidence reference, the stable ID in a cursor position) is capped at a fixed 400 bytes, counted as UTF-8, whatever <code>max_value_bytes</code> is, for an ID that a read returns from the source on its own. Lowering <code>max_value_bytes</code> never drops a record or a reference, so any ID the product returns can be asked for again; even at the minimum of 18 bytes a 36-byte ID such as a UUID keeps its reference. A time is a value and follows <code>max_value_bytes</code>.</p>
+<p>The identifier rule applies to the types whose references are not keyed, since a keyed reference is a token of fixed length:</p>
+<ul>
+<li>A record whose stable ID is over the cap gets no reference. A search lists it as unreferenced, with the reason <code>stable-id-over-bound</code>, and any other read leaves it out and counts it under that reason.</li>
+<li>A relationship whose stable ID is over the cap is shown as one with no stable ID.</li>
+<li>A pattern hop or a path step whose stable ID is over the cap is shown without it, and the path is kept.</li>
+<li>An evidence reference over the cap is shown as unreadable.</li>
+<li>A time over the bound is left out.</li>
+<li>An ID the caller supplies in a request (to look up, open, read saved references, load a relationship) is not held to the cap: the read only echoes it, so its size is bounded by the request itself, up to the longest value the API accepts (100,000 UTF-16 code units). A long reference that a person or a saved investigation holds is still looked up, opened and read exact; it is a record the source returns on its own with an ID over the cap that gets no reference, and so is added to no result. The per-read figure above counts the identifiers a read discovers. An echoed ID is repeated wherever the read refers to its record (each relationship end, aggregate reference, match, hop and path step), so it can add up to about <code>elements * 2 * (6 * its length + 2)</code> bytes to that figure: a read about a long supplied reference can exceed the figure in proportion to that reference. The amount stays finite, since the elements of a read are bounded by <code>max_page</code> or <code>heavy_op_threshold</code>.</li>
+<li>None of these is counted as a cut value.</li>
+</ul>
+<p>An expansion page also carries <code>endsOverBound</code>, present only when above zero: the number of relationships of that page left out because an end's stable ID is over the cap (an aggregate counts its members), with the quality <code>exact</code> for the rows that page read. Only relationships the mapping would show as an edge are counted. The page lists them as <code>unreferencedLinks</code>, one entry for each relationship type, direction and far entity type (with <code>members</code> when more than one), and never an ID, a title or a reference of the far end; the members add up to <code>endsOverBound</code>. When a cursor is withheld, the read still says that there is more. A pattern run shows the <code>readBounded</code> notice. An expansion's page carries <code>nextPageWithheld</code>, and its count is the one read for the count, or unknown. A search cursor holds no value of the source, so it is never withheld.</p>
+<p>Reads of the product's own system templates (the connection, privilege, index and schema checks) return names, counts and flags, never a value of the source, so nothing in them is cut. A stored answer replayed for a repeated request keeps the bound it was read under.</p>
+<h2 id="defaults">Defaults<a class="headerlink" href="#defaults" title="Permanent link">&para;</a></h2>
+<p>Only <code>type</code>, <code>label</code> and <code>stable_id</code> are required for an entity type, so a minimal mapping is usable on day one: a generic icon, the stable ID as the title, the first mapped properties as key properties, no style rules. The mapping is the projection list: a property that is not mapped is never read or shown.</p>
+<h2 id="drafting-a-mapping-with-neburyx-init">Drafting a mapping with neburyx init<a class="headerlink" href="#drafting-a-mapping-with-neburyx-init" title="Permanent link">&para;</a></h2>
+<p><code>neburyx init</code> reads the schema of a Neo4j database and writes a draft mapping, so that you fill in a few choices instead of writing the file. It reads names only: the labels, relationship types and property keys the database holds, and its indexes and constraints. It never reads a property value, so none is in the draft. It needs no application database and no mapping file; it needs the address of the source and the names of the two environment variables that hold the login.</p>
+<pre><code class="language-bash">GRAPH_USER=… GRAPH_PASSWORD=… neburyx init --source my-graph --uri bolt://graph.example:7687 --username-env GRAPH_USER --password-env GRAPH_PASSWORD --out neburyx.yaml
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--source</code></td>
+<td>Required. The ID of the source in the draft, written by the same rule as a source <code>id</code> in a mapping</td>
+</tr>
+<tr>
+<td><code>--uri</code></td>
+<td>Required. The address of the server, checked by the same rule as a source <code>uri</code></td>
+</tr>
+<tr>
+<td><code>--database</code></td>
+<td>The database to read. It defaults to <code>neo4j</code></td>
+</tr>
+<tr>
+<td><code>--username-env</code>, <code>--password-env</code></td>
+<td>The names of the environment variables that hold the login. They default to <code>NEO4J_USERNAME</code> and <code>NEO4J_PASSWORD</code>, and the draft writes the same names into its <code>auth</code> block. Their values are never printed or written</td>
+</tr>
+<tr>
+<td><code>--connect-wait-ms</code></td>
+<td>How long the first connection may take, in milliseconds: it sets the wait for a connection, the timeout to make one and the timeout of each read of <code>init</code>. It defaults to 8000 and may be from 1000 to 9000 (a read ends after 10,000 ms whatever the wait). A name that resolves to an address that does not answer can take longer than the 2,000 ms the rest of the product waits for a connection. A connection that could not be made in time is reported as <code>The source could not be reached.</code></td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>A file to write the draft to. It must not exist: <code>init</code> never overwrites a file. Without it the draft goes to standard output</td>
+</tr>
+</tbody>
+</table>
+<p>A worked run on the banking demo graph (<code>domain-packs/banking-fraud</code>, built by <code>tools/demo-graph</code>), trimmed. The draft is what <code>init</code> printed for that database; the stable ID candidates are the properties of its uniqueness constraints, the <code>search</code> candidates are its indexes:</p>
+<pre><code class="language-bash">GRAPH_USER=… GRAPH_PASSWORD=… neburyx init --source banking-demo --uri bolt://graph.example:7687 --database banking --username-env GRAPH_USER --password-env GRAPH_PASSWORD
+</code></pre>
+<pre><code class="language-text">sources:
+  - id: &quot;banking-demo&quot;
+    uri: &quot;bolt://graph.example:7687&quot;
+    database: &quot;banking&quot;
+    auth:
+      kind: basic
+      username_env: GRAPH_USER
+      password_env: GRAPH_PASSWORD
+    entities:
+      # TODO: keep the labels that are entity types and delete the others; rename a type if you want a different name in the app.
+      - type: &quot;Account&quot;
+        label: &quot;Account&quot;
+        # stable ID: the property that names one node. Properties on a uniqueness or key constraint of this label: accountId
+        stable_id: TODO
+        # TODO search: a list of properties people search by. Properties on a range or text index of this label: accountId, holderName
+        # TODO pii: the properties that hold personal data
+      ...
+    relationships:
+      - type: &quot;CONNECTS_FROM&quot;
+        from: TODO
+        to: TODO
+      ...
+
+# ...
+# Constraints:
+#   constraint_126b626e: UNIQUENESS on label Merchant, properties merchantId
+#   constraint_2ca2ecf: UNIQUENESS on label Device, properties fingerprint
+#   ...
+</code></pre>
+<p>The login should be one that can only read. <code>init</code> reads through a read-only session, with a few fixed reads, and writes nothing to the source. The reads follow the product's rules (the gate, the mapping's default budgets and its request deadline of 10,000 ms) with one difference: the connection wait, the connection timeout and the read timeout of these reads are the value of <code>--connect-wait-ms</code>, 8,000 ms unless you say otherwise. Each list it reads (labels, relationship types, property keys, indexes, constraints) is cut at 500 names. When a list is cut, the draft says that the database has more than 500 of that kind and that the list is partial; it never states a count it did not read.</p>
+<p>The draft has one entity type for each label, with <code>stable_id: TODO</code>, and one relationship type for each relationship type, with <code>from: TODO</code> and <code>to: TODO</code>. Next to each entity type it lists, as comments, the properties on a uniqueness or key constraint of the label (candidates for the stable ID) and the properties on a range or text index of the label (candidates for <code>search</code>), with a <code>TODO</code> comment for <code>search</code> and for <code>pii</code>. At the end it lists everything it read: every property key, index and constraint. A <code>TODO</code> marks a choice only you can make:</p>
+<ol>
+<li>Keep the labels that are entity types and delete the others, and rename a type if you want a different name in the app.</li>
+<li>Replace each <code>stable_id: TODO</code> with the property that names one node of the label.</li>
+<li>Replace <code>from</code> and <code>to</code> of each relationship type with entity types of the draft, or delete the relationship type.</li>
+<li>Turn the <code>search</code> and <code>pii</code> comments into <code>search:</code> and <code>pii:</code> lists where you want them.</li>
+</ol>
+<p>An entity type or relationship type that keeps a <code>TODO</code> is not a passing mapping: the loader refuses a <code>from</code> or <code>to</code> that names no entity type, and <code>neburyx test-source</code> reports a <code>stable_id</code> that no index or constraint covers. When a name read from the database is itself <code>TODO</code>, the draft writes the markers with a different text, so a marker never names a real label or property. When the database has no labels there is nothing to draft from: <code>init</code> says so, writes nothing and exits <code>1</code>.</p>
+<p><code>init</code> exits <code>0</code> when it made a draft (it also says how many places to fill in, and whether a list was cut), <code>1</code> when it could not (the source could not be reached or refused the sign-in or a read, the database has no labels, or the file exists), and <code>2</code> for a usage error or an address, database name or ID that a mapping would refuse. When the draft is filled in, check it with <code>neburyx test-source</code>, as described next.</p>
+<h2 id="reloading-the-mapping-while-you-edit-it">Reloading the mapping while you edit it<a class="headerlink" href="#reloading-the-mapping-while-you-edit-it" title="Permanent link">&para;</a></h2>
+<p>While you write a mapping you can have the running API read the file again each time you save it. Set <code>NEBURYX_DEV=1</code> before the API starts (with <code>pnpm dev</code>, set it in your shell before the command; see <a href="../run-locally/">run locally</a>) and the API watches the folder of the file <code>NEBURYX_CONFIG</code> names. A moment after a save it reads the file as it does at start, checks it, and, if it is good, serves from it with no restart: a new entity type can be explored, a new source appears on the Sources page and a removed one goes, and the profile of a source that changed is new. The API writes one line to its output for each reload (the IDs of the sources added, changed and removed) or for each refusal (why).</p>
+<p>A reload keeps the mapping that works when it cannot use the file. It refuses, and says why in the output:</p>
+<ul>
+<li>a file that is not valid, with the same message and the same line and column as at start;</li>
+<li>a change to the address, the database or the names of the login variables of a source the API already serves, because that source's connection is made once (restart the API);</li>
+<li>a change to the <code>ai</code> section, and, with the enterprise extension loaded, a change to the set of sources or to a budget, because those are checked once at start (restart the API);</li>
+<li>a mapping that the source gate refuses to build.</li>
+</ul>
+<p>The environment (the logins themselves, <code>DATABASE_URL</code>) is read at start and needs a restart. Saved investigations are judged against the mapping the API holds, as after a restart: one whose source was removed says so. Without <code>NEBURYX_DEV</code>, or with any other value than <code>1</code>, the file is read once, at start, as always. The setting is for development; none of the files that ship sets it, and it is not for production.</p>
+<h2 id="checking-a-mapping">Checking a mapping<a class="headerlink" href="#checking-a-mapping" title="Permanent link">&para;</a></h2>
+<p><code>test-source</code> checks one configured source. It needs the database of the application (<code>DATABASE_URL</code>, after <code>neburyx migrate</code> and one start of the API), the mapping (<code>NEBURYX_CONFIG</code>) and the variables that the mapping's <code>auth</code> names:</p>
+<pre><code class="language-bash">DATABASE_URL=… NEBURYX_CONFIG=… GRAPH_USER=… GRAPH_PASSWORD=… neburyx test-source --name my-graph
+</code></pre>
+<p><code>--write-probe</code> also tries to create one node in a transaction that is always rolled back, to confirm the login cannot write. Use it only in a test environment, never against a source you cannot afford to touch.</p>
+<p>It exits <code>0</code> for pass and warn; <code>1</code> for fail and for any configuration, mapping, database or run error; and <code>2</code> for a usage error or a source name that is not configured.</p>
+<p>A mapping the product refuses when it starts, or when <code>test-source</code> loads it, prints the message described above: the problem, its place in the file and the identifiers involved, never a <code>uri</code>, <code>auth</code> or <code>link</code> value.</p>
+<h3 id="the-report">The report<a class="headerlink" href="#the-report" title="Permanent link">&para;</a></h3>
+<!-- report-lines -->
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Printed when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Source</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Outcome</code></td>
+<td>always: <code>pass</code>, <code>warn</code> or <code>fail</code></td>
+</tr>
+<tr>
+<td><code>State</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Reason</code></td>
+<td>the state has one</td>
+</tr>
+<tr>
+<td><code>Server</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Version supported</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Operations</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Mapping</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Keyed references</code></td>
+<td>an entity type has a personal-data stable ID</td>
+</tr>
+<tr>
+<td><code>Read-only</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Login can write</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Mapping checks</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Checked at</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Degree counts</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>Write probe</code></td>
+<td>with <code>--write-probe</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Mapping checks</code> is followed by one line for each finding, indented, with its severity and message.</p>
+<h3 id="read-only">Read-only<a class="headerlink" href="#read-only" title="Permanent link">&para;</a></h3>
+<p><code>Read-only</code> says how the check came about. <strong>Privileges inspected</strong> means the server listed the login's privileges and none lets it write. <strong>Write probe</strong> means the opt-in probe was used. <strong>Not verified</strong> means neither could be done, and <code>Login can write</code> then says <code>unknown</code>. Not verified is stated honestly: it is not a pass. A Neo4j Community server cannot list privileges, so on a Community demo server the report says <code>Read-only: not verified</code> and <code>Login can write: unknown</code>.</p>
+<p>A login that can write makes the outcome <code>warn</code>, never <code>fail</code>.</p>
+<h3 id="the-reason">The reason<a class="headerlink" href="#the-reason" title="Permanent link">&para;</a></h3>
+<p>When <code>Reason</code> is printed, it is one of these. Each says what to do.</p>
+<!-- reasons -->
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The source could not be reached.</td>
+<td>Check the <code>uri</code>, the network and that the server is running</td>
+</tr>
+<tr>
+<td>The source refused the sign-in.</td>
+<td>Check the user name and password in the variables the mapping names</td>
+</tr>
+<tr>
+<td>The credentials named in the mapping are not set.</td>
+<td>Set the variables <code>username_env</code> and <code>password_env</code> name</td>
+</tr>
+<tr>
+<td>The database named in the mapping does not exist on the server.</td>
+<td>Check <code>database</code></td>
+</tr>
+<tr>
+<td>The source refused the read.</td>
+<td>Give the login the right to read</td>
+</tr>
+<tr>
+<td>The source did not answer in time.</td>
+<td>Try again; if it repeats, check the load on the server</td>
+</tr>
+<tr>
+<td>The server version is not on the support matrix.</td>
+<td>Use a supported Neo4j version (Neo4j 5.26 LTS or a 2026 release)</td>
+</tr>
+<tr>
+<td>The server listed privileges that could not be read, so read-only is not verified.</td>
+<td>Read-only stays unverified; check the login by hand</td>
+</tr>
+<tr>
+<td>The login can write to the source; give Neburyx a login that can only read.</td>
+<td>Give Neburyx a read-only login</td>
+</tr>
+</tbody>
+</table>
+<p>When the mapping does not fit the source, the reason takes one of three forms, depending on the findings. The reasons above come first: a login that can write, an unsupported version and privileges that could not be read take precedence over the two warning forms, and <code>(and &lt;n&gt; more)</code> is printed only when more than one check fails.</p>
+<!-- reasons: mapping -->
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>The mapping does not fit the source: &lt;message&gt; (and &lt;n&gt; more). Fix the source, then run test-source or test it from the Sources page.</code></td>
+<td>a finding fails</td>
+</tr>
+<tr>
+<td><code>The mapping could not be fully checked: &lt;message&gt;</code></td>
+<td>something was not verified</td>
+</tr>
+<tr>
+<td><code>The mapping has warnings: &lt;message&gt;</code></td>
+<td>a finding warns</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-degree-counts">The degree counts<a class="headerlink" href="#the-degree-counts" title="Permanent link">&para;</a></h3>
+<p>For each entity type that is the start or the end of a relationship type, <code>test-source</code> asks whether the server can count a node's relationships cheaply, and prints <code>cheap</code>, <code>not cheap</code> or <code>could not tell</code> for it, and the server it was found on. A degree count adds warnings and never changes the outcome or the state.</p>
+<h2 id="the-mapping-checks">The mapping checks<a class="headerlink" href="#the-mapping-checks" title="Permanent link">&para;</a></h2>
+<p><code>test-source</code> reads the database's schema, one read after another through the same gate as every other read, and compares it with the mapping. It never creates anything: when a check asks for an index or a constraint, you or your database owner creates it, using the database's own documentation on <a href="https://neo4j.com/docs/cypher-manual/current/indexes/">indexes</a> and <a href="https://neo4j.com/docs/cypher-manual/current/constraints/">constraints</a>.</p>
+<p>A <strong>fail</strong> stops the start when the source answers the start-up check, and the message lists each failing finding. For a source that was down at start, the check runs when it first answers, and a fail then sets the source to <code>unavailable</code> with the reason while the API keeps running (see <a href="../source-state/">source state</a>). A <strong>warn</strong> stops nothing. <strong>info</strong> is advice.</p>
+<!-- checks -->
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Severity</th>
+<th>What it means, and what to change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td>fail</td>
+<td>No node carries the entity type's label. Fix <code>label</code>, or the graph</td>
+</tr>
+<tr>
+<td><code>relationship-type</code></td>
+<td>fail</td>
+<td>No relationship of the type exists. Fix <code>type</code>, or the graph</td>
+</tr>
+<tr>
+<td><code>search-index</code></td>
+<td>fail</td>
+<td>A <code>search</code> property has no index. Create a single-property RANGE or TEXT index on that label and property</td>
+</tr>
+<tr>
+<td><code>reference-index</code></td>
+<td>fail</td>
+<td>A <code>reference</code> property has no index. Create a single-property RANGE or TEXT index on that label and property</td>
+</tr>
+<tr>
+<td><code>evidence-index</code></td>
+<td>fail</td>
+<td>An <code>evidence</code> property has no index. Create a single-property RANGE or TEXT index on that relationship type and property</td>
+</tr>
+<tr>
+<td><code>index-failed</code></td>
+<td>fail</td>
+<td>An index exists but cannot be used. Rebuild it</td>
+</tr>
+<tr>
+<td><code>stable-id-unindexed</code></td>
+<td>fail</td>
+<td>An entity's <code>stable_id</code> has neither a uniqueness constraint nor a RANGE index. Create a uniqueness constraint</td>
+</tr>
+<tr>
+<td><code>stable-id-unique</code></td>
+<td>fail</td>
+<td>The <code>stable_id</code> holds a value on more than one node. Make the values unique, then create a uniqueness constraint</td>
+</tr>
+<tr>
+<td><code>sort-index</code></td>
+<td>warn</td>
+<td>A relationship's <code>observed_at</code> has no index. Create a single-property RANGE or TEXT index on that relationship type and property</td>
+</tr>
+<tr>
+<td><code>index-building</code></td>
+<td>warn</td>
+<td>An index is still being built. Wait and run the check again</td>
+</tr>
+<tr>
+<td><code>stable-id-unenforced</code></td>
+<td>warn</td>
+<td>The <code>stable_id</code> has a RANGE index but no constraint. No duplicate was found; create a uniqueness constraint so it stays unique</td>
+</tr>
+<tr>
+<td><code>rel-stable-id-unindexed</code></td>
+<td>warn</td>
+<td>A relationship's <code>stable_id</code> has no index. Create an index on that relationship type and property</td>
+</tr>
+<tr>
+<td><code>rel-stable-id-unconstrained</code></td>
+<td>info</td>
+<td>A relationship's <code>stable_id</code> has no uniqueness constraint. Advice: create one for paging without a repeat or a gap</td>
+</tr>
+<tr>
+<td><code>schema-refused</code></td>
+<td>warn</td>
+<td>The login may not list the schema. The checks were not verified</td>
+</tr>
+<tr>
+<td><code>schema-unreadable</code></td>
+<td>warn</td>
+<td>The answer about the schema could not be read. The checks were not verified</td>
+</tr>
+<tr>
+<td><code>stable-id-unverified</code></td>
+<td>warn</td>
+<td>The duplicate scan did not finish in time. The <code>stable_id</code> was not verified</td>
+</tr>
+</tbody>
+</table>
+<p>The messages, with the names in quotes written as placeholders. <code>&lt;kind&gt;</code> is <code>search</code>, <code>reference</code> or <code>stable id</code> for an entity type, and <code>evidence</code> or <code>sort</code> for a relationship type:</p>
+<!-- messages -->
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): no node carries the label</code></td>
+</tr>
+<tr>
+<td><code>relationship-type</code></td>
+<td><code>Relationship type "&lt;relationship type&gt;" from "&lt;from&gt;" to "&lt;to&gt;": no relationship of the type exists</code></td>
+</tr>
+<tr>
+<td><code>search-index</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): no index on the search property "&lt;property&gt;"</code></td>
+</tr>
+<tr>
+<td><code>reference-index</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): no index on the reference property "&lt;property&gt;"</code></td>
+</tr>
+<tr>
+<td><code>evidence-index</code></td>
+<td><code>Relationship type "&lt;relationship type&gt;" from "&lt;from&gt;" to "&lt;to&gt;": no index on the evidence property "&lt;property&gt;"</code></td>
+</tr>
+<tr>
+<td><code>sort-index</code></td>
+<td><code>Relationship type "&lt;relationship type&gt;" from "&lt;from&gt;" to "&lt;to&gt;": no index on the sort property "&lt;property&gt;"</code></td>
+</tr>
+<tr>
+<td><code>index-building</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): the index on the &lt;kind&gt; property "&lt;property&gt;" is still being built</code></td>
+</tr>
+<tr>
+<td><code>index-building</code></td>
+<td><code>Relationship type "&lt;relationship type&gt;" from "&lt;from&gt;" to "&lt;to&gt;": the index on the &lt;kind&gt; property "&lt;property&gt;" is still being built</code></td>
+</tr>
+<tr>
+<td><code>index-failed</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): the index on the &lt;kind&gt; property "&lt;property&gt;" cannot be used</code></td>
+</tr>
+<tr>
+<td><code>index-failed</code></td>
+<td><code>Relationship type "&lt;relationship type&gt;" from "&lt;from&gt;" to "&lt;to&gt;": the index on the &lt;kind&gt; property "&lt;property&gt;" cannot be used</code></td>
+</tr>
+<tr>
+<td><code>stable-id-unindexed</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): the stable id property "&lt;property&gt;" needs a uniqueness constraint or a RANGE index</code></td>
+</tr>
+<tr>
+<td><code>stable-id-unique</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): &lt;n&gt; values occur more than once in the stable id property "&lt;property&gt;"</code></td>
+</tr>
+<tr>
+<td><code>stable-id-unique</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): 1 value occurs more than once in the stable id property "&lt;property&gt;"</code></td>
+</tr>
+<tr>
+<td><code>stable-id-unenforced</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): no constraint enforces that the stable id property "&lt;property&gt;" is unique; no duplicate was found</code></td>
+</tr>
+<tr>
+<td><code>stable-id-unverified</code></td>
+<td><code>Entity type "&lt;entity type&gt;" (label "&lt;label&gt;"): the stable id property "&lt;property&gt;" could not be checked for duplicates in time</code></td>
+</tr>
+<tr>
+<td><code>rel-stable-id-unindexed</code></td>
+<td><code>Relationship type "&lt;relationship type&gt;" from "&lt;from&gt;" to "&lt;to&gt;": no index on the stable id property "&lt;property&gt;"</code></td>
+</tr>
+<tr>
+<td><code>rel-stable-id-unconstrained</code></td>
+<td><code>Relationship type "&lt;relationship type&gt;" from "&lt;from&gt;" to "&lt;to&gt;": advice: a uniqueness constraint on the stable id property "&lt;property&gt;" is needed for paging without a repeat or a gap</code></td>
+</tr>
+<tr>
+<td><code>schema-refused</code></td>
+<td><code>The index checks were not verified because the login may not list indexes (grant SHOW INDEX and SHOW CONSTRAINT); a search on this source may scan.</code></td>
+</tr>
+<tr>
+<td><code>schema-refused</code></td>
+<td><code>The label and relationship type checks were not verified because the login may not list them.</code></td>
+</tr>
+<tr>
+<td><code>schema-refused</code></td>
+<td><code>The stable id checks were not verified because the login may not read the nodes.</code></td>
+</tr>
+<tr>
+<td><code>schema-unreadable</code></td>
+<td><code>The answer of the source about its &lt;labels and relationship types, indexes or stable ids&gt; could not be read, so that part of the mapping was not verified.</code></td>
+</tr>
+</tbody>
+</table>
+<p>A check that could not finish never passes: when the schema read was refused or could not be read, or the duplicate scan timed out, the result is <strong>not verified</strong> (<code>schema-refused</code>, <code>schema-unreadable</code> and <code>stable-id-unverified</code>), and the report's <code>Mapping checks</code> line says <code>not verified</code>, unless a check also fails, in which case it says <code>fail</code>.</p>
+<p>A <code>search</code> property without an online index is left out of search and named with the reason; the entity type's other properties are still searched.</p>
+<h2 id="a-worked-example">A worked example<a class="headerlink" href="#a-worked-example" title="Permanent link">&para;</a></h2>
+<p>This builds a mapping of the synthetic banking demo graph, which the demo environment loads (see <a href="https://github.com/Neburyx/neburyx/blob/main/deploy/demo/README.md"><code>deploy/demo</code></a>). The shipped <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/banking-fraud/neburyx.yaml"><code>banking-fraud</code> pack</a> is the complete mapping to copy from; the steps below build a part of it.</p>
+<p><strong>Step 1: one entity type.</strong></p>
+<pre><code class="language-yaml">sources:
+  - id: banking-demo
+    uri: &quot;bolt://demo-banking-graph:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: DEMO_NEO4J_USER, password_env: DEMO_NEO4J_PASSWORD }
+    synthetic: true
+    entities:
+      - type: account
+        label: Account
+        stable_id: accountId
+</code></pre>
+<p><strong>Step 2: more types and the relationships between them.</strong></p>
+<pre><code class="language-yaml">sources:
+  - id: banking-demo
+    uri: &quot;bolt://demo-banking-graph:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: DEMO_NEO4J_USER, password_env: DEMO_NEO4J_PASSWORD }
+    synthetic: true
+    entities:
+      - type: account
+        label: Account
+        stable_id: accountId
+      - type: customer
+        label: Customer
+        stable_id: customerId
+      - type: device
+        label: Device
+        stable_id: fingerprint
+    relationships:
+      - type: HOLDS_ACCOUNT
+        from: customer
+        to: account
+      - type: USES_DEVICE
+        from: account
+        to: device
+        stable_id: eventId
+        observed_at: lastSeen
+        evidence: [sourceRecordId]
+</code></pre>
+<p><strong>Step 3: search, display and personal data.</strong></p>
+<pre><code class="language-yaml">sources:
+  - id: banking-demo
+    uri: &quot;bolt://demo-banking-graph:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: DEMO_NEO4J_USER, password_env: DEMO_NEO4J_PASSWORD }
+    synthetic: true
+    entities:
+      - type: account
+        label: Account
+        stable_id: accountId
+        title: &quot;Account {accountId}&quot;
+        search: [accountId, holderName]
+        pii: [{ property: holderName, class: name }, { property: phone, class: phone }]
+        filterable: [status, accountKind]
+        display: { icon: money, key_properties: [accountKind, status, openedOn], state_property: status }
+      - type: customer
+        label: Customer
+        stable_id: customerId
+        title: &quot;{fullName}&quot;
+        search: [customerId, fullName]
+        pii: [{ property: fullName, class: name }, { property: dateOfBirth, class: date }]
+        display: { icon: person, key_properties: [customerId, segment] }
+      - type: device
+        label: Device
+        stable_id: fingerprint
+        search: [fingerprint]
+        filterable: [platform]
+        display: { icon: terminal, key_properties: [platform, firstSeen] }
+    relationships:
+      - type: HOLDS_ACCOUNT
+        from: customer
+        to: account
+      - type: USES_DEVICE
+        from: account
+        to: device
+        stable_id: eventId
+        observed_at: lastSeen
+        evidence: [sourceRecordId]
+        filterable: [channel]
+</code></pre>
+<p>Run on the demo graph, the check passes with no finding. On a Neo4j Community server it prints <code>Read-only: not verified</code>, as explained above. If a label is wrong, say <code>Acount</code> for <code>Account</code>, the check fails and says so:</p>
+<pre><code class="language-text">  fail: Entity type &quot;account&quot; (label &quot;Acount&quot;): no node carries the label
+</code></pre>
+<p>The two shipped packs, <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/banking-fraud/neburyx.yaml"><code>banking-fraud</code></a> and <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/insurance-claims/neburyx.yaml"><code>insurance-claims</code></a>, are each a working mapping you can copy: its README explains <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md#start-from-a-pack">how to start from a pack</a>. A pack holds no code, and the same image serves every pack.</p>
+<h2 id="saved-investigations-when-a-mapping-changes">Saved investigations when a mapping changes<a class="headerlink" href="#saved-investigations-when-a-mapping-changes" title="Permanent link">&para;</a></h2>
+<p>A saved investigation is tied to its source, not to a mapping version, so editing the mapping does not break saved work. When an investigation is opened and the mapping has changed since it was saved, a banner says so and each change is handled:</p>
+<ul>
+<li>An entity or relationship type that is no longer mapped shows as “No longer mapped”.</li>
+<li>A saved property filter names the entity type or relationship type it applies to, so two types with a property of one name keep separate filters. A filter on a property that is no longer mapped, or no longer filterable, is dropped and listed in the banner as <code>&lt;type&gt;.&lt;property&gt;</code>. A filter on a field that is now a <code>pii</code> field is dropped too and listed as "now a sensitive field". A filter whose kind the mapping now declares differently is dropped and listed as "the kind of value changed". A filter on a <code>pii</code> field is never saved in the first place.</li>
+<li>Rolling back to an image from before property filters were saved on their type: the older image cannot open a saved investigation that holds such a filter, so clear the property filters on the newer image before rolling back, or return to the newer image to open it (an investigation with no property filter is unaffected), as for <code>kinds</code>.</li>
+<li>A field newly marked <code>pii</code> is masked under the current setting, never the setting at the time of saving. The banner names the field only when a saved filter on it was dropped, because the previous mapping is not kept; otherwise it says “Some fields are newly sensitive and are shown masked.”</li>
+</ul>
+<p>The next autosave records the current mapping. A source ID that is pointed at a different database is a different case, handled by the operator; see the install guide.</p>
+<h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">Domain packs</a>: two working mappings, and the depth on keyed identifiers, links, paging and degree counts.</li>
+<li><a href="../run-locally/">Run it locally</a>: run the app against your own Neo4j.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../using-neburyx/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Using Neburyx">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Using Neburyx
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../filtered-expansion/" class="md-footer__link md-footer__link--next" aria-label="Next: Filtered expansion">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Filtered expansion
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 &middot; <a href="https://github.com/Neburyx/neburyx">Source on GitHub</a> &middot; <a href="https://github.com/Neburyx/neburyx/releases/latest">Latest release</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

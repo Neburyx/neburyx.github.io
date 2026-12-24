@@ -1,0 +1,2669 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+      
+      
+      
+        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/architecture-checks/">
+      
+      
+        <link rel="prev" href="../kit-artifacts/">
+      
+      
+        <link rel="next" href="../coding-guidelines/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Architecture checks - Neburyx documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#architecture-checks" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Neburyx documentation" class="md-header__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neburyx documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture checks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neburyx documentation" class="md-nav__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neburyx documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try-with-demo-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install without cloning, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-seed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo data, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-locally/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neburyx user guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-neburyx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtered-expansion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered expansion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layouts and physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pattern definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aml-typologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AML typologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch the AI features on
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watchlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watchlists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-lookup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-rebind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A source pointed at another database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source state with several API copies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-timeout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query timeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cancellation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuzz-suite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input fuzz suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/supernode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supernode benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ranked-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking the neighbors of a supernode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ai-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/audit-durable-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durable audit of a read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kit-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kit artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#no-way-around-the-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No way around the gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-system-principal-and-the-system-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The system principal and the system runner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-write-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The write probe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-statement-may-contain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a statement may contain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community-code-never-imports-ee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Community code never imports ee/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Community code never imports ee/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-imports-of-the-ai-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The imports of the AI packages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-vendored-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The vendored libraries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-scanned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is scanned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-checks-cannot-see" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the checks cannot see
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-domain-words-in-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No domain words in code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-web-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The web client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test containers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-checked-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved checked lists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tools-the-assistant-offers-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The tools the Assistant offers a model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-assistant-sends-no-traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The assistant sends no traces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-schema-changes-of-a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No schema changes of a source
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unused-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding unused code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working on the documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All pages, with a line on each
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#no-way-around-the-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No way around the gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-system-principal-and-the-system-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The system principal and the system runner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-write-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The write probe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-statement-may-contain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a statement may contain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#community-code-never-imports-ee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Community code never imports ee/
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Community code never imports ee/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-imports-of-the-ai-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The imports of the AI packages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-vendored-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The vendored libraries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-scanned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is scanned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-checks-cannot-see" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the checks cannot see
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-domain-words-in-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No domain words in code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-web-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The web client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test containers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pattern-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-checked-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved checked lists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tools-the-assistant-offers-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The tools the Assistant offers a model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-assistant-sends-no-traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The assistant sends no traces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-schema-changes-of-a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No schema changes of a source
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="architecture-checks">Architecture checks<a class="headerlink" href="#architecture-checks" title="Permanent link">&para;</a></h1>
+<p>Several checks run with the unit tests (<code>pnpm test</code>, and in CI the <code>unit</code> job, which runs the same tests as three jobs, <code>pnpm test:unit:web</code>, <code>pnpm test:unit:api</code> and <code>pnpm test:unit:rest</code>, so each has the cores of its runner) and fail the build when code breaks a structural rule.
+The first lives in <code>tools/workspace-checks/src/architecture/</code> and reports the file, line and import that breaks the
+rule. The second, <a href="#no-domain-words-in-code">no domain words in code</a>, lives in <code>tools/workspace-checks/src/domain-words/</code>
+and reports the file, line and word. The <a href="#the-web-client">web client rules</a> are a third group, in the same folder as the first. A fourth, <a href="#test-containers">test containers</a>, reports a container started without the retry helper. A fifth, <a href="#pattern-events">pattern events</a>, reports a statement that changes or removes one. A sixth, <a href="#audit-routing">audit routing</a>, reports an audit event or sink that is not accounted for. A seventh, <a href="#the-assistant-sends-no-traces">the assistant sends no traces</a>, reports a way around the guard on the tracing variables. An eighth, <a href="#no-schema-changes-of-a-source">no schema changes of a source</a>, reports a statement that creates, changes or drops an index or a constraint. A ninth, <a href="#saved-checked-lists">saved checked lists</a>, reports a list saved anywhere but its route.</p>
+<h2 id="no-way-around-the-gate">No way around the gate<a class="headerlink" href="#no-way-around-the-gate" title="Permanent link">&para;</a></h2>
+<p>Every source read goes through the gate. The check reads imports: a file in <code>services/</code>,
+<code>packages/</code> or <code>apps/</code> may import these only where the table says.</p>
+<table>
+<thead>
+<tr>
+<th>Import</th>
+<th>Allowed in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the <code>neo4j-driver</code> package or a subpath</td>
+<td><code>services/api/src/sources/</code></td>
+</tr>
+<tr>
+<td>a module under <code>services/api/src/sources/</code></td>
+<td><code>services/api/src/gate/</code> and <code>services/api/src/sources/</code></td>
+</tr>
+<tr>
+<td>the gate's executor modules: <code>gate/executor.ts</code>, <code>gate/execute.ts</code>, <code>gate/deps.ts</code>, and the two that take an executor to build a gate, <code>gate/gate.ts</code> and <code>gate/assemble.ts</code></td>
+<td><code>services/api/src/gate/</code> and <code>services/api/src/sources/</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Test files (<code>*.test.*</code> in any scanned extension), <code>services/api/src/testing/</code>, the <code>testing/</code> folders of <code>tools/ask-eval/src</code> and <code>tools/summary-suite/src</code>, and <code>packages/test-neo4j/</code> (the package the Neo4j tests use to reach their server) are exempt, because they fake or seed the
+  outside world. Production code may not import or re-export them.</li>
+<li>A re-export of a restricted module is allowed only in a restricted module, so <code>gate/types.ts</code> cannot pass <code>executeRead</code>
+  on. Re-exports read: <code>export … from</code>, <code>export *</code>, an import followed by <code>export { x }</code>, <code>export default x</code>, <code>export = x</code>, an
+  exported constant that is just the binding or a property of it, <code>module.exports = x</code>, and an exported type written with an
+  inline <code>import('…')</code>.</li>
+<li>Routes use the <code>Gate</code> they are handed, through the types <code>Gate</code>, <code>GateRequest</code> and <code>GatePage</code>. Outside <code>gate/</code> and <code>sources/</code>, production code can reach the gate only through the module that exports <code>createSourceGate</code> (next section).</li>
+<li>A relative specifier names a file when it carries an extension (<code>./sources.js</code> is a file next to a folder <code>sources/</code>, not
+  the folder), a folder when it ends in <code>/index</code> (with or without an extension), and either when it has no extension; the
+  check reads an extensionless specifier whichever way is stricter for the rule at hand.</li>
+<li>Reads: <code>.ts</code>, <code>.tsx</code>, <code>.mts</code>, <code>.cts</code>, <code>.js</code>, <code>.jsx</code>, <code>.mjs</code> and <code>.cjs</code>. Static imports, type-only imports, inline type
+  imports (<code>import('…')</code> in a type, also <code>typeof import('…')</code>), <code>import x = require('…')</code>, <code>export … from</code>, and <code>import()</code>
+  and <code>require()</code> with a literal specifier. A query or fragment on a relative specifier is ignored.</li>
+</ul>
+<p>Plain values are made in <code>services/api/src/sources/plain-values.ts</code>, on the way out of the adapter: the gate and the normalizer never see a driver object, and a value the adapter does not know becomes <code>{ $type: 'unsupported' }</code>, not the raw value.</p>
+<p>A profiled template (its Cypher starts with <code>PROFILE</code>, declared with <code>profile</code> and only for system templates) is a read like any other: it runs in a read transaction through the same executor, so the zones above are unchanged, and the plan comes back in the executor's outcome to the template's <code>normalize</code>.</p>
+<p>When a new place must build the gate with the adapter, change the zones in <code>adapter.ts</code>, so the change is visible in review.</p>
+<h2 id="the-system-principal-and-the-system-runner">The system principal and the system runner<a class="headerlink" href="#the-system-principal-and-the-system-runner" title="Permanent link">&para;</a></h2>
+<p><code>createSourceGate</code> builds the gate and the Neo4j executor from the mapping, and returns the user <code>Gate</code> (which has <code>run</code> only), a separate
+system runner and a <code>close()</code>. Routes receive only the <code>Gate</code>; the system runner goes to the startup check, the scheduled ping and the schema reads of <code>neburyx init</code>. Two rules
+keep the capabilities where they belong (<code>tools/workspace-checks/src/architecture/gate-capabilities.ts</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Import</th>
+<th>Allowed in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the system-principal module, <code>gate/system-principal.ts</code></td>
+<td><code>services/api/src/gate/</code></td>
+</tr>
+<tr>
+<td>the module that exports <code>createSourceGate</code>, <code>gate/source-gate.ts</code></td>
+<td><code>services/api/src/gate/</code>, <code>services/api/src/start.ts</code>, <code>services/api/src/source-test/command.ts</code> (the <code>test-source</code> command builds its own gate and uses only the <code>Gate</code> it returns) and <code>services/api/src/init/command.ts</code> (the <code>init</code> command builds its own gate and runs its fixed schema reads through the system runner, so it needs no application database)</td>
+</tr>
+</tbody>
+</table>
+<p>Test files (<code>*.test.*</code>) and <code>services/api/src/testing/</code> are exempt, as above. A re-export of either module is never allowed, even from a file
+that may import it, so <code>gate/types.ts</code>, <code>start.ts</code>, <code>source-test/command.ts</code> and <code>init/command.ts</code> cannot pass the system principal or the system runner on. Both rules read the same
+imports and re-exports as the adapter check, in the folders <code>services/</code>, <code>packages/</code> and <code>apps/</code>, and report the file, line and import.</p>
+<h2 id="the-write-probe">The write probe<a class="headerlink" href="#the-write-probe" title="Permanent link">&para;</a></h2>
+<p>The product reads. The one place that writes is the opt-in write probe of <code>neburyx test-source --write-probe</code>: it opens its own driver, runs <code>CREATE ()</code> in a write
+transaction and always rolls it back (see the probe's module, <code>services/api/src/sources/write-probe.ts</code>). It does not go through the gate, so three rules confine it:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Import</th>
+<th>Allowed in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adapter-access</code></td>
+<td>the one module under <code>services/api/src/sources/</code> that a file outside <code>gate/</code> and <code>sources/</code> may import: <code>sources/write-probe.ts</code></td>
+<td><code>services/api/src/source-test/command.ts</code> (one exception in <code>adapter.ts</code>; every other <code>sources/</code> module is still reported there)</td>
+</tr>
+<tr>
+<td><code>write-probe</code></td>
+<td><code>sources/write-probe.ts</code></td>
+<td><code>services/api/src/source-test/command.ts</code> only. A file under <code>gate/</code> or <code>sources/</code> is reported too, and the command never re-exports it</td>
+</tr>
+<tr>
+<td><code>test-source-command</code></td>
+<td>the command module, <code>services/api/src/source-test/command.ts</code></td>
+<td><code>services/api/src/cli.ts</code> only, with no re-export</td>
+</tr>
+<tr>
+<td><code>init-command</code></td>
+<td>the command module, <code>services/api/src/init/command.ts</code></td>
+<td><code>services/api/src/cli.ts</code> only, with no re-export</td>
+</tr>
+</tbody>
+</table>
+<p>The tester takes the probe as an optional function whose type is declared in <code>source-test/probe.ts</code>, so it imports nothing from <code>sources/</code>; the route builds its tester without
+one. Test files and <code>services/api/src/testing/</code> are exempt, as above, and static, type-only and dynamic imports and every form of re-export are read the same way.
+<code>services/api/src/sources/readonly.test.ts</code> adds a scan: no file of the adapter names a write access mode or a managed or one-shot query method, and <code>commit</code> is among
+those words; only the probe's module is exempt from the write access mode, and it is checked instead for the absence of <code>commit</code> and the managed and one-shot methods.</p>
+<h2 id="what-a-statement-may-contain">What a statement may contain<a class="headerlink" href="#what-a-statement-may-contain" title="Permanent link">&para;</a></h2>
+<p>A template's statement is fixed text with markers; the gate writes in only names from the source's allowlist, each quoted by the one helper (<code>quoteName</code>), and every other value is a parameter. The template catalog refuses, when it is built, a template whose declaration does not match its statement: a marker for an entity type, a relationship type or a stable ID that no declared parameter backs; a gate-filled parameter used and not declared; and, for a template that repeats a branch for each target of a list, a branch marker that is not used exactly once for that list, a branch text that holds anything but the label and property placeholders, a statement without an enclosing <code>LIMIT $limit + 1</code>, or no <code>usedProperties</code> naming the targets. A target that is not an allowlisted pair of entity type and property, or that appears twice, makes the request <code>INVALID_REQUEST</code> before any read.</p>
+<p>A search branch also returns the entity type of its target as a parameter, never as text in the statement: the gate writes <code>$branchEntityTypes[i]</code> for the branch at position <code>i</code> and fills <code>branchEntityTypes</code> itself with the entity types of the validated, allowlisted targets in branch order. The name is reserved: a template may not declare it in its parameter schema or read it in its own Cypher, so a request cannot set it. A search template that pages reads after the cursor in element ID order (<code>ORDER BY elementId(…)</code>, with the keyset predicate on <code>$cursor</code>) in every branch and in the union; the type-ahead prefix read is the one search template that is not paged, and neither its branches nor its statement may read <code>$cursor</code> or sort.</p>
+<p>The relationship context template is declared the same way: its Cypher is exactly the one <code>@relatedContext(hits)</code> marker, it is not paged, it names its stable-ID indexes and its empty case, and it lists its two parameters (the hits and the exact matches) as lists of references, whose keyed stable IDs the gate reads back from their tokens before the parameters are checked. The gate writes one branch for each mapping row that joins an entity type of one list to a type of the other, <code>out</code> before <code>in</code>, each binding both ends by their stable ID before the relationship pattern, and fills <code>contextBranches</code> itself (the name is reserved like <code>branchEntityTypes</code>). The statement returns the positions of the hit and of the exact match, the relationship type and the direction, at most one row for each hit, and no property value.</p>
+<p>The shared-attribute template is declared the same way: its Cypher is exactly the one <code>@sharedAttribute(attributeType)</code> marker, its schema has the anchor's entity type, the attribute's entity type and the relationship type as text (declared as entity and relationship parameters), it reads its anchor by a reference, it is not paged and says that a cut means a lower bound, it names the stable-ID index and the properties it uses, and its schema has neither a limit nor a count cap, which the gate fills. The gate writes the statement from the one mapping row that joins the anchor's type to the attribute's type by the relationship type: every name is quoted from the allowlist, the stop-list property comes from the derived rules over the same types, and every request value is a parameter. The anchor's attribute nodes and the pairs it reads are bounded by <code>$countCap + 1</code>, the matches by <code>$limit + 1</code>, and the evidence shown for a match by a fixed number.</p>
+<p>The linked-entities template is declared the same way: its Cypher is exactly the one <code>@linkedEntities(targetType)</code> marker, its schema has the anchor's entity type and the target's entity type as text and the relationship types as a list (declared as entity and relationship parameters), it reads its anchor by a reference, it is not paged and says that a cut means a lower bound, it names the stable-ID index and the properties it uses, and its schema has neither a limit nor a count cap, which the gate fills. It also declares its hop parameter and the most hops it reads; the gate refuses a request for more than the lower of that and the source's <code>max_hops</code> with <code>QUERY_BUDGET_EXCEEDED</code> and the cap in <code>details.maxHops</code>, and the catalog refuses a declaration whose parameter is not a whole number in its schema or whose maximum is outside 1 to 4. The gate writes the statement from the mapping rows of the listed relationship types: every name is quoted from the allowlist, the direction is the request's or the one the anchor's type has in the rows, and every request value is a parameter; the statement has no variable-length pattern. The anchor's neighbors, the second steps and the relationships counted around each intermediate entity are bounded by <code>$countCap + 1</code>, an intermediate entity with more relationships than <code>$countCap</code> is not traversed, and the matches are bounded by <code>$limit + 1</code>.</p>
+<p>The count each of the two pattern templates reads before it runs (the heavy-operation estimate) is declared with the same shape and <code>count: true</code>: it is a built-in template of its own (<code>shared-attribute-count</code>, <code>linked-entities-count</code>) that is not in <code>PRESET_TEMPLATES</code>, has no name or description, and is never named by a route, a list or a preset. Its statement is written by the gate from the mapping, stops at <code>$countCap + 1</code>, and returns a count and flags only. The checks above apply to it unchanged, and the fuzz closed set holds its statements.</p>
+<p>A template a pattern can bind (<code>PRESET_TEMPLATES</code>) is listed to clients by <code>GET /v1/templates</code>, so the catalog refuses, when it is built, one that has no <code>name</code> or no <code>description</code>; the list names only the templates the catalog the gate validates against has and allows for the source, and reads no source.</p>
+<p>A pattern definition is defined once, in <code>packages/contracts/src/pattern.ts</code>: a workspace check fails when any other file in <code>apps</code>, <code>packages</code>, <code>services</code>, <code>tools</code> or <code>ee</code> builds an object schema with a step key (<code>arrivesAt</code>), so the API and the web import the one definition. <code>POST /v1/patterns/validate</code> and <code>POST /v1/patterns/preview</code> read no source: they answer from the mapping and the definition, so they are on the list of routes that read no source of the fuzz completeness test, the cancellation suite and the concurrency suite, with the reason, and they are counted by the rate limiter as coverage is. <code>POST /v1/patterns/run</code> reads the source through the gate, so it is on the other lists: it has a case in the cancellation routes test and the cancellation suite, a reason in the concurrency suite (the slot is the gate's), an entry in the rate routes test (counted once) and in the response sweep and the contract check, and a case, <code>pattern:run</code>, in the closed-set builder of the fuzz suite, whose pattern statements are a sample and not every statement the compiler can write. Its request holds <code>definition</code> as an object and restates no step schema. <code>POST /v1/patterns/{id}/run</code> reads the source only through the same two services, so it is on the same lists (a case in the cancellation routes test, a reason in the concurrency suite, the rate routes test, the response sweep, the contract check and the case <code>saved-pattern:run</code> of the closed-set builder, which writes no statement of its own).</p>
+<p>The edge template is declared the same way: its Cypher is exactly the one <code>@edgeLoad(type)</code> marker, its schema has the edge type, the two entity types and the stable ID as text, it is not paged and says that a row beyond its limit means a duplicate, and it names the index of the relationship's <code>stable_id</code> property and the properties it uses. The gate writes the statement from the one mapping row that joins the two entity types by the edge type and holds a <code>stable_id</code>, each name quoted by <code>quoteName</code>, and refuses a request that names no such row before any read.</p>
+<p>The batched reads of entities and of stored edges (<code>entity-load-many</code>, <code>edge-load-many</code>) are declared as bounded reads of a list: the template names the list parameter that bounds it (<code>boundedBy</code>), declares <code>rows: 'bounded'</code>, is not paged, and its schema has that parameter as a list (the catalog refuses a template that does not). The schemas themselves hold the list to at most 100 elements, each a strict object; the entity read's elements are references, whose keyed stable IDs the gate reads back from their tokens before the parameters are checked, and every one names the entity type of the read. The gate refuses, before any read, a list longer than the limit of the request, so a row is never cut. The statement is fixed text with the same markers as the single read (<code>@entity</code>, <code>@stableId</code> or <code>@edgeLoad</code>, written from the allowlist, the list name a plain name the template declares); the stable IDs are elements of a list parameter, matched as text and as the integer they may be, and each ID reads at most two nodes or relationships through the index and answers its first by element ID, so no neighborhood is read. Both statements carry an index seek hint, so the planner never scans the index or starts from an end whatever the statistics say; the hint needs the range index on the stable ID property, which the gate checks before the read when it can list the indexes (a source with only a text index on that property is refused by the server when the list cannot be read, so the request answers <code>INTERNAL_ERROR</code> and never answers as missing). Each row names its position in the list (inside it, increasing, none twice, or the read is refused) and whether another record has the ID; the normalizer reads each row as the single read does, and the redact stage and the audit event are those of a single read.</p>
+<p>The catalog also refuses a template that does not say what its row limit means. A paged template declares nothing more; one that is not paged declares exactly one of <code>rows: 'one'</code> (a single aggregate row), <code>rows: 'bounded'</code> (a read whose rows its input bounds, so a row beyond the limit is refused), <code>cutMeans: 'duplicate'</code> (a second row means a second record with the same stable ID) or <code>cutMeans: 'lowerBound'</code> (the rows are the first ones of more, and the count is a lower bound). A read of a template that is not paged and declares no <code>cutMeans</code> that returns more rows than its limit is refused as <code>INTERNAL_ERROR</code> (tagged <code>read-cut</code> in the log), audited, with no row returned, so no list is ever cut short silently.</p>
+<p>The gate's index guard reads the schema through the system runner only, with the one fixed <code>schema-indexes</code> template, for a template that declares <code>indexNeeds</code>; the reader the gate hands out (<code>IndexReader</code>) runs nothing else, and only for a principal the policy allows, whatever the source's last check showed. The <code>Gate</code> itself has the one member <code>run</code>.</p>
+<p>The paged expand read takes an optional time window the same way. The window is two instants, <code>windowFrom</code> and <code>windowTo</code>, given together or not at all, and they are parameters: the statement compares each relationship's own <code>observed_at</code> property (a name from the mapping allowlist, quoted by <code>quoteName</code>) with them and never writes a date into the text. A relationship type with no <code>observed_at</code> in the mapping is not filtered, and the answer says so. The count form of the read takes the same two parameters. The three window comparisons (expand, shared-attribute and linked-entities) are written by the one module <code>gate/templates/window-condition.ts</code>. See <a href="../filtered-expansion/">Filtered expansion</a>.</p>
+<p>Every statement that finds an element by its stable ID names the index in a <code>USING INDEX SEEK</code> hint: the entity and edge reads (single and batched), the anchors of the expand, degree, shared-attribute, linked-entities, pattern, shortest-paths, derived and aggregate statements, and the per-row lookups of the relationship context. The hint keeps the planner from scanning the index when the server has no statistics of it (a fresh index, or one filled after the last sample), so whether a read seeks does not depend on a state the server fills in the background. A hint does not protect a read whose index is gone, so the gate's index guard refuses such a read first. When the source will not list its indexes the statement is sent as it is, for a single read as for a batched one: with no index at all the server answers with a warning and a scan, and with a TEXT index only it fails, which the person sees as the gate's mapped error <code>INTERNAL_ERROR</code> with the reason <code>read-failed</code> (audited), never as the server's own text. A check (<code>gate/stable-id-seek.test.ts</code>) renders every template of the catalog and fails for a lookup with no hint.</p>
+<p>A property of a node or a relationship that a condition reads, in a match that already has an anchor, is written <code>coalesce(x.property)</code> and not <code>x.property</code>. The two have the same value, but a plain read lets the planner start the match from an index on the property and join to the anchor instead of expanding from it, and on Neo4j 5.26 a plan driven from an index by a negated type test returned rows missing the elements that have no value for the property (one row short in an expand, a short count in an aggregate), with or without statistics. The wrapped read cannot be served by an index. This holds only while the planner does not see through the wrapper, and it was measured on 5.26 only: a check (<code>gate/predicate-reads.test.ts</code>) fails for a direct read in such a condition, and two Neo4j tests are the guard, to be rechecked on every Neo4j upgrade, <code>gate/anchor-seek.neo4j.test.ts</code> (every anchor statement seeks on a database with no index statistics) and <code>gate/index-oracle.neo4j.test.ts</code> (every template returns the rows of the same data with the indexes dropped, with and without statistics). The lookups that a seek hint serves are the one exception: the hint needs the direct read. The wrapper has a measured cost, accepted: against the statements before it, on a 100,000-relationship node (5.26.33, median of three runs of the refined-read benchmark, same db hits), the pages ranked by a relationship property and the loose-filter page are 15 to 19% slower at p50, a page ranked by a neighbor property about 7%, while the page with no filter, most recent first, is 31% faster at 100,000 and 77% faster at 10,000.</p>
+<p>A file query is the one read whose statement is not written by the code: its text is the query of an intent in the operator's Ask folder, never text of a request or of a template (the template's own Cypher is empty, and the catalog refuses any other template that has none). The gate finds it by the request's source and the intent's name, so a query runs only for the source whose folder holds it; checks it again (the clause allowlist and the names of its parameters, and the SHA-256 the folder holds for it); and sends it with the request's values, as text, as its only parameters. The read is a read transaction on the source's database, with the source's <code>max_page</code> as its row cap and its timeouts; the gate's limit is the only limit the request can have. A result is refused, before any row is returned, unless every column is a node or a relationship of the source's mapping, and the distinct nodes and relationships of a whole result may not pass the source's <code>heavy_op_threshold</code>; the adapter never converts a data map that holds a <code>$type</code> key, so a query cannot build a node. A read transaction allows <code>LOAD CSV</code> and read procedures; only the clause check stops them, so it is not optional. The audit event of a run holds the intent's name and the hash of its query, never a value.</p>
+<p>The checks read the code. The <a href="../fuzz-suite/">input fuzz suite</a> tests the same rule at run time: it sends hostile requests and shows that every statement the executor sees is a fixed template with allowlisted names, except the file query, which has no route of its own and whose statement is the folder's text.</p>
+<h2 id="community-code-never-imports-ee">Community code never imports <code>ee/</code><a class="headerlink" href="#community-code-never-imports-ee" title="Permanent link">&para;</a></h2>
+<p><code>ee/</code> holds the code of the Enterprise and AI features. It is open source and ships in the one image, but Community code never depends on it: <code>ee/</code> plugs in through the contract Community defines (<code>ProfileExtension</code> in <code>packages/contracts</code>) and the registry in <code>services/api/src/profile/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open-core</code></td>
+<td>A production file under <code>services/</code>, <code>packages/</code>, <code>apps/</code>, <code>tools/</code> or <code>deploy/</code> that imports a path inside <code>ee/</code>, or a package named <code>@neburyx/ee-*</code>, in any form: static, type-only, side-effect, <code>import()</code> or <code>require()</code> with a literal, <code>export … from</code>, <code>export *</code></td>
+</tr>
+<tr>
+<td>the workspace check</td>
+<td>A package outside <code>ee/</code> that lists an <code>@neburyx/ee-*</code> package in <code>dependencies</code>, <code>peerDependencies</code> or <code>optionalDependencies</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Test files (<code>*.test.*</code>), <code>services/api/src/testing/</code>, <code>tools/ask-eval/src/testing/</code>, <code>tools/concurrency-suite/src/testing/</code> and <code>tools/summary-suite/src/testing/</code> are exempt, as in the other checks, and so is <code>devDependencies</code>: a test of the real extension in <code>services/api</code> uses <code>@neburyx/ee-ask</code> that way. A production file next to a test file is still reported.</li>
+<li>Four files may import <code>ee/</code>: <code>deploy/docker/entrypoint.mjs</code>, the entry script of the image, <code>tools/dev/entry/enterprise-entry.mjs</code>, the one <code>pnpm dev</code> starts the migrate step and the API through, <code>tools/ask-eval/entry/ask-eval-entry.mjs</code>, which hands the classifier of the enterprise code to the evaluation tool, and <code>tools/summary-suite/entry/summary-eval-entry.mjs</code>, which hands the summarizer of the enterprise code to the summary evaluation command. The first two register the loader of the enterprise code; the rest of <code>deploy/</code> and <code>tools/</code> is scanned like any other folder. The scripts are exempt by name, not by folder.</li>
+<li><code>ee/</code> code is scanned by the other checks that apply to it: the adapter and gate-capability checks read <code>ee/</code> (so it cannot import the Neo4j driver, <code>sources/</code>, the gate's executor or the system principal), the test container check reads it, and the domain-word check reads <code>ee/ask</code>. <code>ee/</code> code may import the types of Community packages.</li>
+<li>The check reads literal specifiers. A specifier built at run time cannot be read, like the cases in <a href="#what-the-checks-cannot-see">What the checks cannot see</a>; review covers it.</li>
+<li>Fixtures: one tree for each import form and exemption under <code>tools/workspace-checks/fixtures/architecture/ee-*</code>.</li>
+</ul>
+<h3 id="the-imports-of-the-ai-packages">The imports of the AI packages<a class="headerlink" href="#the-imports-of-the-ai-packages" title="Permanent link">&para;</a></h3>
+<p>The <code>ai-imports</code> check (<code>tools/workspace-checks/src/architecture/ai-imports.ts</code>, run by its test on the real tree) gives each package of <code>ee/</code> a short list of the packages its production files may import, besides its own files and Node built-ins. Inside <code>ee/ask</code>, the agent's folders (each folder directly under <code>ee/ask/src</code> whose name starts with <code>agent</code>, matched on a directory boundary, so a new file or folder is covered with no edit) have a narrower list: <code>@neburyx/contracts</code>, <code>@neburyx/ee-assistant-agent</code> (the host dispatch and its tools), <code>@neburyx/ee-audit</code>, <code>pg</code> and <code>zod</code>. No model runtime, provider, agent framework, Neo4j driver or path into the API. A relative import that leaves those folders may reach only the provider-free seams the check names: the types of <code>ee/ask/src/assistant/thread-store.ts</code>, and <code>ee/ask/src/assistant/analysis-input.ts</code> with the projection folder it imports. The code that composes the agent with the settings of the extension (<code>ee/ask/src/compose-agent.ts</code>) is outside the folders and keeps the rules of <code>ee/ask</code>. A report names the file, the line, the import and the rule.</p>
+<h2 id="the-vendored-libraries">The vendored libraries<a class="headerlink" href="#the-vendored-libraries" title="Permanent link">&para;</a></h2>
+<p>The <code>kit-imports</code> check (<code>tools/workspace-checks/src/architecture/kit-imports.ts</code>) fails when a file imports <code>@neburyx-kit/graph-analysis</code> (a library of the <a href="https://github.com/Neburyx/neburyx-kit">Neburyx Kit</a>), with one exception, or <code>@neburyx-kit/screening</code> from outside <code>services/api/src</code>; it also fails on the <code>testing</code> entry of <code>screening</code> in a file that is not a test file, on a path inside either package, and on a manifest that names <code>graph-analysis</code>, or <code>screening</code> other than the manifest of <code>services/api</code>. <code>graph-analysis</code> is loaded at run time only through <code>agent-kit</code>. The one exception is for tests: the test files under <code>ee/ask/src/assistant/projection/</code> may import its package entry (the analysis runner), to prove that a projection fits the runner the analysis tools use, and the manifest of <code>ee/ask</code> may name it as a development dependency only, never as a production one. A non-test file of that folder, a test file elsewhere, the <code>testing</code> entry, another manifest and a production dependency are all refused, and the check has a test for each. <code>services/api</code> imports <code>screening</code> to check the lists an operator approves.</p>
+<p>No file uses a starter-tool factory of <code>agent-kit</code>, with three exceptions. <code>ee/assistant-agent/src/host-dispatch.ts</code> may use <code>createToolSet</code>: it assembles the tools the host supplies, so the other factories stay banned in it. <code>ee/assistant-agent/src/starter-specs.ts</code> may use <code>createGetElementsSpec</code>, <code>createSearchEntitiesSpec</code>, <code>createExpandToolSpec</code> and <code>createPathToolSpec</code>, which are pure descriptions of a tool (descriptor, schema, parameters, result) that do no I/O; every read they describe runs through the host dispatch and its gate reader. <code>ee/assistant-agent/src/starter-analysis.ts</code> may use the four analysis tools (<code>createFindCyclesTool</code>, <code>createRankAndGroupTool</code>, <code>createFlowSummaryTool</code>, <code>createSharedIdentifiersTool</code>) and <code>createStarterAnalysisRunner</code>, the factory of the runner that serves them: the runner and its registry of algorithms are agent-kit's own, so the module writes no algorithm, and <code>@neburyx-kit/graph-analysis</code> stays reached only through agent-kit. Every other factory (including <code>createScreenListTool</code>) stays banned in each of the three files, each factory of the three exceptions is banned in every other file, <code>ee/ask</code> imports nothing from <code>@neburyx-kit/agent-kit</code> and the tool catalogue nothing from the libraries, and the check has a test for each. The AI code of <code>ee/ask</code> imports only <code>@neburyx-kit/contracts</code> (the types and checks of a projection) and the libraries its model adapters use, nothing from the other kit libraries: it reaches the dispatch and the analysis settings through <code>@neburyx/ee-assistant-agent</code>, whose loader clears the tracing variables first.</p>
+<p><code>ee/assistant-agent/src/analysis-installer.ts</code> builds the analysis tools through <code>starterAnalysisTools</code> and registers them on the host dispatch; it imports types of the library only and no factory, which this check keeps true.</p>
+<p>The runner of the analysis tools that tests build for themselves (<code>analysisRunnerForTest</code>, any settings, a clock and a worker module of the test's own, outside the process's one runner) is not on the main entry of <code>@neburyx/ee-assistant-agent</code>: it is exported by the <code>@neburyx/ee-assistant-agent/testing</code> subpath, from the package's module <code>src/testing.ts</code>, which holds only test helpers. The check (<code>tools/workspace-checks/src/architecture/agent-testing-entry.ts</code>) reads the production files of <code>ee/*/src</code> and <code>services/api/src</code> and reports an import, a type import, a re-export or an <code>import()</code> of that subpath; in <code>ee/assistant-agent</code> it also reports a production module that imports <code>src/testing.ts</code> (the main entry re-exporting it among them) and the name of the helper written in any of its production modules but that one. Test files and the test-support folders (<code>ee/ask/src/testing/</code>, <code>services/api/src/testing/</code> and <code>ee/assistant-agent/src/testing/</code>) are exempt; a test of the package (<code>src/entries.test.ts</code>) requires that the main entry has no such name and that the subpath exports the helper alone.</p>
+<h2 id="what-is-scanned">What is scanned<a class="headerlink" href="#what-is-scanned" title="Permanent link">&para;</a></h2>
+<p>The adapter check reads files under <code>services/</code>, <code>packages/</code>, <code>apps/</code> and <code>ee/</code>. The <a href="#community-code-never-imports-ee">open-core rule</a> reads <code>services/</code>, <code>packages/</code>, <code>apps/</code>, <code>tools/</code> and <code>deploy/</code>.
+The adapter, gate-capabilities and web-client checks do not parse a file whose text cannot hold what they look for: each has a pattern of the words a violation needs (a folder or module name, <code>cytoscape</code>, <code>fetch</code>, a query keyword) and a file holding none of them, and no escape sequence that could spell one (<code>\u0065</code>, <code>\x65</code>, an octal escape), is skipped. The real-tree tests of the first two and of the web-client check run in one file (<code>src/architecture/real-tree.test.ts</code>) that reads the tree once and parses a file for both import checks once; the limit on those tests is set from measurements, with the figures, in that file.
+Both skip <code>node_modules/</code>, <code>dist/</code>, <code>dist-ux/</code> (the build of the browser tests) and <code>.git/</code> folders and do not follow symbolic links (a scanned folder that is itself a
+link is skipped). A requested folder the repository does not
+have is skipped; any other failure, such as a file or a parent folder that cannot be read, fails the check.</p>
+<h2 id="what-the-checks-cannot-see">What the checks cannot see<a class="headerlink" href="#what-the-checks-cannot-see" title="Permanent link">&para;</a></h2>
+<p>They read imports, not calls. They cannot see:</p>
+<ul>
+<li>a specifier built at run time, an absolute path or <code>file:</code> URL, or a path alias or package <code>exports</code> mapping that points
+  into a restricted folder;</li>
+<li>a loader called some other way than <code>require('…')</code> or <code>import('…')</code> (for example <code>module.require(…)</code>, or <code>require</code>
+  stored under another name);</li>
+<li>an executor or adapter handed to a function that declares only a structural type;</li>
+<li>a value forwarded some way other than the listed re-exports (a local copy exported later, a function that wraps a
+  restricted one, a class that extends one).</li>
+</ul>
+<p>Review covers those. The gate has one place that builds it, and the checks keep the modules that hold the executor closed.</p>
+<p>The node search branches (<code>entity-search</code>, <code>entity-search-prefix</code>, <code>entity-related</code>, <code>relationship-evidence</code> and the facet probes of <code>search-facets</code>) are not covered by the two string checks above: they have no anchor, read properties on purpose and are not hinted, so their plans can depend on index statistics in the same way. The oracle suite runs them on its data, with and without statistics and with the indexes dropped, and requires no scan and the oracle's rows; that is a test of the fixture's data, not a guarantee for every graph, and stays a known residual risk.</p>
+<h2 id="no-domain-words-in-code">No domain words in code<a class="headerlink" href="#no-domain-words-in-code" title="Permanent link">&para;</a></h2>
+<p>No entity type, label, relationship type or property key of a shipped domain pack appears as a string literal in
+<code>services/api</code>, <code>apps/web</code> or <code>packages/contracts</code>. Domain wording belongs in a pack under <code>domain-packs/</code>, so one image
+serves any domain with no code change.</p>
+<p><strong>What it reads.</strong> Every <code>domain-packs/*/neburyx.yaml</code>: each entity <code>type</code>, <code>label</code> and <code>stable_id</code>; each relationship
+<code>type</code>, <code>stable_id</code> and <code>observed_at</code>; every property named in <code>search</code>, <code>pii</code>, <code>filterable</code>, <code>sortable</code>, <code>reference</code>, <code>evidence</code> or
+<code>key_properties</code>; the <code>property</code> and <code>observed_at</code> of each <code>degree</code> entry; the <code>state_property</code> and the <code>stop_list_property</code>; and the property names inside <code>title</code> placeholders.
+Preset and rule ids and names, the vocabulary, source ids, addresses, credential variable names and link templates are not
+identifiers. If no pack is found, a pack file is missing, is not valid YAML or has another shape, or a pack yields no
+identifiers, the check fails and names the file; it never passes for nothing.</p>
+<p><strong>What counts as a match.</strong> A string literal, or a template literal with no substitutions, whose whole value equals an
+identifier, compared exactly and with the same case. A phrase that only contains the word ("account settings") is not a match.
+Quoted object keys, element accesses such as <code>row['x']</code>, JSX attribute values and import specifiers are string literals and
+are matched; a JSX attribute value is read after its numeric and basic named character references (<code>&amp;#100;</code>, <code>&amp;amp;</code>) are decoded. Tests and fixtures are scanned too, so a test holds no pack name and reads names from the packs. The check reads
+<code>.ts</code>, <code>.tsx</code>, <code>.mts</code>, <code>.cts</code>, <code>.js</code>, <code>.jsx</code>, <code>.mjs</code> and <code>.cjs</code> files in the three directories, skips <code>node_modules/</code>,
+<code>dist/</code>, <code>dist-ux/</code> and <code>.git/</code>, and does not follow symbolic links.</p>
+<p><strong>When it fails.</strong> Each line gives the file and line, the word, and what the word is in which pack. Rename the literal, move
+the wording into a pack (and read it from there), or, for a word the product itself uses, add it to the allowlist with a reason.</p>
+<p><strong>The allowlist.</strong> <code>tools/workspace-checks/src/domain-words/allowlist.ts</code> lists a word and the reason for it. It holds only
+words that are ordinary in code or part of the product's own vocabulary, such as a property called <code>name</code>. An entry may name
+the files (paths from the repository root) that alone may hold the word; in any other scanned file it is still reported. Use
+that for a word of one screen's copy that a pack also uses; an entry with no files allows the word everywhere. Its tests require
+a reason on every entry, no repeats, that each word is an identifier of a shipped pack, and that the scanned code still uses
+each word as a literal, in each file an entry names, so an entry that nothing uses has to be removed.</p>
+<p><strong>Instruction text.</strong> A second scan, <code>tools/workspace-checks/src/domain-words/ai-text.ts</code>, reads the text the product sends a
+model as instructions: the prompt files in <code>ee/ask/prompts</code> and the sentences in the string literals of <code>ee/ask/src</code>,
+<code>ee/assistant-agent/src</code> and <code>ee/ai-runtime/src</code> (test files and test stand-ins are exempt). It fails on any whole word, in
+any case, that is a type, label, relationship type or property key of any shipped pack, read from the packs themselves, so a
+new pack is covered with no change of code: the assistant must work on another data model with no change, and the names it
+uses come from the mapping at run time. Its allowlist (<code>AI_TEXT_ALLOWLIST</code>) names a word and the reason, for the whole text
+or for one file, and an entry that no text uses fails the check.</p>
+<p><strong>What it cannot see.</strong> Strings built at run time; comments; JSX text, which is where interface copy usually lives; template
+parts that have substitutions; a word spelled or cased differently from the pack; and domain wording in interface copy beyond
+identifiers. Review covers those.</p>
+<h2 id="the-web-client">The web client<a class="headerlink" href="#the-web-client" title="Permanent link">&para;</a></h2>
+<p>Rules for <code>apps/web/src</code>, checked in <code>tools/workspace-checks/src/architecture/web-client.ts</code> (file, line and reason are reported; test files are exempt from the first three):</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What fails the build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reads go through the API client</td>
+<td>a call to <code>fetch</code> with a path that starts with <code>/v1</code> outside <code>apps/web/src/api/</code></td>
+</tr>
+<tr>
+<td>No second type for an API shape</td>
+<td>an <code>interface</code> or an object-shaped <code>type</code> alias, in <code>apps/web/src</code> including the client folder, whose name is also an export of <code>@neburyx/contracts</code> or ends in <code>Response</code>, <code>Request</code>, <code>Payload</code>, <code>Body</code> or <code>Dto</code>. A type derived with <code>z.infer</code> from a contracts schema, one imported from contracts, and a client-only type (transport options, a failure union, component props) pass</td>
+</tr>
+<tr>
+<td>No query text</td>
+<td>an upper-case Cypher clause keyword (<code>MATCH</code>, <code>OPTIONAL MATCH</code>, <code>MERGE</code>, <code>CREATE</code>, <code>RETURN</code>, <code>WITH</code>, <code>UNWIND</code>, <code>SET</code>, <code>REMOVE</code>, <code>DETACH</code>, <code>DELETE</code>, <code>CALL</code>, <code>LOAD CSV</code>) followed by a space and a parenthesis, bracket, brace, identifier or number, in a string, a template or a JSX text</td>
+</tr>
+<tr>
+<td>No database client</td>
+<td>a dependency of <code>apps/web</code> on a graph or database client (a package name that contains <code>neo4j</code>, <code>cypher</code>, <code>bolt</code>, <code>postgres</code>, <code>kysely</code>, <code>mongodb</code>, <code>mysql</code>, <code>sqlite</code>, <code>redis</code> or <code>valkey</code>, or is <code>pg</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The checks are by name and shape, so a duplicate of a contracts type under an unrelated name, or query text assembled from fragments or written in lower case, is for review. Domain words in <code>.tsx</code> files are covered by the check above; ESLint's rules apply to <code>.tsx</code> files too.</p>
+<h2 id="test-containers">Test containers<a class="headerlink" href="#test-containers" title="Permanent link">&para;</a></h2>
+<p>Every container that a test or a tool starts with <code>testcontainers</code> is started inside <code>startWithRetry</code> of <code>packages/test-containers</code>
+(<code>tools/workspace-checks/src/architecture/containers.ts</code>). testcontainers waits a fixed 30 s for a container's host port to be
+bound and has no setting for it, so a stall of the Docker daemon fails a start; the helper starts again after exactly that
+error (three attempts in all) and removes the containers of a failed attempt first. The check reads every file under
+<code>services/</code>, <code>apps/</code>, <code>packages/</code> and <code>tools/</code>, tests included, and reports the file and line of a <code>.start()</code> call on
+<code>new …Container(…)</code> (or on a variable that holds one, found by its scope and by later assignments) that is not inside a <code>startWithRetry(…)</code> call.</p>
+<h2 id="pattern-events">Pattern events<a class="headerlink" href="#pattern-events" title="Permanent link">&para;</a></h2>
+<p>The <code>pattern_events</code> table is append-only: the database refuses an update, a delete and a truncate (the application role has no right to them, and a trigger stops the owner), and no code may try one.
+The check (<code>tools/workspace-checks/src/architecture/pattern-events.ts</code>) reads every source file under <code>services/</code>, <code>apps/</code>, <code>packages/</code>, <code>tools/</code> and <code>ee/</code> and reports the file and line of an <code>UPDATE</code>, a <code>DELETE FROM</code> or a <code>TRUNCATE</code> of that table, written in any case, with or without the <code>public</code> schema or quotes.
+Test files and <code>services/api/src/testing/</code> are not read, because they prove that the table refuses these statements; the migration is SQL and is not read. A statement assembled from fragments is for review.</p>
+<h2 id="saved-checked-lists">Saved checked lists<a class="headerlink" href="#saved-checked-lists" title="Permanent link">&para;</a></h2>
+<p>A checked list is saved by one route, <code>POST /v1/investigations/{id}/checked-lists</code>, and nothing else: no run end, no close, no read and no job stores one.
+The check (<code>tools/workspace-checks/src/architecture/saved-lists.ts</code>) reads every source file under <code>services/</code>, <code>apps/</code>, <code>packages/</code>, <code>tools/</code> and <code>ee/</code> and reports the file and line of an <code>INSERT INTO checked_lists</code> outside the store (<code>ee/ask/src/agent-run/saved-list-store.ts</code>), a call of the store's <code>replaceOwn</code> outside the route (<code>ee/ask/src/agent-run/saved-list.ts</code>), an import of the store or a use of its factory outside the route, the composition that opens it and the extension's entries, and any mention of a saved list in the host's own code under <code>services/api/src/</code> (its close, delete, purge, jobs and routes), which leaves a list to the table's cascade; the host's mapping of an extension's refusal (<code>services/api/src/profile/mount.ts</code>) passes an already-saved refusal's details on and is the one exception.
+Test files, their <code>-test-support</code> modules and <code>services/api/src/testing/</code> are not read, because they drive the store to prove its rules.</p>
+<h2 id="audit-routing">Audit routing<a class="headerlink" href="#audit-routing" title="Permanent link">&para;</a></h2>
+<p>An event that records an outcome or a refusal with no source data is queued and never fails or delays a request; the event of a read of a source, of a model call and of a delivery of stored or source-derived content is stored before the answer is released, and the answer is refused with <code>AUDIT_UNAVAILABLE</code> when it cannot be; the event of a privileged action is written directly, through the transaction of its change. <a href="../audit-events/">Audit events</a> lists every event, which path writes it and why.
+The check (<code>tools/workspace-checks/src/architecture/audit-routing.ts</code>) reads every source file under <code>services/</code>, <code>ee/</code> and <code>packages/</code>, test files and <code>services/api/src/testing/</code> apart, and reports the file and line of:</p>
+<ul>
+<li>an audit sink, the built-in audit store or a queue built (<code>createAuditSink</code>, <code>createAuditStore</code>, <code>createStdoutSink</code>, <code>createAuditQueue</code>, <code>createEventQueue</code>) anywhere but the audit module, the start-up module and the sink's own package (the extension builds none, and its stores are opened through <code>openStores</code>);</li>
+<li>any use of the sink the store mounted (<code>mounted.sink</code>), called or only named, outside the wiring and the start-up module, so an alias cannot hide a call and an event goes through the queued or the privileged member of the seams and never to the store's sink directly;</li>
+<li>the member of the seams that holds the event of a read of a source (<code>readAudit</code>) named anywhere but the seams (where it is a required member, so a seam without it does not type-check), the wiring, the start-up module, the gate, the Community seams and the <code>init</code> command, whose writer keeps nothing and is named as the bootstrap exception; a wiring whose <code>readAudit</code> does not write to the built-in store and await it, or is the queue or the Community default; a gate that records through the queued <code>seams.audit</code> or not through <code>readAuditOf</code>; and a start-up module that does not hand the wiring's member on, so a read is never answered before its event is stored and no other handle takes the member's place;</li>
+<li>an event named in code (an <code>action:</code> or <code>auditAction:</code> of a literal such as <code>export.create</code>, a constant ending in <code>ACTION</code>, the pattern event table, the status change function) that has no row in <code>docs/audit-events.md</code>, or that is written in a file the row does not name;</li>
+<li>a row for an event that is no longer written in the file it names; a privileged row whose writer records through a call on the audit handle that does not pass <code>{ transaction }</code> as its options (a call on <code>refusalAudit</code> and a call that records <code>result: 'failed'</code> are not the privileged success), or, for a writer with no such call, with no file beside it that passes one; and a row about refusals (the table has a result column, so a refused export is queued and a made one is privileged) whose writer has no <code>refusalAudit.record(</code> call.</li>
+<li>a row for an event written under <code>ee/</code>, held to its stated path file by file: a durable row whose file shows no write through the attached durable writer (a call on it, a delivery helper, the audited model call or the refusal of a call whose event could not be stored); a write on the durable writer, or a call of a delivery helper, that is not awaited or returned, or is followed by a <code>.catch</code> that swallows its rejection; a file whose rows are all durable that records through the queued handle (<code>audit</code> or <code>sink</code>); a file whose rows are all queued that writes on the durable writer, or shows no write through the queued handle; and a queued row of the extension with no reason in its last column. Where a file carries both a durable and a queued row, each row needs its own evidence only. The table has no row left that is labelled an exception.</li>
+</ul>
+<p>Which handle a call site holds is not read from the text: the wiring matrix, the export path test and the Postgres tests prove it.</p>
+<p>An event assembled from fragments is for review.</p>
+<h2 id="the-tools-the-assistant-offers-a-model">The tools the Assistant offers a model<a class="headerlink" href="#the-tools-the-assistant-offers-a-model" title="Permanent link">&para;</a></h2>
+<p>The Assistant's agent (the loop of the vendored <code>@neburyx-kit/agent-kit</code> library on LangChain deepagents, run by <code>ee/assistant-agent</code>) may be offered only the tools of the application: the reads that go through the gate (the built-in templates, the intents of the operator's folder, the view read, the saved patterns), the application's own tools (the notes, the summary, the typology) and <code>answer</code>. The loop that filters each request to those tools is the library's. The guard has three parts:</p>
+<ul>
+<li><strong>The allowlist suite</strong> (<code>ee/ask/src/assistant/tool-allowlist.test.ts</code>, with the list written out in <code>ee/ask/src/testing/tool-allowlist.ts</code>) runs a real agent turn on a scripted model and compares the tools at two points: what deepagents assembled for each model request (before its own exclusion and before the product's filter), which may hold the allowlist and a short named list of framework tools that are always created and always removed (<code>read_file</code>, <code>task</code>), and what the model was sent, which must be the allowlist exactly (and <code>answer</code> alone on the last allowed call). A failure names the tool and says whether it is extra or missing. Middleware in the tail of deepagents runs inside the first capture, so a tool added there is seen only by the second.</li>
+<li><strong>Canaries</strong> show each rule failing: a planted extra tool, a default tool named <code>delete</code>, a hole that lets framework tools reach the model (a copy of the installed library's loop with the filter of the last call taken out, written next to it for the test and removed after), and the checks that a text the model writes after or instead of <code>answer</code> is shown nowhere.</li>
+<li><strong>The upgrade guard</strong> (<code>tools/workspace-checks/src/tool-guard-versions.ts</code>) requires exact versions for the five direct packages of <code>ee/assistant-agent</code> and compares the versions <code>pnpm-lock.yaml</code> resolves for them and for the peers deepagents uses (<code>@langchain/langgraph</code>, <code>@langchain/langgraph-checkpoint</code>, <code>@langchain/langgraph-sdk</code>, <code>langsmith</code>) with <code>ee/assistant-agent/tool-guard-versions.json</code>, and a test in <code>ee/assistant-agent</code> requires that the record holds, for the packages the library loop pins (<code>deepagents</code>, <code>langchain</code>, <code>@langchain/core</code>), the versions the library pins. A version that changed fails the check, naming the package and both versions, until the guarded suites have been run against it: <code>NBX_UPDATE_TOOL_GUARD=1 pnpm --filter @neburyx/workspace-checks exec vitest run src/tool-guard-versions.test.ts</code> runs them and writes the record only if they pass. The check runs in the <code>unit</code> job of CI with the rest of <code>tools/workspace-checks</code>. The record is the acknowledgement of a version change, not the guard: a hand edit that sets it to the new versions passes the record check, and what holds the line is that the allowlist suite and the canaries run in the same <code>unit</code> job on every change, whatever the record says.</li>
+</ul>
+<h2 id="the-assistant-sends-no-traces">The assistant sends no traces<a class="headerlink" href="#the-assistant-sends-no-traces" title="Permanent link">&para;</a></h2>
+<p>The LangChain stack under the assistant sends traces to a tracing service when <code>LANGSMITH_*</code> or <code>LANGCHAIN_*</code> variables in the environment ask for it, and a trace carries the question and the case data. <code>ee/assistant-agent</code> deletes those variables from the environment when it is loaded and again each time a turn starts, and passes four of them on only when the operator sets <code>NEBURYX_ASSISTANT_TRACING=on</code> (see <a href="../ai-preview/#traces-stay-off">Traces stay off</a>); the setting never turns on verbose output, because <code>LANGCHAIN_VERBOSE</code> is never one of the four. Two guards do this: the product's (<code>ee/ai-runtime/src/tracing-guard.ts</code>, which <code>ee/assistant-agent</code> re-exports and loads first) and the one in the vendored <code>@neburyx-kit/agent-kit</code> library that runs the loop, which clears the same names at load and again in <code>runAgent</code>. Five checks hold them:</p>
+<ul>
+<li><strong>The package test</strong> (<code>ee/ai-runtime/src/tracing-guard.order.test.ts</code>) loads the built package in a fresh Node process whose environment sets the variables and requires that none is left as soon as the import returns, in the process, a copy of its environment and a child process. In the same process it requires that every other variable behaves as without the guard: read, write, delete, enumerate, spread, assign, and what a child process inherits. It also covers the setting: what is passed on, what is ignored, the incomplete opt-ins, and that a notice names variables and never a value.</li>
+<li><strong>The loop test</strong> (<code>ee/assistant-agent/src/agent-port.process.test.ts</code>) runs a turn of the library's loop through the package in a fresh Node process whose environment sets the variables: with no opt-in none is left in a tool or after the turn, and with the opt-in the four supported variables are kept through the turn and the others are not. The library keeps a guard of its own, so the package hands it the opt-in at the start of each turn; the test fails when it does not.</li>
+<li><strong>The turn tests</strong> (<code>ee/ask/src/assistant/tracing.test.ts</code> and <code>tracing-opt-in.test.ts</code>) run a real assistant turn through the route on a scripted model, with <code>fetch</code> and the <code>http</code> and <code>https</code> request functions replaced by recorders. With the setting off (the variables set before the start, or after it), with it on but a required variable missing, and with only the older names set, they require that no request was made. The second file is the control: with the opt-in the trace is uploaded to the endpoint the operator named, with the question in it, so the first file could have failed. Each file is its own so that the stack's trace client, which is made once from the first environment that traces, is not made by an earlier case.</li>
+<li><strong>The egress check</strong> (<code>ee/ask/src/assistant/tracing-egress.test.ts</code>, with <code>tracing-egress.unguarded.test.ts</code> as its control) runs a full assistant turn with the variables set, through the library's <code>runNoTracingEgressTurn</code>, and requires that no request was made (<code>fetch</code>, <code>http</code> or <code>https</code>) and no payload was logged, with the setting off or absent, with only one family of names set, with <code>LANGCHAIN_VERBOSE</code> alone, with the names in lower case and when a variable is set just before the library's own clear. The control removes the clear and requires that the turn then shows a trace, so the check could have failed.</li>
+<li><strong>The check</strong> (<code>tools/workspace-checks/src/architecture/tracing-guard.ts</code>) reads the syntax of every production file under <code>ee/</code>, <code>services/</code> and <code>packages/</code> and reports the file and line of: a load of the stack (<code>langchain</code>, <code>deepagents</code>, <code>langsmith</code> or a <code>@langchain/*</code> package, by import, re-export, <code>import()</code> or <code>require</code>) outside <code>ee/ai-runtime</code> and <code>ee/assistant-agent</code>; a file of those packages that loads it without the loader of the guard as its first import; a load of it by <code>import()</code>, <code>require</code> or a function made by <code>createRequire</code>; any load in <code>ee/assistant-agent</code> whose module is computed; a loader that does not call the guard at the top of the module or loads anything but the guard; and <code>agent-port.ts</code> or <code>chat-port.ts</code> without a call of the guard. Type-only imports and re-exports, test files and <code>testing/</code> folders are exempt.</li>
+</ul>
+<p>What these do not cover: a LangSmith run opened by code of the product around an assistant turn (the check refuses any load of <code>langsmith</code>, so none exists), a variable set by code of the product in the middle of a turn (it stays in effect until that turn ends and is removed when the next one starts), and a change of the setting while the process runs (it is read at start).</p>
+<h2 id="no-schema-changes-of-a-source">No schema changes of a source<a class="headerlink" href="#no-schema-changes-of-a-source" title="Permanent link">&para;</a></h2>
+<p>The product reads the graph it is pointed at. An index that would speed a ranked read is the operator's to add; the product measures it and says so (<a href="../benchmarks/ranked-read/">ranked reads</a>), and never creates one.</p>
+<p>The check (<code>tools/workspace-checks/src/architecture/source-schema.ts</code>) reads every script file under <code>services/</code>, <code>apps/</code>, <code>packages/</code> and <code>ee/</code> and reports the file and line of a <code>CREATE</code>, <code>DROP</code> or <code>ALTER</code> of an <code>INDEX</code> or a <code>CONSTRAINT</code>, written in any case. Test files, the test support folder <code>services/api/src/testing/</code> (which builds test graphs) and the SQL migrations are exempt.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kit-artifacts/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kit artifacts">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kit artifacts
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../coding-guidelines/" class="md-footer__link md-footer__link--next" aria-label="Next: Coding guidelines">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Coding guidelines
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 &middot; <a href="https://github.com/Neburyx/neburyx">Source on GitHub</a> &middot; <a href="https://github.com/Neburyx/neburyx/releases/latest">Latest release</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

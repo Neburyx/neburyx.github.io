@@ -1,0 +1,3333 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+      
+      
+      
+        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/identity/">
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../watchlists/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Set up sign-in - Neburyx documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#set-up-sign-in" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Neburyx documentation" class="md-header__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neburyx documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Set up sign-in
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neburyx documentation" class="md-nav__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neburyx documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try-with-demo-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install without cloning, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-seed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo data, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-locally/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neburyx user guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-neburyx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtered-expansion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered expansion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layouts and physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pattern definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aml-typologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AML typologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch the AI features on
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-the-authenticator-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make the authenticator key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Make the authenticator key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-the-key-is-lost-or-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the key is lost or changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-how-people-reach-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose how people reach it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choose how people reach it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loopback-add-the-sign-in-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback: add the sign-in settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-at-a-reverse-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS at a reverse proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-and-invite-the-first-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and invite the first Administrator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start and invite the first Administrator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-an-invite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue an invite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-and-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join and sign in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-your-own-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change your own password
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lockout-limits-and-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lockout, limits and sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-is-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something is refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manage-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manage accounts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manage accounts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disable-or-let-a-person-back-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disable, or let a person back in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replace-a-lost-password-or-authenticator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replace a lost password or authenticator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replace-an-account-or-change-its-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replace an account, or change its role
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-sign-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single sign-on
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Single sign-on">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-at-the-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register at the provider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Keycloak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-the-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-provider-whose-certificate-a-private-authority-signed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A provider whose certificate a private authority signed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-and-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and sign in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-and-teams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles and teams
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-a-sign-in-does-not-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a sign-in does not complete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#break-glass-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Break-glass account
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Break-glass account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-make-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you make it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replace-or-unlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replace or unlock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-in-with-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in with it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-is-protected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it is protected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is recorded
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watchlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watchlists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-lookup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-rebind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A source pointed at another database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source state with several API copies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-timeout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query timeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cancellation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuzz-suite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input fuzz suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/supernode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supernode benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ranked-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking the neighbors of a supernode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ai-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/audit-durable-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durable audit of a read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kit-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kit artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unused-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding unused code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working on the documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All pages, with a line on each
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-the-authenticator-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make the authenticator key
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Make the authenticator key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-the-key-is-lost-or-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the key is lost or changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-how-people-reach-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose how people reach it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choose how people reach it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loopback-add-the-sign-in-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback: add the sign-in settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-at-a-reverse-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS at a reverse proxy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-and-invite-the-first-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and invite the first Administrator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Start and invite the first Administrator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-an-invite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Issue an invite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#join-and-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Join and sign in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-your-own-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change your own password
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lockout-limits-and-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lockout, limits and sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-is-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something is refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manage-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manage accounts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manage accounts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#disable-or-let-a-person-back-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disable, or let a person back in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replace-a-lost-password-or-authenticator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replace a lost password or authenticator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replace-an-account-or-change-its-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replace an account, or change its role
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-sign-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single sign-on
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Single sign-on">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register-at-the-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register at the provider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Keycloak
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-the-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-provider-whose-certificate-a-private-authority-signed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A provider whose certificate a private authority signed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-and-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and sign in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-and-teams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles and teams
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-a-sign-in-does-not-complete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a sign-in does not complete
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#break-glass-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Break-glass account
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Break-glass account">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-make-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you make it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replace-or-unlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replace or unlock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-in-with-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign in with it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-is-protected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it is protected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is recorded
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="set-up-sign-in">Set up sign-in<a class="headerlink" href="#set-up-sign-in" title="Permanent link">&para;</a></h1>
+<p>By default Neburyx has no sign-in: everyone who reaches it acts as one local user. This guide turns on <strong>user-based sign-in</strong> on a fresh install: Neburyx keeps the accounts itself, and each person signs in with a password and a code from an authenticator app. With <a href="#single-sign-on">single sign-on</a> (<code>auth.mode: sso</code>) people sign in at your organization's identity provider instead.</p>
+<p>Sign-in is part of the published image from 0.2.0 on (<a href="../install/#install-without-cloning-the-repository">the install guide</a> names the tag). Its code is in <code>ee/auth</code>, built into the same one image as the rest of Neburyx and under the same Apache-2.0 licence; there is no licence key or edition switch. The application loads it where <code>auth.mode</code> is set in the mapping file, and only there.</p>
+<h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>This is for isolated testing.</strong> Roles do not limit which data a person can read: a person is an Administrator, an Investigator or a Viewer, and each of the three can read every source. With single sign-on a person can also have no role, and then reads nothing. Give accounts only to people who may see all of it, and do not rely on sign-in to protect a graph of real people.</li>
+<li><strong>You need</strong> Docker Engine 28 or later with Docker Compose 2.24 or later (<code>docker version</code>, <code>docker compose version</code>), and <code>openssl</code> (1.1.1 or later, for <code>req -addext</code>, if you make your own certificate authority). With an older Docker Engine, other machines on the same network segment can reach a port published on <code>127.0.0.1</code>.</li>
+<li><strong>Use a fresh application database.</strong> The mode is fixed at the first start: it is stored in the database, and a server whose mapping names another mode does not start. An install that has already started without sign-in stays without it. Do not point sign-in at a database that holds work you need to keep.</li>
+<li><strong>Follow <a href="../install/#install-without-cloning-the-repository">Install</a> up to and including <a href="../install/#step-2-write-the-settings-file">the step that writes <code>.env</code></a></strong>, and do not start the stack yet: steps 1 and 2 make <code>config/neburyx.yaml</code> and <code>.env</code>, which this guide then adds to. This guide needs no file beyond the ones those steps make; it writes the others itself. The order is: Install's mapping and <code>.env</code>, then <a href="#make-the-authenticator-key">the key</a>, then the <a href="#choose-how-people-reach-it">sign-in blocks</a> of your arrangement, and only then <a href="#start-and-invite-the-first-administrator">the first start</a>. Every command here runs in the Compose folder (<code>neburyx-install</code> if you installed without cloning, <code>deploy/compose</code> in a clone).</li>
+<li><strong>Run one API process.</strong> Sign-ins in progress and request counts are held in its memory.</li>
+<li><strong>Read <a href="#limitations">Limitations</a></strong> at the end of this guide before you rely on sign-in.</li>
+</ul>
+<h2 id="make-the-authenticator-key">Make the authenticator key<a class="headerlink" href="#make-the-authenticator-key" title="Permanent link">&para;</a></h2>
+<p>This is for user-based sign-in. <a href="#single-sign-on">Single sign-on</a> needs it only if you keep a <a href="#break-glass-account">break-glass account</a>. Neburyx encrypts each account's authenticator secret with a key that you give it. Make one, once:</p>
+<!-- identity:key -->
+
+<pre><code class="language-bash">( umask 077
+touch source.env &amp;&amp; chmod 600 source.env || exit 1
+if grep -q '^NEBURYX_TOTP_KEY=' source.env; then
+  echo &quot;NEBURYX_TOTP_KEY is already set; not changed&quot;
+else
+  key=$(openssl rand -base64 32) &amp;&amp; [ ${#key} -eq 44 ] || { echo &quot;no key was written&quot; &gt;&amp;2; exit 1; }
+  printf '\nNEBURYX_TOTP_KEY=%s\n' &quot;$key&quot; &gt;&gt; source.env
+fi )
+</code></pre>
+<p><code>source.env</code> is the file that holds your secrets: git and the image build leave it out, and the <code>api</code> and <code>migrate</code> services read it. The key is never written in <code>neburyx.yaml</code>; the mapping only names the variable that holds it. <code>docker compose config</code> prints the values of this file, so do not share that output. When you <a href="../install/#the-source-login">add a source's login</a>, add to this file and do not replace it.</p>
+<p>Keep a copy of the key with your other secrets.</p>
+<h3 id="if-the-key-is-lost-or-changed">If the key is lost or changed<a class="headerlink" href="#if-the-key-is-lost-or-changed" title="Permanent link">&para;</a></h3>
+<p>This section is for user-based sign-in; for the break-glass account's key, see <a href="#before-you-make-it">Before you make it</a>. There is no key rotation. With another key the application still starts, but no stored authenticator can be read, so nobody who already has an account can sign in. The sign-in page shows only its generic failure. A right password and code that are refused for this reason count toward no lock and not toward the break-glass alert, so retrying locks nobody (the limits on attempts still count each try); each one writes the warning <code>identity.authenticator_key_mismatch</code> with the account's ID to the log, and that line points at the key. For a person's account, <code>recovery-link --reset authenticator</code> makes a working authenticator; for the break-glass account, run <code>create --replace</code> with the key the server has. The refusal of <code>recovery-link --reset password</code> ("the key in the variable auth.totp_key_env names does not open this account's authenticator") tells you the key is wrong, but run it only for a person you are about to recover: where the key is right it issues a real link, which ends that person's sign-ins, replaces any earlier recovery link and clears a lock.</p>
+<p>If you have the original key, put it back in <code>source.env</code> and recreate the application with the command below. Nothing else is needed, except for anyone who set up an authenticator while another key was in place: replace or recover their account, as below. If you do not have it, remove the <code>NEBURYX_TOTP_KEY</code> line from <code>source.env</code>, run the command above to make a new key, and recreate the application the same way:</p>
+<!-- identity:restart -->
+
+<pre><code class="language-bash">docker compose up --wait --force-recreate api
+</code></pre>
+<p>Recreating the application drops sign-ins that are in progress.</p>
+<p><strong>With a new key</strong>, each account needs a new authenticator. A <a href="#replace-a-lost-password-or-authenticator">recovery link</a> is made for that and keeps the account and what it saved. Issuing one signs the person out, so issue it when the person can use it. The command is this one, with <code>--reset authenticator</code>; <code>--reset password</code> is no use here: the new key cannot open the account's old authenticator, so the command refuses with exit code 1 and names <code>--reset authenticator</code>, and a password link made before the change shows the page's expired state ("This link has expired or was already used."):</p>
+<!-- identity:recover-authenticator -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin recovery-link --reset authenticator jordan.example
+</code></pre>
+<p>The person needs their password as well. If someone has lost that too, replace their account with a new one:</p>
+<ol>
+<li>Issue an <a href="#issue-an-invite">invite</a> for a new Administrator under a sign-in name that is not in use. Have that person join before you go on: the last active Administrator cannot be disabled, and a second active Administrator ends that rule. Signing in as them is a good check that their authenticator works.</li>
+<li>For each old account you replace, run the <a href="#disable-or-let-a-person-back-in">disable command</a> with its sign-in name, then invite the same name again with the role the person should have, and have the person join again. What the person saved stays with the old account.</li>
+</ol>
+<p>Changing the key ends nothing: a person who is already signed in stays signed in until the sign-in ends by itself, the account is disabled, or a recovery link is issued or used for it. While a sign-in is alive in a browser, <code>/signin</code> takes it on to the application, so to test the new key sign out first.</p>
+<h2 id="choose-how-people-reach-it">Choose how people reach it<a class="headerlink" href="#choose-how-people-reach-it" title="Permanent link">&para;</a></h2>
+<p>Sign-in sends a password, so Neburyx accepts it in two arrangements only. In both, the application's own port stays published on <code>127.0.0.1</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Arrangement</th>
+<th>Who it is for</th>
+<th>What it protects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Loopback</strong></td>
+<td>Trying it on one machine</td>
+<td>Nothing on the network is exposed: the port is published on <code>127.0.0.1</code> only. There is no TLS, so every program on the machine is trusted.</td>
+</tr>
+<tr>
+<td><strong>TLS at a reverse proxy</strong></td>
+<td>People on other machines, for an isolated test deployment</td>
+<td>The browser's connection to the proxy is encrypted and the browser checks the certificate. The proxy reaches the application over a network inside Docker.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loopback-add-the-sign-in-settings">Loopback: add the sign-in settings<a class="headerlink" href="#loopback-add-the-sign-in-settings" title="Permanent link">&para;</a></h3>
+<p>Add these two blocks to <code>config/neburyx.yaml</code>, at the top level, beside <code>sources</code>:</p>
+<!-- identity:mapping-loopback -->
+
+<pre><code class="language-yaml">auth:
+  mode: user_based
+  organization: Example Organization
+  totp_key_env: NEBURYX_TOTP_KEY
+server:
+  public_url: &quot;http://localhost:8080&quot;
+</code></pre>
+<p><code>organization</code> is the name the sign-in pages show; leave it out to show none. <code>public_url</code> is the address browsers use. Open <code>http://localhost:8080</code> under exactly that host name: <code>http://127.0.0.1:8080</code> is refused. If you set <code>NEBURYX_PORT</code>, use that port here. Then <a href="#start-and-invite-the-first-administrator">start and invite</a>.</p>
+<h3 id="tls-at-a-reverse-proxy">TLS at a reverse proxy<a class="headerlink" href="#tls-at-a-reverse-proxy" title="Permanent link">&para;</a></h3>
+<p>This example runs nginx beside the application and gives it a certificate from a certificate authority you make yourself. It uses <code>neburyx.example.test</code>; replace it with your host name everywhere it appears. The name must resolve to this machine for the people who use it (to try it on one computer, add the line <code>127.0.0.1 neburyx.example.test</code> to its hosts file, or give <code>curl</code> <code>--resolve neburyx.example.test:443:127.0.0.1</code>). To switch a running loopback install to this arrangement, only the mapping file and the Compose settings change; the database and the accounts stay.</p>
+<p><strong>1. Make the folder for the proxy's files.</strong></p>
+<!-- identity:tls-folder -->
+
+<pre><code class="language-bash">( umask 077; mkdir -p tls )
+</code></pre>
+<p><strong>2. Put a server certificate in it.</strong> Use one of two ways.</p>
+<p><em>Your organization issues certificates:</em> put the server certificate, followed by its intermediate certificates, in <code>tls/server.pem</code>, and its key in <code>tls/server.key</code> with mode <code>0600</code>. Browsers that already trust your organization's authority need nothing more. Skip to the next step.</p>
+<p><em>You make your own authority:</em></p>
+<!-- identity:certificates -->
+
+<pre><code class="language-bash">( set -eu; umask 077
+for file in tls/ca.pem tls/ca.key tls/server.pem tls/server.key; do [ ! -e &quot;$file&quot; ] || { echo &quot;$file exists; nothing replaced&quot; &gt;&amp;2; exit 1; }; done
+openssl req -x509 -newkey rsa:3072 -nodes -days 365 -subj &quot;/CN=Neburyx local authority&quot; -addext &quot;basicConstraints=critical,CA:TRUE&quot; -addext &quot;keyUsage=critical,keyCertSign,cRLSign&quot; -keyout tls/ca.key -out tls/ca.pem
+openssl req -newkey rsa:3072 -nodes -subj &quot;/CN=neburyx.example.test&quot; -keyout tls/server.key -out tls/server.csr
+printf 'subjectAltName=DNS:neburyx.example.test\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n' &gt; tls/server.ext
+openssl x509 -req -in tls/server.csr -CA tls/ca.pem -CAkey tls/ca.key -CAcreateserial -days 365 -extfile tls/server.ext -out tls/server.pem
+)
+</code></pre>
+<p>It replaces nothing, and <code>openssl</code> prints rows of progress dots, which is expected. If it stops part-way, delete the <code>ca.*</code> and <code>server.*</code> files it made in <code>tls/</code> and run it again.</p>
+<p>Each browser that opens the application must then trust <code>tls/ca.pem</code>: import it as a trusted certificate authority (on macOS, open the file in Keychain Access and set it to Always Trust; other systems and browsers have their own import). A freshly made authority is trusted by no browser until it is added to the computer's trust store, and until then a browser may refuse the page outright, with no warning page to click past. Do not tell people to click through a certificate warning. <code>tls/ca.key</code> can sign a certificate for any name that those browsers will accept, so move it off this machine, or delete it and make a new authority next time. Both certificates expire after 365 days.</p>
+<p><strong>3. Configure the proxy.</strong> Save this as <code>tls/nginx.conf</code>:</p>
+<!-- identity:nginx -->
+
+<pre><code class="language-nginx">server {
+    listen 443 ssl;
+    server_name neburyx.example.test;
+
+    ssl_certificate /etc/nginx/tls/server.pem;
+    ssl_certificate_key /etc/nginx/tls/server.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    # room for the largest request, an evidence capture
+    client_max_body_size 13m;
+    # Docker's name server, so that a re-created api container is found again
+    resolver 127.0.0.11 valid=10s;
+
+    location / {
+        set $api http://api:8080;
+        proxy_pass $api;
+        proxy_http_version 1.1;
+        proxy_set_header Connection &quot;&quot;;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_buffering off;
+        proxy_read_timeout 300s;
+    }
+}
+</code></pre>
+<p>The application believes <code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> only from a proxy you list, and the proxy must overwrite what a client sent, as above.</p>
+<p><strong>4. Add the proxy to the stack.</strong> Save this as <code>compose.tls.yaml</code>, next to <code>compose.yaml</code>, which you do not change:</p>
+<!-- identity:compose-tls -->
+
+<pre><code class="language-yaml">services:
+  api:
+    networks: [default, edge]
+  proxy:
+    image: nginx:1.30.9
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - &quot;${NEBURYX_TLS_PORT:-443}:443&quot;
+    volumes:
+      - ./tls/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./tls/server.pem:/etc/nginx/tls/server.pem:ro
+      - ./tls/server.key:/etc/nginx/tls/server.key:ro
+    networks:
+      edge:
+        ipv4_address: 172.31.250.10
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.31.250.0/24
+</code></pre>
+<p>The proxy has a fixed address so that the application can be told to trust it, and nothing else. If Docker says the subnet overlaps another network, choose another one and change the proxy's address here and in <code>server.trusted_proxies</code> in the last step, keeping it a single address (<code>/32</code>). Keep nginx on a current release: use the newest 1.30 release rather than an older one. Unlike the application's own port, the proxy's port is published on every address of this machine. If port 443 is taken, or your Docker cannot publish ports below 1024, set <code>NEBURYX_TLS_PORT</code> in <code>.env</code> to another port and put that port in <code>server.public_url</code>.</p>
+<p><strong>5. Tell Compose to use both files</strong>, so that every later command does too:</p>
+<!-- identity:compose-file -->
+
+<pre><code class="language-bash">grep -q '^COMPOSE_FILE=' .env &amp;&amp; echo &quot;COMPOSE_FILE is already set; add compose.tls.yaml to it&quot; || printf '\nCOMPOSE_FILE=compose.yaml:compose.tls.yaml\n' &gt;&gt; .env
+</code></pre>
+<p>A <code>COMPOSE_FILE</code> variable set in your shell wins over the one in <code>.env</code>: unset it. Then check that the proxy is selected; this lists service names only:</p>
+<!-- identity:services -->
+
+<pre><code class="language-bash">docker compose config --services
+</code></pre>
+<p>It must list <code>proxy</code> with the others. The list also holds names such as <code>NEBURYX_DB_ADMIN_PASSWORD-letters-and-digits-only</code>: they belong to the Compose files' own checks of the passwords in <code>.env</code>, and are expected.</p>
+<p><strong>6. Add the sign-in settings</strong> to <code>config/neburyx.yaml</code>, at the top level, beside <code>sources</code>. If you made the loopback blocks first, delete them and put these in their place: two <code>auth</code> or two <code>server</code> keys are refused.</p>
+<!-- identity:mapping-tls -->
+
+<pre><code class="language-yaml">auth:
+  mode: user_based
+  organization: Example Organization
+  totp_key_env: NEBURYX_TOTP_KEY
+server:
+  public_url: &quot;https://neburyx.example.test&quot;
+  trusted_proxies: [&quot;172.31.250.10/32&quot;]
+</code></pre>
+<p><code>public_url</code> is the address browsers use, with the port if it is not 443.</p>
+<p>To check the proxy before anyone signs in, run <code>curl --resolve neburyx.example.test:443:127.0.0.1 --cacert tls/ca.pem https://neburyx.example.test/readyz</code> after the start below; it answers 200. Signing in over <code>https</code> can be shown only in a browser that trusts <code>tls/ca.pem</code>, because a <code>curl</code> call to a sign-in route is refused by design.</p>
+<h2 id="start-and-invite-the-first-administrator">Start and invite the first Administrator<a class="headerlink" href="#start-and-invite-the-first-administrator" title="Permanent link">&para;</a></h2>
+<p>Start the stack:</p>
+<!-- identity:start -->
+
+<pre><code class="language-bash">docker compose up --wait
+</code></pre>
+<p>If the stack already runs (an earlier loopback install, say), use <code>docker compose up --wait --force-recreate api</code> so the changed mapping is read.</p>
+<h3 id="issue-an-invite">Issue an invite<a class="headerlink" href="#issue-an-invite" title="Permanent link">&para;</a></h3>
+<p>Issue the first invite on this machine:</p>
+<!-- identity:invite -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin invite --role administrator --name &quot;Jordan Example&quot; jordan.example
+</code></pre>
+<p>It prints a link to <code>public_url</code> that works <strong>once, for 24 hours, for whoever holds it</strong>. Send it to the person on a channel you trust, and give them their sign-in name separately. A sign-in name is 3 to 64 of the letters <code>a</code> to <code>z</code>, digits and <code>. _ @ -</code>; capitals are accepted and stored as small letters. <code>--name</code> is the name shown in the application, and <code>--email</code> records an address. <code>--role</code> is <code>administrator</code>, <code>investigator</code> or <code>viewer</code>; use the same command for every later person.</p>
+<p>A link that nobody uses stops working after 24 hours, and until then the sign-in name stays taken. To stop one sooner, or to shut out the account someone made with a link that was seen, <a href="#disable-or-let-a-person-back-in">disable</a> the sign-in name.</p>
+<p><code>disable</code> acts on whatever holds the name <strong>now</strong>: the active account with it, or else the open invite. That may not be what your link made, for example where someone has since invited the name again or let an older account back in. The answer says what was stopped, and it can be put right: a revoked invite is replaced by inviting again, and a disabled account is let back in by its ID, though its sign-ins do not come back.</p>
+<ul>
+<li><code>invite … is revoked</code>: the invite that was still open for the name is revoked, so its link no longer works. Before you invite again, confirm with whoever issued it who it was for and with which role.</li>
+<li><code>account … is disabled</code>: the account that holds the name now is disabled. Before you <a href="#disable-or-let-a-person-back-in">let anyone back in</a>, confirm that the person controls this very account, not only that they once joined: <code>enable --id</code>, with the ID the answer shows, brings back the password and authenticator already on it. A newer invite or another active account with the name blocks this, even by ID. Otherwise leave it disabled and invite again.</li>
+<li>A refusal because it is the last active Administrator: the account stays active. <a href="#replace-an-account-or-change-its-role">Invite a replacement</a> under another name, and until you have disabled this account let only people you trust reach the application.</li>
+</ul>
+<h2 id="join-and-sign-in">Join and sign in<a class="headerlink" href="#join-and-sign-in" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open the link. The page says <strong>Join</strong> and your organization's name, or <strong>Join Neburyx</strong> where none is set, and the role you were invited with.</li>
+<li>Set a password: at least 12 characters and at most 128, and not one of the common passwords the image ships with. A phrase works well. Type it again under <strong>Repeat password</strong>.</li>
+<li>Set up your authenticator: scan the QR code with an authenticator app, or type the key into it. The key is shown in groups of four letters and digits (base32); an app takes it with or without the spaces, and a program of your own that makes the codes needs it without them.</li>
+<li>Enter the six-digit code the app shows, and choose <strong>Finish</strong>.</li>
+<li>Choose <strong>Sign in</strong>, then give your sign-in name and password, and on the next step a code. A code is accepted once, so if the app still shows the one you used to finish, wait for the next, which takes up to 30 seconds. Your role shows under your name at the bottom of the sidebar.</li>
+</ol>
+<p>A sign-in ends after 30 minutes without activity, and after 12 hours in any case. <strong>Sign out</strong> is in the menu that opens from your name. If your last changes to an investigation could not be saved, the first <strong>Sign out</strong> ends nothing and the investigation says what was not saved. Choosing it again drops those changes, even if the sign-out then fails.</p>
+<h2 id="change-your-own-password">Change your own password<a class="headerlink" href="#change-your-own-password" title="Permanent link">&para;</a></h2>
+<p>Open the menu from your name and choose <strong>Account</strong>. Give your current password, a code from your authenticator that you have not used yet and the new password twice. The new password follows the same rules as when you joined.</p>
+<p>The change ends every other sign-in of yours, on other devices and in other browsers. The one you used stays signed in, and that sign-in ends no later than the one it replaced would have. A <a href="#replace-a-lost-password-or-authenticator">recovery link</a> of the account that nobody has used stops working. A wrong current password or code counts toward a lock, and a locked account is told "Too many attempts. Try again later." An account that signs in with single sign-on has no password here and no <strong>Account</strong> item.</p>
+<h2 id="lockout-limits-and-sessions">Lockout, limits and sessions<a class="headerlink" href="#lockout-limits-and-sessions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Default</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failed attempts that lock an account</td>
+<td>10</td>
+<td><code>auth.lockout.attempts</code></td>
+</tr>
+<tr>
+<td>How long a lock lasts</td>
+<td>15 minutes</td>
+<td><code>auth.lockout.minutes</code></td>
+</tr>
+<tr>
+<td>Password attempts in 60 seconds, for one sign-in name</td>
+<td>5</td>
+<td><code>auth.sign_in_limits.per_name</code></td>
+</tr>
+<tr>
+<td>Password attempts in 60 seconds, from one client address</td>
+<td>5</td>
+<td><code>auth.sign_in_limits.per_address</code></td>
+</tr>
+<tr>
+<td>Password attempts in 60 seconds, altogether</td>
+<td>300</td>
+<td><code>auth.sign_in_limits.total</code></td>
+</tr>
+<tr>
+<td>Idle time that ends a sign-in</td>
+<td>30 minutes</td>
+<td><code>auth.session.idle_minutes</code></td>
+</tr>
+<tr>
+<td>Longest a sign-in lasts</td>
+<td>12 hours</td>
+<td><code>auth.session.absolute_hours</code></td>
+</tr>
+</tbody>
+</table>
+<p>The ranges are in <a href="../mapping-guide/#the-auth-section">the mapping guide</a>, and <a href="../configuration/#failed-and-repeated-sign-ins">configuration</a> says how attempts are counted. A wrong password counts toward a lock, and so does a wrong code after a right password. A locked account is told nothing different from a wrong password or code at sign-in; the lock is logged and ends by itself. The one place that says more is the password change under <strong>Account</strong>, which shows "That code is not correct. Enter the newest code from your authenticator." for an ordinary wrong code and "Too many attempts. Try again later." once wrong codes have locked the account, on the next try after the lock begins (the log has <code>identity.account_locked</code> when it begins). A limit on one name or address shows "Too many attempts. Try again in a minute."; the overall limit shows "Sign-in is unavailable right now. Try again shortly." An IPv6 client is counted by its /64 network. Behind a proxy, <code>trusted_proxies</code> is what lets each client be counted apart; if the proxy sees every client as one address, the per-address limit counts them together.</p>
+<p>A change to the mapping file applies after <code>docker compose restart api</code>. Then check <code>docker compose ps</code> and <code>docker compose logs api</code>: a value that is not allowed (<code>auth.lockout.minutes: 0</code>, say) stops the application in a restart loop, and the reason is named only in the log. A person who was between the two steps of a sign-in when the application restarted sees the same "Sign-in failed. Check your details and try again." as for a wrong code, and starts again at the password. A sign-in that already exists still ends at the time <code>absolute_hours</code> gave it when it began; a changed idle time applies to it the next time its use renews it.</p>
+<h2 id="if-something-is-refused">If something is refused<a class="headerlink" href="#if-something-is-refused" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The <code>api</code> service does not start and names <code>auth.totp_key_env</code></td>
+<td><code>NEBURYX_TOTP_KEY</code> is set in <code>source.env</code> and is 32 bytes in base64, as the command above makes it.</td>
+</tr>
+<tr>
+<td>The <code>api</code> service stops with "this database was set up with identity mode … and the configuration names …"</td>
+<td>The database was started before with another mode. Sign-in needs a fresh application database.</td>
+</tr>
+<tr>
+<td>The sign-in page loads but says "Sign-in is unavailable right now. Try again shortly." and <strong>Try again</strong> does not help, over <code>http</code></td>
+<td>Open the address in <code>public_url</code> under exactly that host name and port; <code>http://127.0.0.1:8080</code> is refused when <code>public_url</code> says <code>localhost</code>.</td>
+</tr>
+<tr>
+<td>The same over <code>https</code></td>
+<td>The proxy's address is in <code>server.trusted_proxies</code>, the proxy sends <code>X-Forwarded-Proto: https</code>, and <code>public_url</code> is the address in the browser's bar.</td>
+</tr>
+<tr>
+<td>A script or <code>curl</code> call to a sign-in route is refused with 403</td>
+<td>By design: the sign-in routes accept only the application's own page in a browser, which sends the <code>Origin</code> of <code>public_url</code>, a cookie and a proof header that the page itself requests and returns. A plain HTTP client is not a supported way to sign in, and the page of the sign-in does not set the cookie for it. Sign in with a browser.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="manage-accounts">Manage accounts<a class="headerlink" href="#manage-accounts" title="Permanent link">&para;</a></h2>
+<p>Accounts are managed from the host, from the Compose folder with the stack up. No page of the application and no HTTP request manages them; a person changes only <a href="#change-your-own-password">their own password</a> or recovers their own account. If a sign-in name starts with <code>-</code>, write <code>--</code> before it in these commands.</p>
+<p>With <a href="#single-sign-on">single sign-on</a>, people and roles are managed at the provider. Of the commands here only <code>disable</code> and <code>enable</code> apply, naming the account with <code>--id &lt;account id&gt;</code> or <code>--email &lt;address&gt;</code>; <code>invite</code> and <code>recovery-link</code> are refused. <code>--email</code> matches the address the provider gave at the person's last sign-in, so use <code>--id</code> where an address is missing, has changed or has passed to someone else. For example, <code>docker compose run --rm --no-deps api admin disable --email ada.example@example.test</code>, and <code>enable</code> the same way; the answer names the account's ID, which <code>--id</code> takes in later commands. The last active Administrator cannot be disabled here either, and that count includes the <a href="#break-glass-account">break-glass account</a>. Neither <code>disable</code> nor <code>enable</code> acts on that account, and a recovery link does not recover it.</p>
+<p><strong>Add a person</strong> with the <a href="#issue-an-invite">invite command</a>, giving the role in <code>--role</code>.</p>
+<h3 id="disable-or-let-a-person-back-in">Disable, or let a person back in<a class="headerlink" href="#disable-or-let-a-person-back-in" title="Permanent link">&para;</a></h3>
+<p>To shut a person out, run this with their sign-in name:</p>
+<!-- identity:disable -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin disable jordan.example
+</code></pre>
+<p>It ends every sign-in of theirs and revokes an open invite of the name and any recovery link of the account. What they saved is kept. Run <code>disable</code> once: when it revoked an open invite, a second <code>disable</code> finds nothing active, and a later <code>enable</code> of the name can bring back an older disabled account that held it, so use <code>--id</code> for the account you mean. To let them back in:</p>
+<!-- identity:enable -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin enable jordan.example
+</code></pre>
+<p>They get the same account back, with its password and authenticator, and sign in again; an account that is locked stays locked until the lock ends. Enabling is refused while another active account or an open invite holds the sign-in name. Where a name has been used more than once, <code>enable</code> with the name means the active account that has it, and where none has and several disabled accounts do, it lists their IDs and changes nothing. Name the account you mean with <code>--id &lt;account id&gt;</code>, such as the ID that <code>disable</code> printed. The last active Administrator cannot be disabled. <a href="../configuration/#disable-and-enable-an-account">Disable and enable an account</a> lists how an account is named and what the two commands refuse.</p>
+<h3 id="replace-a-lost-password-or-authenticator">Replace a lost password or authenticator<a class="headerlink" href="#replace-a-lost-password-or-authenticator" title="Permanent link">&para;</a></h3>
+<p>A recovery link is for a person with an active account who has lost one of the two and still has the other: it replaces what was lost and keeps the account. To get back in, the person opens the link and follows the page. For a forgotten password they give a code of their authenticator that they have not used yet (the code of the window they last signed in with is refused, so they wait up to 30 seconds) and the new password twice. For a lost authenticator they give their password, add the key the page shows to an authenticator app and enter a code from the new entry. Using the link ends every sign-in of theirs and signs nobody in: they sign in afterwards as usual, with a new code, since the one the page took is used up.</p>
+<p>Issuing a link changes things at once, even if nobody ever uses it: it signs the person out everywhere, lifts a lockout and ends an earlier recovery link of the account. The password and authenticator stay as they are until the link is used. For a forgotten password the command is:</p>
+<!-- identity:recover-password -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin recovery-link --reset password jordan.example
+</code></pre>
+<p>For a lost authenticator, use <code>--reset authenticator</code>. The command prints a link that works once, for 72 hours. Using it takes the factor the person still has: a forgotten password is replaced with a code of the authenticator, and a lost authenticator with the password. The link alone is therefore not enough; still send it on a channel you trust. The command is refused when no active account has the sign-in name.</p>
+<h3 id="replace-an-account-or-change-its-role">Replace an account, or change its role<a class="headerlink" href="#replace-an-account-or-change-its-role" title="Permanent link">&para;</a></h3>
+<p>There is no command that changes a role. To change one, or to give a new password and authenticator to a person who has lost both:</p>
+<ol>
+<li>Disable the account.</li>
+<li><a href="#issue-an-invite">Invite</a> the same sign-in name, with the role the person should have.</li>
+<li>The person joins again, with a new password and authenticator.</li>
+</ol>
+<p>This makes a new account. The person's private work stays with the old, disabled account, and the new one does not see it; a saved pattern that was shared stays available as before.</p>
+<p>If the person is the only active Administrator, the first step is refused. Invite a replacement Administrator under another sign-in name, have that person join, and then disable the old account. Signing in as them first checks that their authenticator works.</p>
+<h2 id="single-sign-on">Single sign-on<a class="headerlink" href="#single-sign-on" title="Permanent link">&para;</a></h2>
+<p>With <code>auth.mode: sso</code> people sign in at an OpenID Connect provider and get a role from the provider's groups. The sign-in page has one button, <strong>Continue with single sign-on</strong>, which sends the browser to the provider and brings it back to the page of the application the person asked for, or to the start page; text typed into a filter and anything after <code>#</code> are not kept. A person whose groups give no role is signed in and sees a page marked "Access denied" and headed <strong>Signed in · no role</strong>: who they are, a line telling them to contact their organization administrator, <strong>Sign out</strong>, and nothing else. A sign-in that does not complete says so, usually with a support reference to give an administrator. It needs no authenticator key, except for the <a href="#break-glass-account">break-glass account</a>, which you can keep for when the provider is down. Turn it on for an installation with a fresh application database. The mapping blocks above are for user-based sign-in: take from them only the <code>server</code> lines of your <a href="#choose-how-people-reach-it">arrangement</a>.</p>
+<h3 id="register-at-the-provider">Register at the provider<a class="headerlink" href="#register-at-the-provider" title="Permanent link">&para;</a></h3>
+<p>Settle the host and port people will open first, since the addresses you register are built from them: a TLS proxy on a port other than 443 changes <code>server.public_url</code>. At the provider, register a client for the authorization code flow with a client secret. Neburyx always sends a PKCE challenge (<code>S256</code>); where the provider has a switch that requires PKCE, as Keycloak's <strong>Require PKCE</strong> is, it may stay off, as it is by default, or be set to <code>S256</code>. Neburyx sends the secret as <code>client_secret_basic</code> when the provider's metadata lists that method or omits <code>token_endpoint_auth_methods_supported</code>, and as <code>client_secret_post</code> when that is the only one of the two it lists; a list with neither is refused. The redirect address is the origin of <code>server.public_url</code> followed by <code>/v1/auth/oidc/callback</code>: the scheme, the host name in small letters, and the port only where it is not the default, as in <code>https://neburyx.example.test/v1/auth/oidc/callback</code>. The provider returns to it with a <code>GET</code>, the result in the query.</p>
+<p>The provider must also put each person's groups in the ID token, as a list of names (a single name may be plain text) in the claim <code>groups</code>, or in the claim that <code>auth.sso.groups_claim</code> names. Groups are read from nowhere else. Some providers release them only for a further scope, which <code>auth.sso.scopes</code> asks for.</p>
+<h3 id="example-keycloak">Example: Keycloak<a class="headerlink" href="#example-keycloak" title="Permanent link">&para;</a></h3>
+<p>Keycloak is one example of a provider; nothing in Neburyx is specific to it, and any provider that does what the section above asks works the same way. This example assumes a Keycloak realm that is already running over <code>https</code> (for a trial on one machine, a Keycloak started in its development mode over <code>http</code> on a loopback address works too), reachable from the application's container and from people's browsers (see <a href="#add-the-settings">Add the settings</a> for the address rules). Neburyx's own test used Keycloak 26.8.2 with a realm set up as follows; make these settings in the realm you use, and check their names against your version:</p>
+<ul>
+<li><strong>The client</strong> is an OpenID Connect client with client authentication on and the standard authorization code flow (<strong>Standard flow</strong>) only: direct access grants and every other flow off (recent Keycloak versions leave direct access grants off already; the Credentials tab may also show an <strong>Allowed authentication method</strong> field, which you leave as it is). Under its credentials, use the client authenticator <strong>Client Id and Secret</strong> (the name varies a little between versions); Neburyx authenticates to the token endpoint with HTTP Basic where Keycloak advertises it, so do not restrict the client to the POST body. The client's ID is <code>auth.sso.client_id</code>, and its generated secret (a long string; the Credentials tab has a copy button) goes in <code>source.env</code> under the name that <code>auth.sso.client_secret_env</code> gives. In <strong>Valid redirect URIs</strong> put the one callback address of <a href="#register-at-the-provider">the section above</a>, and in <strong>Valid post logout redirect URIs</strong> the sign-out return address, the origin of <code>server.public_url</code> followed by <code>/signin</code>.</li>
+<li><strong>The scopes</strong> <code>profile</code> and <code>email</code> stay linked to the client, as they are by default: Neburyx asks for them and for <code>openid</code>, which Keycloak needs no scope for, and Keycloak refuses a request for a scope the client lacks. The groups need no scope of their own.</li>
+<li><strong>The groups</strong> come from a mapper of the type <strong>Group Membership</strong> added to the client's dedicated scope, with a name of your choice (the form requires one; <code>groups</code> will do), the token claim name <code>groups</code> (a simple top-level name; if you use another in <code>auth.sso.groups_claim</code>, give it no dot, since Keycloak turns a dotted name into a nested object, which Neburyx does not read), <strong>full group path off</strong>, <strong>Add to ID token</strong> on, and <strong>Add to access token</strong>, <strong>Add to lightweight access token</strong>, <strong>Add to userinfo</strong> and <strong>Add to token introspection</strong> off (Keycloak 26.8.2 starts with full group path, ID token, access token, userinfo and token introspection on, and lightweight access token off). With the full path off the claim holds the group's own name only, so every group you list under <code>roles</code> needs a name that no other group of the realm has, nested ones included: two groups of one name, a top-level one and a nested one for instance, would both give the same role. With the full path on, the names read <code>/neburyx-investigators</code>; that works too if <code>roles</code> lists exactly those paths.</li>
+<li><strong>The issuer</strong> is the address Keycloak gives as <code>issuer</code> at the realm's address followed by <code>/.well-known/openid-configuration</code> (<code>https://&lt;keycloak host&gt;/realms/&lt;realm name&gt;/.well-known/openid-configuration</code>, with the port and any path prefix your Keycloak is served under), copied exactly. Use it as <code>auth.sso.issuer</code>.</li>
+<li><strong>The people</strong> sign in with the realm's own prompts. In the test realm every person is enabled, has a password with <strong>Temporary</strong> off (it is on by default; after you save, Keycloak asks you to confirm "Set password?"), <strong>Email verified</strong> on (it is off by default), a verified email address, a first name and a last name, because a person whom Keycloak stops with a required action, such as completing a profile or changing a password, only returns once they have completed it (Keycloak shows a page such as <strong>Update Account Information</strong> and the sign-in does not complete until it is done); if the sign-in then takes longer than 10 minutes, start again. Neburyx identifies a person by the issuer and Keycloak's subject, and needs no email address.</li>
+</ul>
+<p>What the automated test did: it started Keycloak over <code>http</code> on the same machine with the realm read from a file, signed people in by the server's own endpoints, and checked that each person has the role and teams of their groups and that a person in no listed group has no role. It also ended a sign-in at Neburyx and then at Keycloak, confirming where Keycloak asked, and checked that Keycloak sent the browser back to <code>/signin</code>. A separate run followed these steps in Keycloak 26.8.2's own administration pages and signed in people of each role, a person in none of the listed groups (<strong>Signed in · no role</strong>), and a person Keycloak stopped with a required action; it chose <strong>Sign out</strong> in the application, confirmed at Keycloak, returned to the sign-in page and was asked for a name and password again. When you try it, use two browser sessions: a person in a mapped group, who should reach the application with that role, and a person in none, who should see <strong>Signed in · no role</strong>. Then choose <strong>Sign out</strong>, complete any confirmation Keycloak asks for, and check that you return to the sign-in page. Returning there does not show that Keycloak ended its own session, since Neburyx goes to the same page when it cannot ask Keycloak to; choose <strong>Continue with single sign-on</strong> again in the same browser and check that Keycloak asks you to sign in again, as it asks for a name and password in the test realm; in a realm that signs in another way, check that the old Keycloak session is not reused.</p>
+<h3 id="add-the-settings">Add the settings<a class="headerlink" href="#add-the-settings" title="Permanent link">&para;</a></h3>
+<p>Add these blocks to <code>config/neburyx.yaml</code>, at the top level, beside <code>sources</code>, in place of the user-based blocks above. Use your provider's issuer address and client ID and your own group names. The <code>server</code> lines are those of <a href="#tls-at-a-reverse-proxy">TLS at a reverse proxy</a>; for loopback, take the <code>server</code> lines of the <a href="#loopback-add-the-sign-in-settings">loopback block</a>.</p>
+<!-- identity:mapping-sso -->
+
+<pre><code class="language-yaml">auth:
+  mode: sso
+  sso:
+    issuer: &quot;https://id.example.com&quot;
+    client_id: neburyx
+    client_secret_env: NEBURYX_OIDC_CLIENT_SECRET
+    roles:
+      administrator: [neburyx-administrators]
+      investigator: [neburyx-investigators]
+      viewer: [neburyx-viewers]
+server:
+  public_url: &quot;https://neburyx.example.test&quot;
+  trusted_proxies: [&quot;172.31.250.10/32&quot;]
+</code></pre>
+<p><a href="../mapping-guide/#the-auth-section">The mapping guide</a> lists every key and its limits. Put the secret in <code>source.env</code> under that variable's name, never in <code>neburyx.yaml</code>. A restart does not re-read <code>source.env</code>: after you add or change the secret, recreate the application with <code>docker compose up --wait --force-recreate api</code>. The server does not start when the variable is unset or empty. It does not call the provider at start. Write the issuer exactly as the provider names itself. Both the server and the browsers must reach the provider. Its addresses are <code>https</code>; <code>http</code> is accepted for a loopback address only, such as <code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code>, and under Compose the server looks such an address up inside its own container, not on your machine. To try a provider that runs on the same machine, the issuer's host name must reach the provider both from the container and from the browser: <code>localhost</code> does not do both, since inside the container it is the container itself. Give the container a route to it, such as a forwarder container that joins the application's network namespace and passes the provider's port on (on Docker Desktop; on Linux Docker Engine <code>host.docker.internal</code> does not resolve unless <code>api</code> has <code>extra_hosts: ["host.docker.internal:host-gateway"]</code>, and the provider must then listen on an address the Docker bridge reaches, not only <code>127.0.0.1</code>; a Compose service with <code>network_mode: "service:api"</code> that runs <code>socat TCP-LISTEN:&lt;port&gt;,fork,reuseaddr TCP:host.docker.internal:&lt;port&gt;</code>; the port is the one the provider is published on, so the issuer <code>http://localhost:&lt;port&gt;/…</code> reaches it; after every restart or recreate of <code>api</code> recreate the forwarder too, with <code>docker compose up -d --force-recreate &lt;forwarder service&gt;</code>, because it stays attached to the old container's network and the sign-in fails with <code>identity.provider_failed</code> until you do; put the service in its own file, such as <code>compose.idp.yaml</code> with <code>services: { idpfwd: { image: alpine/socat, network_mode: "service:api", depends_on: { api: { condition: service_healthy } }, command: "TCP-LISTEN:&lt;port&gt;,fork,reuseaddr TCP:host.docker.internal:&lt;port&gt;" } }</code>, and add it to <code>COMPOSE_FILE</code> in <code>.env</code>, after the files already there), or run the provider as a Compose service under a name that also resolves in the browser (browsers resolve <code>*.localhost</code> names to your machine; <code>http</code> is accepted for <code>localhost</code>, <code>127.x.x.x</code> and <code>[::1]</code> only, so a name such as <code>keycloak.localhost</code> needs <code>https</code> and a private authority, see below). A browser trusts a private authority only once you have told it to, on each computer.</p>
+<h3 id="a-provider-whose-certificate-a-private-authority-signed">A provider whose certificate a private authority signed<a class="headerlink" href="#a-provider-whose-certificate-a-private-authority-signed" title="Permanent link">&para;</a></h3>
+<p>Do this before the first start, or recreate the application afterwards as below, when the provider's <code>https</code> certificate comes from your organization's own certificate authority and the application's container does not already trust it: the application then cannot verify the provider, and a sign-in fails when it contacts the provider, at its start or on its return. There is no setting for this in Neburyx. Give the application the authority's certificate through Node's <code>NODE_EXTRA_CA_CERTS</code>, which adds the authority to the roots that Node's own <code>https</code> connections trust, which the application's connection to the provider uses. Other outgoing connections of the application that do not bring a trust list of their own use it too, not only the provider's. The file is the authority's root certificate in PEM form, and the provider should send its own certificate and any intermediate ones; adding intermediates to the file can complete the chain for the application, but browsers need a chain they can check without it. Browsers also need to trust the authority themselves, on each computer, as for <a href="#tls-at-a-reverse-proxy">the proxy's authority</a>. If <code>source.env</code> already sets <code>NODE_EXTRA_CA_CERTS</code>, the entry below replaces it, so put the roots you still need in the same file.</p>
+<p>Create the folder with <code>mkdir -p tls</code> if you made none, put the file in it as <code>tls/provider-ca.pem</code>, and make it readable by everyone with <code>chmod 0644 tls/provider-ca.pem</code>: it is a public certificate, and the application runs in the container as the user <code>node</code>, which cannot read a file only you can. If you need the provider's certificate made, give it the issuer's host name as a subject alternative name (<code>-addext "subjectAltName=DNS:&lt;host&gt;"</code> with <code>openssl</code>; the commands of <a href="#choose-how-people-reach-it">TLS at a reverse proxy</a> make a certificate the same way), since the application checks the name against that. Then save this as <code>compose.ca.yaml</code>, next to <code>compose.yaml</code>:</p>
+<!-- identity:compose-ca -->
+
+<pre><code class="language-yaml">services:
+  api:
+    environment:
+      NODE_EXTRA_CA_CERTS: /etc/provider-ca/provider-ca.pem
+    volumes:
+      - type: bind
+        source: ./tls/provider-ca.pem
+        target: /etc/provider-ca/provider-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+</code></pre>
+<p>With <code>create_host_path: false</code> Compose refuses to start when the file is missing, instead of making a folder of that name. Add <code>compose.ca.yaml</code> to <code>COMPOSE_FILE</code> in <code>.env</code>, after the files it already lists: <code>compose.yaml:compose.tls.yaml:compose.ca.yaml</code> with the proxy of this guide (finish its steps 1 to 5 first, so that <code>compose.tls.yaml</code> exists), <code>compose.yaml:compose.ca.yaml</code> without it (add the line with <code>grep -q '^COMPOSE_FILE=' .env &amp;&amp; echo "COMPOSE_FILE is already set; add compose.ca.yaml to it" || printf '\nCOMPOSE_FILE=compose.yaml:compose.ca.yaml\n' &gt;&gt; .env</code>). A <code>COMPOSE_FILE</code> set in your shell wins over <code>.env</code>: unset it. <code>docker compose config --services</code> must still list every service. Put the variable in this override and not in <code>source.env</code>: <code>migrate</code> reads that file as well and needs no trust in the provider.</p>
+<p>On a first install, finish the steps up to <a href="#start-and-sign-in">Start and sign in</a>, with the settings, the secret and the overrides of your arrangement in place, and start the whole stack there. On a stack that already runs, a variable is read only when its process starts, so recreate the application: <code>docker compose up --wait --force-recreate api</code>. Then check, inside the application, that the variable names the mounted file and that this is a file the user it runs as can read:</p>
+<!-- identity:ca-check -->
+
+<pre><code class="language-bash">docker compose exec api sh -c 'test &quot;$NODE_EXTRA_CA_CERTS&quot; = /etc/provider-ca/provider-ca.pem &amp;&amp; test -f &quot;$NODE_EXTRA_CA_CERTS&quot; &amp;&amp; test -r &quot;$NODE_EXTRA_CA_CERTS&quot; &amp;&amp; echo ready'
+</code></pre>
+<p>On Docker Desktop this check cannot prove that the container's user can read the file: a file that only you can read may still show as readable, so keep the file at <code>0644</code> as above. Depending on the Docker and Compose versions, Compose may remove the old <code>api</code> container before it finds that a mounted file is missing, and then a recreate with the file absent leaves the application stopped until you put the file back; other versions refuse with <code>invalid mount config</code> and leave the old container running. Do not rely on either: check that the file is there before you recreate.</p>
+<p>Without it, or with a file that does not hold the provider's authority, a sign-in fails. The certificate check can fail when the sign-in starts, and then the page says <strong>Sign-in did not complete</strong> with a support reference, and the log has <code>identity.provider_failed</code> with <code>outcome</code> <code>failed</code>, that reference as <code>traceId</code>, and a <code>code</code> such as <code>UNABLE_TO_VERIFY_LEAF_SIGNATURE</code> or <code>SELF_SIGNED_CERT_IN_CHAIN</code>, which are examples of the codes Node gives for a chain it cannot verify. If the provider's discovery succeeds and a later connection fails, the log has <code>identity.sign_in_failed</code> with the stage <code>provider</code> instead. The application stays up and keeps answering its other requests, and no session or account is made. The check that the application is ready does not contact the provider, so only a real sign-in shows that Node trusts the certificate: make one after the first start or after recreating the application. If the file is missing or cannot be read in the container, Node writes <code>Warning: Ignoring extra certs from</code> the path, <code>load failed</code> and the reason to the container's output at start (<code>docker compose logs api</code>) and carries on without it; a readable file that holds the wrong authority, or no certificate at all, gives no warning, only the failure above.</p>
+<p>What was tested: Neburyx's own test started the application as a host process through the image's entry script, with the authority named in <code>NODE_EXTRA_CA_CERTS</code>, and signed a person in against Keycloak served over <code>https</code> with a certificate that authority signed; without the variable the sign-in failed as described, and the application stayed up. It did not run Compose, the mount, or the container user. A separate run followed the Compose steps above by hand, with a throwaway authority and a Keycloak over <code>https</code>; a browser does not trust such an authority unless you tell it to, so that run checked the browser's part of the sign-in only as far as the application's own pages.</p>
+<h3 id="start-and-sign-in">Start and sign in<a class="headerlink" href="#start-and-sign-in" title="Permanent link">&para;</a></h3>
+<p>Finish your <a href="#choose-how-people-reach-it">arrangement</a> first: for TLS at a reverse proxy that is steps 1 to 5, the certificates, the proxy and the Compose settings; for the loopback arrangement nothing is needed beyond the mapping and the secret. Then start the stack with <code>docker compose up --wait</code> and open the address in <code>server.public_url</code> (if the stack already runs, add <code>--force-recreate api</code> so the changed mapping is read). Skip the invite: there is none with single sign-on, and each account is made at the person's first sign-in.</p>
+<h3 id="roles-and-teams">Roles and teams<a class="headerlink" href="#roles-and-teams" title="Permanent link">&para;</a></h3>
+<p>Nobody is invited: a person's account is made when they first sign in, and the provider's groups decide what they may do.</p>
+<ul>
+<li>A role is given by the groups that <code>roles</code> lists. A name matches a group exactly, letter case and spaces included. A person in groups of several roles gets the highest: Administrator, then Investigator, then Viewer.</li>
+<li>A person in none of the listed groups can sign in and sign out, and nothing else. The server starts with a warning (<code>identity.no_group_mapped</code>, at start for the whole mapping, not once per sign-in) when no group is listed for any role, which you get by leaving <code>roles</code> out or listing no group under it. With an <code>http</code> <code>public_url</code> under Compose it also logs <code>identity.cleartext_in_container</code> at every start: that is the loopback arrangement and is expected.</li>
+<li>A change of groups at the provider takes effect when the person next signs in, in any browser, and then applies to their other sign-ins too. Until then a sign-in already made keeps its role until it ends, at the latest after <code>auth.session.absolute_hours</code>. To shut someone out at once, <a href="#disable-or-let-a-person-back-in">disable</a> their account, named as <a href="#manage-accounts">Manage accounts</a> says.</li>
+<li>Each group the token names also makes a team, whether or not it gives a role, and a person leaves the teams of groups it no longer names. A team gives no access. A person's role shows under their name at the bottom of the sidebar; the application shows no teams, which are kept in the application database's <code>teams</code> and <code>team_members</code> tables (read them with <code>docker compose exec db psql -U postgres -d neburyx</code>, for example <code>select u.display_name, t.name from team_members m join teams t on t.id = m.team_id join users u on u.id = m.user_id order by 1, 2</code>).</li>
+</ul>
+<p><strong>If the provider cuts a long list of groups</strong> out of the token, and says so (<code>hasgroups</code> or <code>_claim_names</code>), the person gets no role and loses one they had. The log has the warning <code>identity.groups_unreadable</code> with the cause <code>left-out</code>; set the provider to send fewer groups, such as only those the application uses. The same warning with the cause <code>invalid</code> means that the claim is not a list of names within <a href="../mapping-guide/#the-auth-section">the limits</a>. In both cases the person's teams stay as they were.</p>
+<p>A token with no groups claim at all, for example because a needed scope is not asked for, also gives no role, takes the person out of the teams the provider made, and writes no warning.</p>
+<h3 id="sign-out">Sign out<a class="headerlink" href="#sign-out" title="Permanent link">&para;</a></h3>
+<p><strong>Sign out</strong> ends the sign-in at Neburyx first (if it says that did not work, the end could not be confirmed, so try again) and then sends the browser to the provider to sign out there, where the provider names an end-session address. Register the origin of <code>server.public_url</code> followed by <code>/signin</code> as the sign-out return address (the post-logout redirect address). No ID token is sent with the request, so the provider may ask the person to confirm. Where the provider names no such address, or cannot be asked, the browser goes to the sign-in page and the person stays signed in at the provider.</p>
+<p>Only <strong>Sign out</strong> does this. A sign-in that ends by itself leaves the person signed in at the provider, so <strong>Continue with single sign-on</strong> may then sign the next user of that browser in as them; a disabled account is refused. On a shared computer, choose <strong>Sign out</strong> and check that the provider has signed you out before you hand it over. If you arrive back at the sign-in page and the provider has not signed you out, sign out at the provider itself.</p>
+<h3 id="if-a-sign-in-does-not-complete">If a sign-in does not complete<a class="headerlink" href="#if-a-sign-in-does-not-complete" title="Permanent link">&para;</a></h3>
+<p>A sign-in that fails usually says so with a support reference. Where the sign-in page says <strong>Sign-in did not complete</strong>, <strong>Identity provider timed out</strong> or <strong>Sign-in is unavailable right now</strong> with a support reference, the server's log lines for that attempt carry it as <code>traceId</code>. A short message under the button, without a new reference, means the start was refused, for instance after too many attempts, or did not reach the server; a reference still on the page then belongs to the earlier attempt. An unavailable sign-in can also carry a reference that no log line holds, for example when many sign-ins are waiting or an earlier attempt of the same browser is still being completed; try again shortly. A missing log line alone does not say why. The log lines are:</p>
+<ul>
+<li><code>identity.provider_failed</code>: the provider could not be reached, or did not answer as expected, when the sign-in was started (a connection that is cut, such as <code>ECONNRESET</code>, is one such case). Check the issuer address and that the server reaches it. The server keeps the provider's discovery answer once it has one, so a provider that stops after earlier sign-ins is not logged at once: the browser shows its own error page at the provider's address, and the line appears only once the server has to ask again (after a restart or a recreate). <strong>Sign out</strong> uses the same kept answer, so it logs this only where the server has none.</li>
+<li><code>identity.sign_in_failed</code>: the sign-in failed on the way back, and <code>stage</code> says where. <code>state</code>: the attempt is no longer known, because it took more than 10 minutes, was already used, began in another browser or the server restarted. <code>provider</code>: the provider refused, or its answer or ID token was not accepted; check the client secret and the redirect address. <code>person</code>: the account is disabled, the token names no usable subject, or a later attempt replaced this one. The page is the same generic one for a disabled account as for a wrong secret, so only <code>stage</code> in the log tells the causes apart. <code>response</code>: the answer the provider sent back could not be read, for example because a parameter was repeated. <code>store</code>: the database did not keep the sign-in or its audit record.</li>
+</ul>
+<h3 id="known-limits">Known limits<a class="headerlink" href="#known-limits" title="Permanent link">&para;</a></h3>
+<p>There are two known limits. Both happen only when one browser starts a sign-in twice and the server's answers reach it out of order, and neither reaches another person's account:</p>
+<ul>
+<li>Coming back from the provider can say that the sign-in failed. No new sign-in is made; trying again works.</li>
+<li>An answer of the earlier attempt that is held back until after the later one has finished leaves the browser signed in as the earlier attempt's account.</li>
+</ul>
+<p>So complete one attempt at a time, and check which account you choose at the provider.</p>
+<h2 id="break-glass-account">Break-glass account<a class="headerlink" href="#break-glass-account" title="Permanent link">&para;</a></h2>
+<p>With single sign-on, one local Administrator account can be kept for when the provider is down. It is the only account that signs in with a password, and only with <code>auth.mode: sso</code>; any other password sign-in is refused as if no such account existed. It has the sign-in name you choose, the display name <strong>Emergency administrator</strong>, and a password and an authenticator like those of <a href="#join-and-sign-in">user-based mode</a>.</p>
+<p>The account signs in at its own page, <a href="#sign-in-with-it">described below</a>. Nothing in the application links to that page, so your administrators need to know its address. Keep at least one active Administrator that the provider gives roles to: the rule that the last active Administrator cannot be disabled counts this account too, so it does not stop you from disabling the last provider-backed one.</p>
+<h3 id="before-you-make-it">Before you make it<a class="headerlink" href="#before-you-make-it" title="Permanent link">&para;</a></h3>
+<p>The account needs the authenticator key, which single sign-on otherwise does not. <a href="#make-the-authenticator-key">Make the key</a>, then add its name to the mapping, with the addresses the sign-in is to be open to. The addresses below are examples from a range reserved for documentation: replace them with your administrators' own, or nobody gets in. On Docker Desktop, a browser on the same machine reaches the application through the gateway of the Compose network, so the address the application sees is something like <code>172.18.0.1</code>, not <code>127.0.0.1</code>: read it with <code>docker network inspect &lt;network&gt; --format '{{range .IPAM.Config}}{{.Gateway}}{{end}}'</code>, where <code>&lt;network&gt;</code> is the network of the <code>api</code> service (<code>docker network ls</code> lists them).</p>
+<!-- identity:mapping-break-glass -->
+
+<pre><code class="language-yaml">auth:
+  totp_key_env: NEBURYX_TOTP_KEY
+  break_glass:
+    allowed_cidrs: [&quot;192.0.2.0/24&quot;, &quot;2001:db8::/48&quot;]
+</code></pre>
+<p>Put these keys inside the <code>auth</code> block you already have, beside its other keys: with single sign-on, <code>auth</code> then holds <code>mode</code>, <code>sso</code>, <code>totp_key_env</code> and <code>break_glass</code> side by side, and a second <code>auth:</code> line would repeat the key. The key comes from <code>source.env</code>, which a restart does not re-read, so recreate the application, as the key section does: <code>docker compose up --wait --force-recreate api</code>. Do this before you make the account, and only once single sign-on has started.</p>
+<p><code>allowed_cidrs</code> lists the addresses and ranges, IPv4 or IPv6, that the account's sign-in is open to. A request from any other address, or whose address cannot be told, is refused before any name, limit or password is looked at, and queues an <code>access.denied</code> event with no name. Other unauthenticated requests write <code>access.denied</code> rows too, with no address or reason, so a row alone does not show an allowlist refusal. Expect more of these than you made attempts: one click of <strong>Continue</strong> can write several, and so can loading the page or a session ending, because each request that is refused for its address writes one. They name nobody, so tell them apart from an attack by the time and by there being no sign-in name. The address checked is the one the server resolves for the client: behind a proxy, set <code>server.trusted_proxies</code> and have the proxy overwrite <code>X-Forwarded-For</code> with the client's address, or the proxy's address is checked. With <code>break_glass</code> left out, or with it present but no <code>allowed_cidrs</code>, every address the server can tell is admitted, which leaves the account open to guessing from anywhere; one it cannot tell is always refused. An empty list, or an entry that is not an address or range, stops the server from starting.</p>
+<p>Once the account exists the server needs the key at every start. It does not start when the variable is unset or does not hold 32 bytes in base64, when the key does not open the account's authenticator, or when the account has no password and authenticator. No message holds a value. Keep a copy of the key. If you cannot put the original back, remove the old <code>NEBURYX_TOTP_KEY</code> line from <code>source.env</code> (the key command leaves an existing line alone), make a new key with the command above, run <code>create --replace</code> below with it in place, and recreate the application: <code>--replace</code> runs while the application is down, as long as the database is reachable. The start message tells the causes apart: a missing <code>auth.totp_key_env</code> setting, a variable that is unset or invalid, a key that does not open the authenticator, and an account with no password and authenticator, for which it names <code>create --replace</code>.</p>
+<h3 id="make-it">Make it<a class="headerlink" href="#make-it" title="Permanent link">&para;</a></h3>
+<p>Run this on the host, in a private interactive terminal; the database must be reachable and migrated, and the application must have started once with single sign-on:</p>
+<!-- identity:break-glass-create -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin break-glass create
+</code></pre>
+<p>It asks for a sign-in name (3 to 64 of the letters <code>a</code> to <code>z</code>, digits and <code>. _ @ -</code>), a password twice (12 to 128 characters, not a common one), then <strong>prints the authenticator key and its address in the terminal</strong> and asks for a current code of it. Add the key to your authenticator app and keep the terminal's output private. Nothing is saved until the code is right, and then the account, its credentials and its audit event are saved together. On success it prints "The break-glass account &lt;name&gt; is created." (with <code>--replace</code>: "…has a new password and authenticator. Its sessions are ended."). The code that proved it is used up, so sign in later with the code of the next 30-second window. The command is refused when <code>auth.mode</code> is not <code>sso</code>, when the key is not set, when there is no interactive terminal, when the account already exists, and when an active local account already has the sign-in name. There is at most one break-glass account. It exits 0 when done, 1 when refused and 2 for wrong arguments.</p>
+<h3 id="replace-or-unlock">Replace or unlock<a class="headerlink" href="#replace-or-unlock" title="Permanent link">&para;</a></h3>
+<!-- identity:break-glass-replace -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin break-glass create --replace
+</code></pre>
+<p><code>--replace</code> asks, in a terminal, for a new password and a new authenticator for the account that exists, which keeps its sign-in name. It ends every sign-in of the account, clears its count of failed attempts, and stops the old authenticator working. Choose a different password where the old one may be exposed: the command accepts the same one again. It is refused where there is no account. Use it when either factor is lost or exposed. A recovery link does not apply to this account.</p>
+<!-- identity:break-glass-unlock -->
+
+<pre><code class="language-bash">docker compose run --rm --no-deps api admin break-glass unlock
+</code></pre>
+<p><code>unlock</code> needs neither a terminal nor the key. It records the time; the running server then forgets the break-glass limits of every client address, the limit on the account's password changes and the failures it has counted toward the alert. An address can try again at once only if the shared limit below has room. It changes no password and ends no sign-in. It prints "The sign-in limits of the break-glass account are cleared." and exits 0, and a client address that was slowed can try again at once after it, which is what the integration test of <code>unlock</code> proves with the server running. It says so and does nothing where there is no account, and points to <code>--replace</code> where the account has no password and authenticator.</p>
+<h3 id="sign-in-with-it">Sign in with it<a class="headerlink" href="#sign-in-with-it" title="Permanent link">&para;</a></h3>
+<p>The account signs in at <code>/signin/local</code>, after the address in <code>server.public_url</code>: for <code>https://neburyx.example.org</code> that is <code>https://neburyx.example.org/signin/local</code>. The normal sign-in page and the rest of the application do not link to it, so write the address down where your administrators will find it during an outage. The page does not need the provider, and it works only where <code>auth.mode</code> is <code>sso</code>: where it is not, the browser is sent on to <code>/signin</code> and sends nothing.</p>
+<p>The page is headed <strong>Emergency sign-in</strong>. It says: "For the emergency administrator only. Use it when single sign-on is unavailable." and "Every sign-in here is recorded in the audit log and shown to administrators." The page says more than the product does: the sign-ins are in the audit log as <code>auth.break_glass.signin</code>, but no page or route of the application shows the audit log to administrators. Read it from the database, as <a href="#what-is-recorded">What is recorded</a> shows. It shows no organization name and no single sign-on button. It has two steps, as the sign-in of <a href="#join-and-sign-in">user-based mode</a> has:</p>
+<ol>
+<li>The page says "Step 1 of 2. A one-time code follows." Enter the sign-in name you chose and the password, then choose <strong>Continue</strong>.</li>
+<li>The page says "Step 2 of 2. Open your authenticator app and type the 6-digit code." Type the code, then choose <strong>Sign in</strong>. <strong>Back to the sign-in name and password</strong> returns to step 1.</li>
+</ol>
+<p>After a sign-in the browser goes to the page the person was on when the session ended, where the application kept it, or to the start page. The person is the <strong>Emergency administrator</strong>, an Administrator, and the menu that opens from their name offers <strong>Account</strong> and <strong>Sign out</strong>.</p>
+<p>What the page says when a step does not succeed:</p>
+<table>
+<thead>
+<tr>
+<th>The page says</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign-in failed. Check your details and try again.</td>
+<td>A wrong name or password (the password step always goes on to the code step, and fails there), a wrong code, or a request from an address <code>allowed_cidrs</code> does not admit. Every one of these reads the same, and the page returns to step 1 with the fields empty.</td>
+</tr>
+<tr>
+<td>Too many attempts. Try again in a few seconds.</td>
+<td>The limit of one password attempt in 10 seconds from a client address, or another sign-in limit, refused the step. At step 1 the name stays and the password is cleared. At step 2 the page stays where it is with the code cleared, because the code was not judged. Wait, then try again.</td>
+</tr>
+<tr>
+<td>Sign-in is unavailable right now. Try again shortly.</td>
+<td>The server is busy (the shared <code>total</code> limit has no room, see <a href="#how-it-is-protected">How it is protected</a>), the audit record could not be written, the server failed, or the page could not reach it. At step 2 the page returns to step 1.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sign out</strong> ends the sign-in and goes to <code>/signin/local</code>, never to the provider, which may be down. The same page is where a tab that is open goes when the sign-in ends by itself, after the idle time or the longest time of <a href="#lockout-limits-and-sessions">Lockout, limits and sessions</a> (the account's sessions are made like everyone else's), or when the person signs out in another tab; it says "Your session ended. Sign in again to continue." An open tab keeps showing the application until it makes a request to the server (some pages make none, so it may stay for a while). A tab that is reloaded afterwards shows <code>/signin</code> with "Your session ended. Sign in again to continue." (a tab opened new does not show the notice), and its only action needs the provider, so go to <code>/signin/local</code> yourself. People who sign in at the provider are sent to <code>/signin</code> as before.</p>
+<h3 id="how-it-is-protected">How it is protected<a class="headerlink" href="#how-it-is-protected" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>It is never locked</strong>, so that nobody can lock it out by guessing. Instead one password attempt in 10 seconds is admitted from a client address, whatever name is given, and clients that share an IPv4 address or an IPv6 /64 network share that one attempt. The limit <code>auth.sign_in_limits.total</code>, 300 in 60 seconds by default, applies as well, and single sign-on starts use it too. A password change by the account is limited to one in 10 seconds.</li>
+<li><strong>The shared limit can be used up.</strong> Whoever sends enough requests, including ordinary sign-ins, can leave no room under <code>total</code> for the account, even a person who has the right password. <code>allowed_cidrs</code> keeps outsiders' requests from reaching the account's sign-in at all, but it does not reserve room under that limit.</li>
+<li><strong>An alert</strong>: five failures within 15 minutes write one <code>identity.break_glass_alert</code> warning to the log and one <code>auth.break_glass.alert</code> audit event, queued, and no second one for 15 minutes after the warning, unless <code>unlock</code> or a restart resets it. A failure here is a refusal by the code step itself, after the allowlist and the request checks have passed, whatever sign-in name was given, or a password change refused for a wrong current password or code; an abandoned password step, a request the limits refused and a password the rules refused are not counted. Have your log monitoring tell someone when the warning appears. The alert holds no address and no sign-in name; the log line carries the account's ID as <code>userId</code>, and the audit event as its resource. The counts are held in the application's memory and start again with a restart or <code>unlock</code>.</li>
+</ul>
+<h3 id="what-is-recorded">What is recorded<a class="headerlink" href="#what-is-recorded" title="Permanent link">&para;</a></h3>
+<p>Events go to the built-in store, and also to the log as one JSON line each if you set <code>NEBURYX_AUDIT_SINKS=postgres,stdout</code> in <code>.env</code> and recreate the application (<a href="../audit-events/#settings">the audit settings</a>). To read the built-in store, run <code>docker compose exec -T db psql -U postgres -d neburyx -c "select at, action, result from audit_events where action like '%break_glass%' order by at desc limit 20"</code>; the events of the host commands are written there and not to the log of the application. A successful sign-in is recorded as <code>auth.break_glass.signin</code>, written in the same transaction that makes the session, so a sign-in whose record cannot be kept does not happen. It holds the client address the request resolved to, which is personal data and is kept as long as the audit log. A code step refused for this account, including the one that follows a wrong password for a name that exists (the password step alone records nothing, so a person who stops after a wrong password leaves no row), is recorded as <code>auth.break_glass.signin</code> too, queued, with the address; a code step that names no account, such as one after an unknown sign-in name, is recorded as <code>auth.signin</code> with no address, and a refusal by a limit or the allowlist is not recorded as a sign-in at all (the allowlist queues <code>access.denied</code>). A missing row therefore does not show that nobody tried. The commands record <code>user.break_glass.create</code>, <code>user.break_glass.replace</code> and <code>user.break_glass.unlock</code>, as the system, with no name or secret. <a href="../audit-events/">The audit events</a> lists them all.</p>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<p>What sign-in does not do, in one place. Each is also said where it applies.</p>
+<ul>
+<li><strong>It protects no data.</strong> Roles limit no access to what a source holds: an Administrator, an Investigator and a Viewer can each read every source, and a person with no role (single sign-on only) reads nothing. Use sign-in for isolated testing, with people who may see all of it, and not to protect a graph of real people.</li>
+<li><strong>Only a fresh database can start with it.</strong> The mode is fixed at the first start and stored in the application database. An install that has already started without sign-in stays without it, and a server whose mapping names another mode does not start. Do not remove the <code>auth</code> block from the mapping and then run a release from before this check: that release does not compare the mode.</li>
+<li><strong>There is one copy of the application, and a restart forgets some things.</strong> Sign-ins that are half done (a password step without its code, a start at the provider without its return), the counts of the request limits, and the break-glass limits and alert counts are held in the memory of the one process, and so is the proof that ties an invite or recovery page to its browser. A restart, or recreating it, drops them, so a person starts that sign-in again, and the limits count from zero. An invite page left open does not need its link again: its <strong>Finish</strong> shows "This setup timed out. Scan the new code, then enter the newest code from your authenticator." with a new key, the passwords you typed stay in the form, and the key it showed before stops working. What a recovery page left open does after a restart has not been tested; its link still works if it was not used. An account lock is stored and holds across a restart. Do not run two copies: each would count and remember its own.</li>
+<li><strong>There is no key rotation</strong> for the authenticator key. With another key, nobody's stored authenticator can be read, and the log says so with <code>identity.authenticator_key_mismatch</code>; the <a href="#if-the-key-is-lost-or-changed">section on the lost key</a> says what to do.</li>
+<li><strong>A lost factor is recovered by the host, not by the person.</strong> The person cannot ask for it from the sign-in page: the host issues a recovery link, which the person opens on its own page. Which way depends on what is lost:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Lost</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The password (the authenticator is kept)</td>
+<td>A <a href="#replace-a-lost-password-or-authenticator">recovery link</a> with <code>--reset password</code>.</td>
+</tr>
+<tr>
+<td>The authenticator (the password is kept)</td>
+<td>A recovery link with <code>--reset authenticator</code>.</td>
+</tr>
+<tr>
+<td>Both</td>
+<td><a href="#replace-an-account-or-change-its-role">Disable the account and invite the same name again</a>. The saved work stays with the old account.</td>
+</tr>
+<tr>
+<td>The only Administrator, with both factors lost (user-based)</td>
+<td>Invite a replacement Administrator under another name, have them sign in, then disable the old account.</td>
+</tr>
+<tr>
+<td>The only Administrator at the provider (single sign-on)</td>
+<td>Restore the person's groups at the provider; while the provider is down, use the break-glass account. <code>invite</code> is refused in this mode.</td>
+</tr>
+<tr>
+<td>The break-glass password or authenticator</td>
+<td><code>admin break-glass create --replace</code>; a recovery link does not apply.</td>
+</tr>
+<tr>
+<td>The authenticator key</td>
+<td><a href="#if-the-key-is-lost-or-changed">Put the original back, or make a new one</a> and recover each account. With single sign-on only the break-glass account uses the key: after a new key is set, <code>admin break-glass create --replace</code> (see <a href="#before-you-make-it">Before you make it</a>).</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Accounts are managed from the host.</strong> No page or request of an administrator invites, disables or changes the role of an account: in user-based mode the host commands do it and the person's own invite link makes the account; with single sign-on the first sign-in makes it and the provider's groups set the role. There is no command that changes a role: replace the account, or change the person's groups at the provider.</li>
+<li><strong>Single sign-on follows the provider.</strong> A change of groups applies at the person's next sign-in, a sign-in that ends by itself leaves the person signed in at the provider, and there are two <a href="#known-limits">known limits</a> when one browser starts a sign-in twice.</li>
+<li><strong>The break-glass account is one account on one page.</strong> It needs the key. <code>allowed_cidrs</code> is optional and closes the sign-in to other addresses, so set it. The account shares the overall request limit with everyone, and its sign-ins are in the audit log, which no page or route of the application shows; read it from the database. A deployment that cannot reach its provider and has not made the account has no way in until you make it from the host, so make it before you need it.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Configuration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Configuration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../watchlists/" class="md-footer__link md-footer__link--next" aria-label="Next: Watchlists">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Watchlists
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 &middot; <a href="https://github.com/Neburyx/neburyx">Source on GitHub</a> &middot; <a href="https://github.com/Neburyx/neburyx/releases/latest">Latest release</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

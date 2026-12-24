@@ -1,0 +1,2692 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+      
+      
+      
+        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/evidence-packs/">
+      
+      
+        <link rel="prev" href="../aml-typologies/">
+      
+      
+        <link rel="next" href="../ai-preview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Evidence packs - Neburyx documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#evidence-packs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Neburyx documentation" class="md-header__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neburyx documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Evidence packs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neburyx documentation" class="md-nav__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neburyx documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try-with-demo-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install without cloning, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-seed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo data, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-locally/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neburyx user guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-neburyx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtered-expansion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered expansion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layouts and physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pattern definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aml-typologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AML typologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-turns-packs-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What turns packs on
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What turns packs on">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-setting-or-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One setting or none
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-status-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The status route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-a-pack-is-read-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a pack is read back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capturing-a-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturing a pack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capturing a pack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-pack-says-it-holds-and-what-it-lacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a pack says it holds and what it lacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listing-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listing packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-and-downloading-a-stored-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading and downloading a stored pack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading and downloading a stored pack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-picture-of-the-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The picture of the view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-pack-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a pack offline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking a pack offline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-files-of-a-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The files of a pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-finding-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each finding means
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-verification-proves-and-what-it-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What verification proves and what it does not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch the AI features on
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watchlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watchlists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-lookup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-rebind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A source pointed at another database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source state with several API copies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-timeout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query timeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cancellation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuzz-suite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input fuzz suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/supernode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supernode benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ranked-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking the neighbors of a supernode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ai-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/audit-durable-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durable audit of a read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kit-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kit artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unused-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding unused code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working on the documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All pages, with a line on each
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-turns-packs-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What turns packs on
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What turns packs on">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-setting-or-none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One setting or none
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-status-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The status route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-a-pack-is-read-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a pack is read back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capturing-a-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturing a pack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capturing a pack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-pack-says-it-holds-and-what-it-lacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a pack says it holds and what it lacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listing-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listing packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-and-downloading-a-stored-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading and downloading a stored pack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reading and downloading a stored pack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-picture-of-the-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The picture of the view
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-pack-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a pack offline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking a pack offline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-files-of-a-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The files of a pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-finding-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each finding means
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-verification-proves-and-what-it-does-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What verification proves and what it does not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="evidence-packs">Evidence packs<a class="headerlink" href="#evidence-packs" title="Permanent link">&para;</a></h1>
+<p>An evidence pack is a signed zip of the evidence behind an investigation: a manifest, the elements, the evidence and the queries that read them, and a checksum list with its signature. This page covers what turns packs on, what the application does with one setting or none, where a stored pack lives and what a refused call answers. The pack format and the <code>neburyx verify-pack</code> command are in <a href="#checking-a-pack-offline">Checking a pack offline</a>, at the end of this page.</p>
+<h2 id="what-turns-packs-on">What turns packs on<a class="headerlink" href="#what-turns-packs-on" title="Permanent link">&para;</a></h2>
+<p>Packs are on when both settings are given and good. Neither is part of the mapping file, and neither depends on the Enterprise switch.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it holds</th>
+<th>When packs are on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEBURYX_EVIDENCE_SIGNING_KEY_FILE</code></td>
+<td>The absolute path of a file that holds an Ed25519 private key in PKCS#8 PEM form. The file must be readable by its owner only: a file mounted as a secret needs mode 0400 or 0600.</td>
+<td>Together with the store folder. The key is read when the application starts and its text is never written to a log, a message or a record.</td>
+</tr>
+<tr>
+<td><code>NEBURYX_EVIDENCE_STORE_DIR</code></td>
+<td>The absolute path of an existing folder that the application can write. Each pack is kept in it as one file named from the pack's id, written once, never replaced and set read-only for its owner.</td>
+<td>Together with the signing key. The application creates no folder and writes nothing at start.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="with-docker-compose">With Docker Compose<a class="headerlink" href="#with-docker-compose" title="Permanent link">&para;</a></h3>
+<p>The shipped <code>deploy/compose/compose.yaml</code> does not pass either variable by name. The <code>api</code> and <code>migrate</code> services read the optional file <code>source.env</code> next to <code>compose.yaml</code> (mode 0600, never committed), so a line <code>NAME=value</code> there reaches both. The <code>api</code> container sees only two folders of the host: the mapping folder <code>config/</code> (or the folder <code>NEBURYX_CONFIG_DIR</code> names), read-only at <code>/etc/neburyx</code>, and the <code>neburyx-exports</code> volume at <code>/data/exports</code>, the folder of the export files.</p>
+<ul>
+<li><strong>The key</strong> can sit under <code>config/</code>, for example as <code>config/evidence-signing.pem</code>, named by its path in the container: <code>NEBURYX_EVIDENCE_SIGNING_KEY_FILE=/etc/neburyx/evidence-signing.pem</code>. The API runs as the user <code>node</code> (uid 1000) in the container, and the key must be readable by that user and by nobody else: mode 0600 or 0400 (the owner is not checked, but the process must be able to read the file). On Linux, a file another user made with mode 0600 cannot be read by uid 1000: give it to that user with <code>sudo chown 1000 config/evidence-signing.pem</code>. The same holds for a key mounted as a secret.</li>
+<li><strong>The store folder</strong> must exist and be writable by uid 1000. The shipped compose file mounts no writable folder for packs (its one writable mount is the export volume), and the application creates no folder, so <strong>packs cannot be turned on with the shipped compose file alone</strong>. You need a compose override file of your own that mounts a writable folder into the <code>api</code> service, with <code>NEBURYX_EVIDENCE_STORE_DIR</code> set to its path in the container. No such override ships with the repository.</li>
+</ul>
+<p>Each pack's record (id, investigation, source, who made it and when, size, the hash of its checksum list) is kept in the database table <code>evidence_packs</code>, created by <code>neburyx migrate</code>. The table cannot be changed: a row is written once and no ordinary update, delete or truncate is allowed, for any role, the owner included. The one removal is the retention purge: when <code>retention.evidence_packs_days</code> is set (see <a href="../configuration/#retention">configuration</a>), a daily task removes each pack created longer ago than that, and the database allows the removal only when an <code>evidence.pack.purge</code> audit event for the pack was written in the same transaction; the pack's file is removed after the commit. With the setting unset, nothing is ever removed. The purge needs an application database login that is neither the owner of the <code>evidence_packs</code> table (the login that ran <code>neburyx migrate</code>) nor a member of that owner role. When the period is set and the application login is the owner or a member of it, no pack is removed and, when the evidence feature is loaded, the start logs one warning. These protections cover ordinary statements: a login that owns the database can still drop the trigger or the table.</p>
+<h2 id="one-setting-or-none">One setting or none<a class="headerlink" href="#one-setting-or-none" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Neither setting:</strong> the application starts and packs are unavailable. <code>GET /v1/evidence-packs/status</code> answers <code>{ "available": false, "reason": "not-configured" }</code> in a build that has the evidence code, and <code>not-in-this-edition</code> in a build that has none.</li>
+<li><strong>Only one setting, and it is good:</strong> the application starts and packs are unavailable, with the reason <code>key-not-configured</code> (only the store folder) or <code>store-not-configured</code> (only the key).</li>
+<li><strong>A setting that is refused</strong> (a relative path, a missing file or folder, a file that is not a key, a key readable by group or others, a folder the application cannot write): the application does not start. It exits with status <code>1</code> and writes one <code>invalid configuration: …</code> sentence for each problem to standard error. A sentence names the variable and never holds any text of the key or the path. A key that is refused stops the start whatever the other setting says.</li>
+<li><strong>A setting given in a build with no evidence code:</strong> the start refuses with <code>invalid configuration: evidence packs are configured but this build has no evidence code</code>.</li>
+</ul>
+<p>Giving either setting also makes <code>neburyx migrate</code> apply the migrations of the extension folder, including the table of packs.</p>
+<h2 id="the-status-route">The status route<a class="headerlink" href="#the-status-route" title="Permanent link">&para;</a></h2>
+<p><code>GET /v1/evidence-packs/status</code> is always there and needs no permission beyond a signed-in person. It answers <code>{ "available": true }</code> or <code>{ "available": false, "reason": … }</code> with one of <code>not-in-this-edition</code>, <code>not-configured</code>, <code>key-not-configured</code> or <code>store-not-configured</code>.</p>
+<p>A call that needs the store and cannot have it answers the error <code>EVIDENCE_UNAVAILABLE</code> (503, not retryable) with the same four reasons in <code>details.reason</code>.</p>
+<h2 id="where-a-pack-is-read-back">Where a pack is read back<a class="headerlink" href="#where-a-pack-is-read-back" title="Permanent link">&para;</a></h2>
+<p>A pack read from the store is checked before any byte is returned: its file must be there, have the recorded size, hold a checksum list that hashes to the recorded value, and hold exactly the files that list names, each with its listed hash. The size is checked before the file is read (a file of another size is never read), the read stops one byte past the recorded size, and the whole file, signature and zip container included, must hash to the value kept with the record when the pack was stored, so a change to any byte of the stored file is found. A stored pack that fails the check is refused with an integrity error and returns nothing. When a pack is stored, the store refuses its record when the hash given is not the hash of the pack's checksum list or a field does not fit (the time is an ISO 8601 UTC time with milliseconds); the capture then keeps nothing.</p>
+<h2 id="capturing-a-pack">Capturing a pack<a class="headerlink" href="#capturing-a-pack" title="Permanent link">&para;</a></h2>
+<p><code>POST /v1/investigations/{id}/evidence-packs</code> makes one pack of what the person is showing. It needs a signed-in Administrator or Investigator who owns the investigation, and an <code>Idempotency-Key</code> header (the same key and body again answers the first answer, with the replay header, and keeps one pack).</p>
+<p>The body holds the references of the elements in view, never their content, and an optional <code>mask</code>:</p>
+<pre><code class="language-json">{ &quot;mask&quot;: false, &quot;entities&quot;: [], &quot;edges&quot;: [], &quot;aggregates&quot;: [], &quot;derived&quot;: [] }
+</code></pre>
+<p>The server reads those elements again through the gate, for the caller, so what the person may not export is not in the pack. It answers <code>201</code> with <code>{ packId, sha256, sizeBytes, createdAtUtc }</code> and nothing else of the pack. <code>sha256</code> is the hash of the pack's checksum list; it is kept outside the pack.</p>
+<p><strong>Limits.</strong> A view is refused before anything is read when it holds more than 300 entities, 300 stored relationships or 100 aggregates (derived relationships count with the aggregates), the same three limits as an export. The answer is <code>INVALID_REQUEST</code> with <code>details.reason</code> <code>pack-too-large</code> and the limit that was exceeded. A pack also keeps the history of every read that made it, up to 1,000 reads; a view that would need more is refused the same way.</p>
+<p><strong>Refusals.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>400 INVALID_REQUEST</code></td>
+<td>The key is missing or malformed, the body is not valid, the view is over a limit (<code>pack-too-large</code>), or an item no longer resolves or may not be exported by the person (<code>export-view-changed</code>). Nothing is stored.</td>
+</tr>
+<tr>
+<td><code>403 ACCESS_DENIED</code></td>
+<td>The person is a Viewer.</td>
+</tr>
+<tr>
+<td><code>404 NOT_FOUND</code>, <code>409 CONFLICT</code> with <code>source-changed</code></td>
+<td>The investigation is not the person's, or its source was re-pointed or removed since the investigation was saved. Nothing is read.</td>
+</tr>
+<tr>
+<td><code>409 CONFLICT</code> with <code>pack-binding-changed</code></td>
+<td>The source or its policy version changed while the pack was being read, even if it changed back. The reads were made, but no pack, file or capture event is kept. Make the pack again with a new <code>Idempotency-Key</code>. The same key replays this answer only when the person passes the access check of a replay and the policy version is the one stored with the key: a failed access check gets <code>ACCESS_DENIED</code>, and a policy version that differs after access passes gets the general <code>CONFLICT</code>. A new key starts a new capture.</td>
+</tr>
+<tr>
+<td><code>503 EVIDENCE_UNAVAILABLE</code></td>
+<td>Packs are not on; <code>details.reason</code> is the reason of the status route. Nothing is read.</td>
+</tr>
+<tr>
+<td><code>503 AUDIT_UNAVAILABLE</code></td>
+<td>The audit event of the capture could not be written. The pack is rolled back and no file remains.</td>
+</tr>
+<tr>
+<td><code>409 CONFLICT</code> with <code>pack-id-taken</code></td>
+<td>The id made for the pack was already taken: try again.</td>
+</tr>
+<tr>
+<td><code>429 RATE_LIMITED</code></td>
+<td>The person is over their request rate on the source.</td>
+</tr>
+<tr>
+<td><code>500 INTERNAL_ERROR</code></td>
+<td>The pack could not be built or stored. Nothing is kept and the answer says nothing of why.</td>
+</tr>
+<tr>
+<td><code>504 QUERY_TIMEOUT</code>, <code>503 SOURCE_UNAVAILABLE</code></td>
+<td>The source did not answer in time or is down; nothing is stored.</td>
+</tr>
+</tbody>
+</table>
+<p>A pack and its audit event are stored in one database transaction: the record and the event commit together or not at all, and the file is removed when they do not. If the connection is lost while the commit is in flight, the outcome is not known: the file is left in place (a record with no file would be worse than a file no record names), and the answer is <code>INTERNAL_ERROR</code>. When standard output is chosen as an audit target, the one line its writer may already have queued before the failure is not taken back.</p>
+<p><strong>What a pack holds.</strong> The manifest says when the capture began and ended, where the reads ran (the database name, the server's version text, and the bookmarks the driver returned), the policy version, a reference to the person, whether the data was masked, and that retention is the customer's own. The <code>elements.jsonl</code> file holds the nodes and relationships after redaction; <code>queries.jsonl</code> holds one line for each read: the template and its version, the SHA-256 of its text, the parameters as the read took them (an element's stable ID, or the token the server made for an element of a keyed type, never the value), when it completed and whether it was partial. A string over the source's value limit, and every value a read filtered by, is written as <code>[redacted]</code>; the names of sources, types and rules stay.</p>
+<ul>
+<li>A capture is not a snapshot. A pack holds several reads taken one after another; its bookmarks are causal lower bounds of those reads, so a later read of the same source with any of them sees at least what the capture saw. They do not freeze the graph.</li>
+<li>The reference to the person is a keyed hash of the person's id. It is the same for the same person only while the application's cursor key stays the same.</li>
+</ul>
+<h3 id="what-a-pack-says-it-holds-and-what-it-lacks">What a pack says it holds and what it lacks<a class="headerlink" href="#what-a-pack-says-it-holds-and-what-it-lacks" title="Permanent link">&para;</a></h3>
+<p><code>evidence.jsonl</code> has one line for each relationship in <code>elements.jsonl</code>, in the same order: <code>{ edgeRef, evidenceRefs, ... }</code>. The references are the ones the read returned for the relationship, in the order of the mapping's evidence properties, a repeated text kept; the pack does not make any. What a line says depends on the kind of relationship:</p>
+<ul>
+<li><strong>A stored relationship</strong> lists its references. If the source returned no evidence record for it, the line has <code>evidenceRefs: []</code> and <code>"unavailable": { "code": "EVIDENCE_NOT_AVAILABLE" }</code>: the evidence that should exist could not be had. If some of its evidence values could not be shown (a value with no text to show, such as a list, a boolean or a point, or one whose text is longer than the identifier limit; text, numbers and temporal values are shown as their text), the line also has <code>unreadableProperties</code>, the names of the mapping's properties that hold them. A relationship whose only evidence values are unreadable is not called absent: it has records, which the pack cannot show, and the line says which properties hold them.</li>
+<li><strong>An aggregate relationship</strong> (many relationships of one type between two entities) lists no evidence by its nature. Its line has <code>evidenceRefs: []</code> and <code>"unavailable": { "code": "no-stable-id" }</code>.</li>
+<li><strong>A derived relationship</strong> has <code>evidenceRefs: []</code> and its <code>derivation</code>: the rule, its version, and the references of the relationships that support it. A supporting relationship that is not itself in the pack has its reference recorded and no evidence line; the pack does not say whether its evidence exists.</li>
+</ul>
+<p><strong>Finding what is absent.</strong> The manifest's <code>completeness.unavailableEvidenceRefs</code> lists the relationships whose evidence should exist and could not be had (the <code>EVIDENCE_NOT_AVAILABLE</code> lines). Each entry is the unpadded base64url text of the JSON of the relationship's reference, the same text <code>GET /v1/edges/{ref}</code> takes for a short reference; decoding it gives the <code>edgeRef</code> of exactly one line of <code>evidence.jsonl</code>. A reference longer than the endpoint's limit of 2,048 characters is still listed and still decodes offline; it cannot be used as a path segment. Aggregate relationships are not in this list, so a pack with only aggregates looks complete; find them by the code of their line, and by <code>counts.edges</code> against the lines of <code>evidence.jsonl</code>.</p>
+<p><strong>What partial means.</strong> <code>completeness.partial</code> is <code>true</code> when any read of the capture was cut short at its limit and the cut means there may be more than was returned (for example the read of the relationships that support a derived relationship). <code>completeness.partialQueryLines</code> lists the lines of <code>queries.jsonl</code>, counted from 1, whose read was cut short; the field is absent when none was. A capture in which an element vanished or the person may not export it is not partial: it is refused and no pack is kept.</p>
+<p><strong>The not-retrieved count.</strong> <code>completeness.notRetrieved</code> is the count of what the capture could not retrieve around the elements it holds, taken from previews the application already had, with its <code>quality</code> (<code>exact</code>, <code>estimated</code>, <code>lowerBound</code> or <code>unknown</code>) and <code>scope</code>; an <code>unknown</code> count has no value. It is the same for a whole and for a partial capture. It is not a count of the pack's lines.</p>
+<p><strong>What the counts measure.</strong> <code>counts.nodes</code> and <code>counts.edges</code> are the lines of each kind in <code>elements.jsonl</code>. <code>counts.evidenceRefs</code> is the number of references in the <code>evidenceRefs</code> lists of <code>evidence.jsonl</code>: one line can add none, one or several, and a repeated text counts each time.</p>
+<p>A pack made before these fields existed has none of them and still verifies; a verifier built before them does not read a pack that has them.</p>
+<h2 id="listing-packs">Listing packs<a class="headerlink" href="#listing-packs" title="Permanent link">&para;</a></h2>
+<p>Two routes list the packs a person made, newest first:</p>
+<ul>
+<li><code>GET /v1/evidence-packs</code>: the caller's own packs.</li>
+<li><code>GET /v1/investigations/{id}/evidence-packs</code>: the caller's own packs of one investigation. An investigation that is not the caller's, is deleted or whose source changed is <code>404 NOT_FOUND</code>.</li>
+</ul>
+<p>Only an Administrator or an Investigator sees packs; for a Viewer the list is empty. A pack is listed only while its investigation is the caller's, not deleted, on a source the caller may read and as the investigation left it. Neither route reads a source or a pack file. With packs off the answer is <code>503 EVIDENCE_UNAVAILABLE</code> with the reason of the status route.</p>
+<p>Paging is as for every list (<a href="../api-conventions/">API conventions</a>): <code>limit</code> is 25 by default and at most 100 (above 100 is <code>QUERY_BUDGET_EXCEEDED</code>, a value that is not a whole number of at least 1 is <code>INVALID_REQUEST</code>), and <code>cursor</code> is the <code>nextCursor</code> of the page before. A page may hold fewer items than asked for, even none, while <code>nextCursor</code> is not <code>null</code>. The first page has a <code>count</code> of the packs it holds, <code>exact</code> when it reached the end of the person's packs and <code>lowerBound</code> otherwise.</p>
+<p>Each item has <code>packId</code>, <code>investigationId</code>, the investigation's <code>title</code> and <code>ref</code>, <code>sourceId</code>, <code>createdAtUtc</code>, <code>createdBy</code> (the caller's own name), <code>sizeBytes</code>, <code>retentionUntilUtc</code> (the creation time plus <code>retention.evidence_packs_days</code>; absent when that is unset) and <code>signature</code>: <code>signed</code>, or <code>stored-copy-changed</code> once a read or a download found that the stored file no longer matches what was stored. The list never holds anything from inside a pack.</p>
+<h2 id="reading-and-downloading-a-stored-pack">Reading and downloading a stored pack<a class="headerlink" href="#reading-and-downloading-a-stored-pack" title="Permanent link">&para;</a></h2>
+<p>Two routes serve a stored pack to a signed-in Administrator or Investigator. Neither takes a query, and neither reads a source or runs a query.</p>
+<ul>
+<li><code>GET /v1/evidence-packs/{id}</code> answers what the pack is: <code>status</code> (always <code>stored</code>), the pack, investigation and source ids, when it was made, its size and its hash, and part of its verified manifest (the format version, the id of the signing key, when the capture ran and its window, the counts, whether the capture is partial and which evidence references were unavailable, the redaction profile and the retention class and legal-hold flag). It never says who made the pack, the policy version, where the reads ran, the bookmarks or the list of files.</li>
+<li><code>GET /v1/evidence-packs/{id}/download</code> answers the stored zip, exactly as it was stored, as an attachment named <code>evidence-pack-{id}.zip</code> with the media type <code>application/zip</code>.</li>
+</ul>
+<p>Both answers carry <code>Cache-Control: no-store</code> and <code>X-Content-Type-Options: nosniff</code>. <code>status</code> is not a pack id: <code>/v1/evidence-packs/status</code> is the availability route above, and <code>/v1/evidence-packs/status/download</code> is <code>400 INVALID_REQUEST</code>.</p>
+<p><strong>A saved link grants no access.</strong> The address of a pack carries nothing that proves anything, and every call is checked again, whatever happened before. The same address that worked yesterday is refused today if the person may no longer read the source, is now a Viewer, no longer owns the investigation, or the source or the policy version is no longer what it was when the pack was captured. A pack does not expire on its own; retention is separate.</p>
+<p><strong>What a pack is served against.</strong> A pack records, when it is captured, a hash of the identity of the source it was read from (the address and database of the source, the same value an export records; the record keeps the hash, never the address) and the policy version text exactly as the application gave it. A pack is served only while the source still has that identity and the policy version is still that text, so a source that was pointed at another database since is no longer the source the pack describes, even though its name is the same. A pack made before these values were kept is not served.</p>
+<p><strong>The checks, in order.</strong> Packs are on; the application can check access at all; the pack exists; the investigation is the person's and belongs to the pack's source; the person may still read the source and may still read packs; the source and the policy version are those the pack was captured under; then the stored file is read once and checked as described above, together with its signature (when the pack was signed by the key the application holds now), its checksum list, its manifest, and that the manifest names the same pack, investigation and source as the record. Only then is the event of the read or the download stored, and only then is anything sent. A pack signed by a key the application no longer holds is still served when it is otherwise untouched; the offline check below with the old public key is what proves its signature.</p>
+<p><strong>Answers.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>200</code></td>
+<td>The pack is whole and the person's access holds. The event is stored first.</td>
+</tr>
+<tr>
+<td><code>400 INVALID_REQUEST</code></td>
+<td>The id is not a pack id, or a query was sent.</td>
+</tr>
+<tr>
+<td><code>403 ACCESS_DENIED</code>, reason <code>pack-access-changed</code></td>
+<td>The person's access changed: access to the source, the role or the policy version, or the application cannot tell. The answer never says which.</td>
+</tr>
+<tr>
+<td><code>403 ACCESS_DENIED</code>, reason <code>pack-source-changed</code></td>
+<td>The source is no longer the one the pack was captured from, was removed, or the pack was made before its source identity was kept.</td>
+</tr>
+<tr>
+<td><code>404 NOT_FOUND</code></td>
+<td>No such pack of this person: an unknown id, a pack of another person's investigation and a pack of a deleted investigation are one answer.</td>
+</tr>
+<tr>
+<td><code>500 EVIDENCE_PACK_DAMAGED</code></td>
+<td>The stored file no longer matches what was stored. It has no details, is not retryable, and nothing of the file is sent. The stored file is left as it is.</td>
+</tr>
+<tr>
+<td><code>503 EVIDENCE_UNAVAILABLE</code></td>
+<td>Packs are not on; <code>details.reason</code> is the reason of the status route.</td>
+</tr>
+<tr>
+<td><code>503 AUDIT_UNAVAILABLE</code></td>
+<td>The event of the read or the download could not be stored, so nothing was returned.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Audit.</strong> A read is recorded as <code>evidence.pack.read</code> and a download as <code>evidence.pack.download</code>, each with the pack id, its hash and its size, and each stored before the answer is given (see <a href="../audit-events/">audit-events.md</a>). A refusal is recorded with its cause only, queued, and never in the answer; the event of an unknown pack names no pack.</p>
+<p><strong>Checking a downloaded pack.</strong> A downloaded pack is a signed record of what was captured and is not a legal archive: it proves the files are as the application signed them, not that anything in them is legal evidence. Anyone with the public key can check it with no access to the application: <code>neburyx verify-pack &lt;pack-file&gt; --public-key &lt;key-file&gt;</code> checks the signature, every checksum and the manifest, and exits <code>0</code> for a pack that passes, <code>1</code> with the findings for a pack that is damaged, and <code>2</code> for a file that cannot be read, a key that is not an Ed25519 public key or a wrong command line.</p>
+<h3 id="the-picture-of-the-view">The picture of the view<a class="headerlink" href="#the-picture-of-the-view" title="Permanent link">&para;</a></h3>
+<p>A capture may carry the picture of the view as the browser drew it. The request's optional <code>viewImage</code> is the base64 text of a PNG: the standard alphabet, <code>=</code> padding, no line breaks and no <code>data:</code> prefix, at most 11,184,812 characters. The capture route takes a body of up to 12 MiB (<code>12582912</code> bytes). Other routes keep their own limits: 1 MiB by default, with a few routes that set another (the draft of an investigation, for one; see <a href="../api-conventions/">API conventions</a>).</p>
+<p>The server checks the PNG's structure and bounds, never its content, and never decodes or inflates the image data:</p>
+<ul>
+<li>At most 8 MiB (8,388,608 bytes) of PNG, a width and height of at most 8,192 pixels each and at most 16,777,216 pixels in all, read from the header.</li>
+<li>8-bit RGB or RGBA, not interlaced, with the chunks <code>IHDR</code>, <code>PLTE</code>, <code>IDAT</code> and <code>IEND</code> and the colour and size notes <code>sRGB</code>, <code>gAMA</code>, <code>cHRM</code> and <code>pHYs</code> before the image data, each of the right length and in the right order, every CRC right, nothing after <code>IEND</code>. Any other chunk is refused, among them every chunk that can carry text or other data (<code>tEXt</code>, <code>zTXt</code>, <code>iTXt</code>, <code>eXIf</code>, <code>iCCP</code>, <code>tIME</code>).</li>
+<li>A picture that fails any check refuses the whole capture with <code>INVALID_REQUEST</code> (reason <code>view-image-refused</code>). The check runs before the first read of the source; nothing is stored or audited. The browser leaves out any chunk its encoder added that the server does not accept before it sends, and sends no picture when the result still would not pass.</li>
+</ul>
+<p>The check does not look at what the picture shows. The picture is the browser's own drawing, signed as it was sent: the server cannot tell from the pixels that it matches the elements of the pack. A masked capture's picture is drawn from the masked read of the same items, never from the canvas.</p>
+<p>When a capture has no picture, the pack has no <code>view.png</code>, <code>objects</code> does not list it, and the manifest says so: <code>"absent": [{ "path": "view.png", "reason": "not-drawn" }]</code>. A pack with the picture has <code>view.png</code> in <code>SHA256SUMS</code> and in <code>objects</code> and no <code>absent</code> key. <code>neburyx verify-pack</code> passes a pack of either kind and reports whether the image is present; it refuses a pack whose manifest says the picture is absent while the pack holds it (<code>manifest-absent-but-present</code>). A verifier built before the <code>absent</code> key refuses a manifest that has it, as it does for every key added to the manifest; the format version stays 1.</p>
+<h2 id="checking-a-pack-offline">Checking a pack offline<a class="headerlink" href="#checking-a-pack-offline" title="Permanent link">&para;</a></h2>
+<p>A pack can be checked by anyone who has the pack file and the public key of the signer, with no access to the application, its database or its source.</p>
+<h3 id="the-files-of-a-pack">The files of a pack<a class="headerlink" href="#the-files-of-a-pack" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest.json</code></td>
+<td>What the pack is: the format version, the id of the signing key, the pack, investigation and source ids, when the capture ran, the fields below, and the statement that a pack is not a legal archive.</td>
+</tr>
+<tr>
+<td><code>elements.jsonl</code></td>
+<td>The nodes and relationships of the view as captured, after redaction.</td>
+</tr>
+<tr>
+<td><code>evidence.jsonl</code></td>
+<td>One line for each relationship: its evidence references, why evidence is missing when it is, and the derivation of a derived relationship.</td>
+</tr>
+<tr>
+<td><code>queries.jsonl</code></td>
+<td>One line for each read that made the pack: the template and its version, the hash of its text, the parameters the read took, when it completed and whether it was cut short.</td>
+</tr>
+<tr>
+<td><code>view.png</code></td>
+<td>Optional. The picture of the view as the browser drew it.</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS</code></td>
+<td>The SHA-256 of every file above, <code>manifest.json</code> included.</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS.sig</code></td>
+<td>A detached Ed25519 signature over <code>SHA256SUMS</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The pack hash is the SHA-256 of <code>SHA256SUMS</code>. The application keeps it outside the pack (in the record of the pack and in the answer to a capture), so a pack that is rebuilt with consistent checksums does not have the stored hash.</p>
+<p>The manifest fields a reviewer reads:</p>
+<ul>
+<li><code>capturedAtUtc</code> and <code>captureWindow</code>: when the capture began and ended. A pack is a re-runnable capture and not a snapshot: the reads ran one after another, and their results can differ from a later run.</li>
+<li><code>sourceReadContext</code>: the database name, the server's version text and the bookmarks the reads returned.</li>
+<li><code>policy</code>: the policy version, a keyed reference to the person and the redaction profile.</li>
+<li><code>counts</code>: the lines of <code>elements.jsonl</code> by kind and the number of evidence references.</li>
+<li><code>completeness</code>: whether the capture is partial, which lines of <code>queries.jsonl</code> were cut short and which evidence references were unavailable.</li>
+<li><code>objects</code>: the files the pack holds besides the manifest, with their media types; <code>absent</code> says when the picture was not drawn.</li>
+<li><code>retention</code>: the retention class and the legal-hold flag.</li>
+<li><code>signingKeyId</code>: the SHA-256 of the DER form of the public key that signed the pack.</li>
+<li><code>generator</code>: what made the pack, as <code>neburyxVersion</code>. The application writes <code>unversioned</code> there; a pack does not record the product version that made it.</li>
+<li><code>notice</code>: the statement that a pack is not a legal archive.</li>
+</ul>
+<h3 id="the-command">The command<a class="headerlink" href="#the-command" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">neburyx verify-pack &lt;pack-file&gt; --public-key &lt;key-file&gt;
+</code></pre>
+<p>The flag may come before or after the file. The key file holds an Ed25519 public key in PEM form. The command reads two files and writes nothing; it needs no configuration and no database.</p>
+<table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>The pack passes. The output starts with <code>PASS</code> and gives the pack hash, the pack id, when it was captured, the id of the signing key, whether the capture is complete or partial with the number of unavailable evidence references, whether the picture is present, and the not-a-legal-archive statement.</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>The pack is damaged. The output starts with <code>FAIL</code> and has one line of the form <code>&lt;code&gt;: &lt;sentence&gt;</code> for each finding.</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>The file cannot be read as a pack zip, the key is not an Ed25519 public key, or the command line is wrong. One sentence goes to standard error and it holds no path.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-each-finding-means">What each finding means<a class="headerlink" href="#what-each-finding-means" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entry-damaged</code></td>
+<td>An entry of the zip does not match its own header.</td>
+</tr>
+<tr>
+<td><code>file-duplicate</code></td>
+<td>A name appears more than once in the zip.</td>
+</tr>
+<tr>
+<td><code>file-extra</code></td>
+<td>The zip holds a file that is not a file of a pack.</td>
+</tr>
+<tr>
+<td><code>file-missing</code></td>
+<td>A file of a pack is not in the zip.</td>
+</tr>
+<tr>
+<td><code>file-unlisted</code></td>
+<td>A file is not listed in <code>SHA256SUMS</code>.</td>
+</tr>
+<tr>
+<td><code>file-changed</code></td>
+<td>A file does not match its checksum in <code>SHA256SUMS</code>.</td>
+</tr>
+<tr>
+<td><code>checksums-invalid</code></td>
+<td><code>SHA256SUMS</code> is not a list of checksums of the pack files.</td>
+</tr>
+<tr>
+<td><code>format-version-unsupported</code></td>
+<td>The manifest states a format version this command does not know.</td>
+</tr>
+<tr>
+<td><code>manifest-invalid</code></td>
+<td>The manifest does not fit the manifest of a pack.</td>
+</tr>
+<tr>
+<td><code>manifest-objects-mismatch</code></td>
+<td>The manifest lists objects that differ from the files of the pack.</td>
+</tr>
+<tr>
+<td><code>manifest-absent-but-present</code></td>
+<td>The manifest says the picture is absent and the pack holds it.</td>
+</tr>
+<tr>
+<td><code>signature-missing</code></td>
+<td><code>SHA256SUMS.sig</code> is not in the zip.</td>
+</tr>
+<tr>
+<td><code>signature-invalid</code></td>
+<td>The signature is not a signature of <code>SHA256SUMS</code> by the given key.</td>
+</tr>
+<tr>
+<td><code>wrong-key</code></td>
+<td>The pack was signed by another key than the one given.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-verification-proves-and-what-it-does-not">What verification proves and what it does not<a class="headerlink" href="#what-verification-proves-and-what-it-does-not" title="Permanent link">&para;</a></h3>
+<p>A pack that passes was signed by the holder of the key given, and no file has changed since: every file is the one that was signed. It does not prove that the data in the pack is true, that the source was unchanged when the pack was made or is unchanged now, or who held the key: the command checks the signature against the key it is given and cannot say who that key belongs to. The signature does not show when the pack was made beyond what the manifest says, and a pack is not a legal archive.</p>
+<p>The application adds two protections of its own. The table of stored packs is append-only: a row is never updated or deleted by an ordinary statement, and the one removal is the retention purge. The stored hash of each pack's checksum list, and the hash of the whole stored file, are checked on every read and every download, so a stored file that was changed after the fact is refused and never served.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../aml-typologies/" class="md-footer__link md-footer__link--prev" aria-label="Previous: AML typologies">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                AML typologies
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ai-preview/" class="md-footer__link md-footer__link--next" aria-label="Next: Switch the AI features on">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Switch the AI features on
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 &middot; <a href="https://github.com/Neburyx/neburyx">Source on GitHub</a> &middot; <a href="https://github.com/Neburyx/neburyx/releases/latest">Latest release</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

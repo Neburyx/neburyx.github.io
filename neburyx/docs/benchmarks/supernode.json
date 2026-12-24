@@ -1,0 +1,1943 @@
+{
+  "neo4j": {
+    "version": "5.26.32",
+    "edition": "enterprise"
+  },
+  "date": "2026-11-07",
+  "commit": "d51630f",
+  "note": "before the read slots of a later commit: each read now waits for a slot, which this run did not",
+  "serverIsLoopback": false,
+  "cold": {
+    "ms": 1529.9084170000006,
+    "failed": false
+  },
+  "cells": [
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "first",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 44.56962500000009,
+      "p95": 343.3388329999998,
+      "max": 786.5854579999996,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "10%",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 40.04308400000082,
+      "p95": 64.58099999999831,
+      "max": 78.0692089999975,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "50%",
+      "rows": 1000,
+      "repeated": 1,
+      "samples": 30,
+      "p50": 57.87275000000227,
+      "p95": 75.10229199999958,
+      "max": 75.19637500000317,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "90%",
+      "rows": 1000,
+      "repeated": 7,
+      "samples": 30,
+      "p50": 41.55095900000015,
+      "p95": 62.817041000002064,
+      "max": 63.29175000000032,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "first",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 43.29108300000007,
+      "p95": 127.48149999999805,
+      "max": 159.3511249999974,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "10%",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 47.00837499999761,
+      "p95": 88.37833300000057,
+      "max": 127.99049999999988,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "50%",
+      "rows": 1000,
+      "repeated": 1,
+      "samples": 30,
+      "p50": 44.416958000001614,
+      "p95": 58.96537499999977,
+      "max": 64.46804100000008,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "90%",
+      "rows": 1000,
+      "repeated": 7,
+      "samples": 30,
+      "p50": 47.28791700000147,
+      "p95": 60.67008299999725,
+      "max": 68.26824999999735,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "aggregate",
+      "position": "first",
+      "rows": 100,
+      "repeated": 7,
+      "samples": 30,
+      "p50": 53.354708999999275,
+      "p95": 149.94162499999948,
+      "max": 315.5822909999988,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "aggregate",
+      "position": "50%",
+      "rows": 100,
+      "repeated": 15,
+      "samples": 30,
+      "p50": 44.11579100000381,
+      "p95": 98.58116700000392,
+      "max": 115.95937500000582,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "first",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 44.19354100000055,
+      "p95": 72.3225420000017,
+      "max": 89.96875,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "10%",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 42.82604100000026,
+      "p95": 89.54766600000585,
+      "max": 106.95441700000083,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "50%",
+      "rows": 1000,
+      "repeated": 1,
+      "samples": 30,
+      "p50": 30.741041999994195,
+      "p95": 49.56679200000508,
+      "max": 51.02874999999767,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "90%",
+      "rows": 1000,
+      "repeated": 7,
+      "samples": 30,
+      "p50": 31.584625000003143,
+      "p95": 48.1385420000006,
+      "max": 84.09829100000206,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "first",
+      "rows": 3100,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 56.659333999996306,
+      "p95": 300.909083999999,
+      "max": 1109.8910830000023,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "10%",
+      "rows": 3100,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 54.61737500000163,
+      "p95": 78.02349999999569,
+      "max": 103.74941599999875,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "50%",
+      "rows": 3100,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 51.141584000004514,
+      "p95": 85.11441700000432,
+      "max": 93.84229200000118,
+      "failures": 0
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "90%",
+      "rows": 3100,
+      "repeated": 2,
+      "samples": 30,
+      "p50": 40.64120799999364,
+      "p95": 55.29254199999559,
+      "max": 72.10220799999661,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "first",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 105.6359999999986,
+      "p95": 125.61470800000097,
+      "max": 363.49104200000147,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "10%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 108.34024999999383,
+      "p95": 149.24629200001073,
+      "max": 153.88879199999792,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "50%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 92.19516699999804,
+      "p95": 113.38712499999383,
+      "max": 133.70079200000328,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "90%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 65.63558300001023,
+      "p95": 97.01754200000141,
+      "max": 125.0422499999986,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "first",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 53.1875,
+      "p95": 79.95337499999732,
+      "max": 107.42908400000306,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "10%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 53.16345900000306,
+      "p95": 74.95029199999408,
+      "max": 77.14037500000268,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "50%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 54.30779199999233,
+      "p95": 79.35712500000955,
+      "max": 81.8694589999941,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "90%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 44.584249999999884,
+      "p95": 52.62537500000326,
+      "max": 60.58970900000713,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "first",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 68.06725000000733,
+      "p95": 90.68312499999593,
+      "max": 93.53683399999863,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "10%",
+      "rows": 1000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 59.44474999999511,
+      "p95": 87.26437499999884,
+      "max": 109.4438749999972,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "50%",
+      "rows": 1000,
+      "repeated": 1,
+      "samples": 30,
+      "p50": 60.03575000001001,
+      "p95": 89.58379199999035,
+      "max": 159.69058400001086,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "90%",
+      "rows": 1000,
+      "repeated": 7,
+      "samples": 30,
+      "p50": 63.37658399999782,
+      "p95": 86.76937499998894,
+      "max": 91.98170799999207,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "first",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 54.45062499999767,
+      "p95": 90.330541000003,
+      "max": 99.62358299999323,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "10%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 54.67466699999932,
+      "p95": 82.88520799999242,
+      "max": 82.9172499999986,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "50%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 42.147208000009414,
+      "p95": 59.990583000006154,
+      "max": 83.03316700000141,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "90%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 46.5899589999899,
+      "p95": 70.49195900000632,
+      "max": 128.25391699999454,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "first",
+      "rows": 31000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 157.96333400000003,
+      "p95": 236.05316599999787,
+      "max": 283.63529099998414,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "10%",
+      "rows": 31000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 141.5384999999951,
+      "p95": 162.89554200001294,
+      "max": 172.8598340000026,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "50%",
+      "rows": 31000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 96.31545900000492,
+      "p95": 129.03549999999814,
+      "max": 156.51520799999707,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "90%",
+      "rows": 31000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 134.28691700001946,
+      "p95": 221.6727499999979,
+      "max": 233.38099999999395,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "first",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 890.8424999999988,
+      "p95": 1095.8993750000081,
+      "max": 1552.2505419999943,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "10%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 676.3216249999823,
+      "p95": 708.7753340000054,
+      "max": 710.2719160000561,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "50%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 491.77141699998174,
+      "p95": 515.1654170000693,
+      "max": 524.9296249999898,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "90%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 313.59741699998267,
+      "p95": 405.9146249999758,
+      "max": 407.7442080001347,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "first",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 165.5916669999715,
+      "p95": 207.3462920000311,
+      "max": 382.7690420001745,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "10%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 164.78295899997465,
+      "p95": 201.36716700019315,
+      "max": 202.1516249999404,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "50%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 140.56120899994858,
+      "p95": 157.31041599996388,
+      "max": 157.68545899982564,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "90%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 125.48808300006203,
+      "p95": 155.00633300002664,
+      "max": 162.5589170001913,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "first",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 294.64375000004657,
+      "p95": 335.7821250001434,
+      "max": 578.1747500000056,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "10%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 288.2422919999808,
+      "p95": 340.8196250000037,
+      "max": 349.47262499993667,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "50%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 285.65754200005904,
+      "p95": 328.59708300000057,
+      "max": 359.4627080000937,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "90%",
+      "rows": 10000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 277.54079200001433,
+      "p95": 312.99412499996834,
+      "max": 366.84062499995343,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "first",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 174.08295900002122,
+      "p95": 201.35658300016075,
+      "max": 535.9915419998579,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "10%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 173.8529170001857,
+      "p95": 347.1291250002105,
+      "max": 358.437957999995,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "50%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 165.78845899994485,
+      "p95": 331.03854199987836,
+      "max": 344.10462500015274,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "90%",
+      "rows": 100000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 156.1385419999715,
+      "p95": 336.98291700007394,
+      "max": 430.33508299989626,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "first",
+      "rows": 310000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 1329.383708000183,
+      "p95": 1479.890958999982,
+      "max": 1867.5889580000658,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "10%",
+      "rows": 310000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 1246.0415419996716,
+      "p95": 1369.2721249996684,
+      "max": 1470.4548749998212,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "50%",
+      "rows": 310000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 663.9330409998074,
+      "p95": 759.4988750005141,
+      "max": 915.2821659995243,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "90%",
+      "rows": 310000,
+      "repeated": 0,
+      "samples": 30,
+      "p50": 579.2912499997765,
+      "p95": 799.3564160000533,
+      "max": 817.810333000496,
+      "failures": 0
+    }
+  ],
+  "stopped": [],
+  "previews": [
+    {
+      "size": 1000,
+      "quality": "lowerBound / lowerBound / lowerBound / lowerBound",
+      "samples": 30,
+      "p50": 33.830667000000176,
+      "p95": 79.72891600000003,
+      "max": 91.81283299999996,
+      "failures": 0
+    },
+    {
+      "size": 10000,
+      "quality": "lowerBound / lowerBound / lowerBound / lowerBound",
+      "samples": 30,
+      "p50": 34.46191700000054,
+      "p95": 44.845500000003085,
+      "max": 47.94670800000313,
+      "failures": 0
+    },
+    {
+      "size": 100000,
+      "quality": "lowerBound / lowerBound / lowerBound / lowerBound",
+      "samples": 30,
+      "p50": 45.13941599999089,
+      "p95": 89.46275000000605,
+      "max": 94.50920800000313,
+      "failures": 0
+    }
+  ],
+  "profiles": [
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "first",
+      "branches": 4,
+      "dbHits": 782191,
+      "rootRows": 26,
+      "availableMs": 196,
+      "consumedMs": 666,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "10%",
+      "branches": 4,
+      "dbHits": 10889,
+      "rootRows": 26,
+      "availableMs": 146,
+      "consumedMs": 10,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "50%",
+      "branches": 4,
+      "dbHits": 9689,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 11,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "dated",
+      "position": "90%",
+      "branches": 4,
+      "dbHits": 8489,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 14,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "first",
+      "branches": 2,
+      "dbHits": 6160,
+      "rootRows": 26,
+      "availableMs": 49,
+      "consumedMs": 5,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "10%",
+      "branches": 2,
+      "dbHits": 5960,
+      "rootRows": 26,
+      "availableMs": 22,
+      "consumedMs": 5,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "50%",
+      "branches": 2,
+      "dbHits": 5160,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 4,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "undated",
+      "position": "90%",
+      "branches": 2,
+      "dbHits": 4360,
+      "rootRows": 26,
+      "availableMs": 2,
+      "consumedMs": 15,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "aggregate",
+      "position": "first",
+      "branches": 2,
+      "dbHits": 16082,
+      "rootRows": 26,
+      "availableMs": 59,
+      "consumedMs": 6,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "aggregate",
+      "position": "50%",
+      "branches": 2,
+      "dbHits": 16082,
+      "rootRows": 26,
+      "availableMs": 59,
+      "consumedMs": 6,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "first",
+      "branches": 1,
+      "dbHits": 5081,
+      "rootRows": 26,
+      "availableMs": 17,
+      "consumedMs": 4,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "10%",
+      "branches": 1,
+      "dbHits": 5081,
+      "rootRows": 26,
+      "availableMs": 2,
+      "consumedMs": 4,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "50%",
+      "branches": 1,
+      "dbHits": 5081,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 3,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "plain",
+      "position": "90%",
+      "branches": 1,
+      "dbHits": 5081,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 6,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "first",
+      "branches": 9,
+      "dbHits": 38219,
+      "rootRows": 26,
+      "availableMs": 196,
+      "consumedMs": 19,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "10%",
+      "branches": 9,
+      "dbHits": 37320,
+      "rootRows": 26,
+      "availableMs": 206,
+      "consumedMs": 22,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "50%",
+      "branches": 9,
+      "dbHits": 33266,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 31,
+      "indexSeek": true
+    },
+    {
+      "size": 1000,
+      "readSet": "all",
+      "position": "90%",
+      "branches": 9,
+      "dbHits": 27086,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 11,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "first",
+      "branches": 4,
+      "dbHits": 827191,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 397,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "10%",
+      "branches": 4,
+      "dbHits": 107189,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 80,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "50%",
+      "branches": 4,
+      "dbHits": 95189,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 63,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "dated",
+      "position": "90%",
+      "branches": 4,
+      "dbHits": 83189,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 49,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "first",
+      "branches": 2,
+      "dbHits": 60160,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 30,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "10%",
+      "branches": 2,
+      "dbHits": 58160,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 39,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "50%",
+      "branches": 2,
+      "dbHits": 50160,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 29,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "undated",
+      "position": "90%",
+      "branches": 2,
+      "dbHits": 42160,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 24,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "first",
+      "branches": 2,
+      "dbHits": 160082,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 52,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "10%",
+      "branches": 2,
+      "dbHits": 160082,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 59,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "50%",
+      "branches": 2,
+      "dbHits": 160082,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 53,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "aggregate",
+      "position": "90%",
+      "branches": 2,
+      "dbHits": 160082,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 52,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "first",
+      "branches": 1,
+      "dbHits": 50081,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 22,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "10%",
+      "branches": 1,
+      "dbHits": 50081,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 35,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "50%",
+      "branches": 1,
+      "dbHits": 50081,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 30,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "plain",
+      "position": "90%",
+      "branches": 1,
+      "dbHits": 50081,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 23,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "first",
+      "branches": 9,
+      "dbHits": 380219,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 160,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "10%",
+      "branches": 9,
+      "dbHits": 370920,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 175,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "50%",
+      "branches": 9,
+      "dbHits": 331166,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 130,
+      "indexSeek": true
+    },
+    {
+      "size": 10000,
+      "readSet": "all",
+      "position": "90%",
+      "branches": 9,
+      "dbHits": 270086,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 196,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "first",
+      "branches": 4,
+      "dbHits": 1277191,
+      "rootRows": 26,
+      "availableMs": 139,
+      "consumedMs": 1340,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "10%",
+      "branches": 4,
+      "dbHits": 1070189,
+      "rootRows": 26,
+      "availableMs": 99,
+      "consumedMs": 807,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "50%",
+      "branches": 4,
+      "dbHits": 950189,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 524,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "dated",
+      "position": "90%",
+      "branches": 4,
+      "dbHits": 830189,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 303,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "first",
+      "branches": 2,
+      "dbHits": 600160,
+      "rootRows": 26,
+      "availableMs": 19,
+      "consumedMs": 188,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "10%",
+      "branches": 2,
+      "dbHits": 580160,
+      "rootRows": 26,
+      "availableMs": 22,
+      "consumedMs": 215,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "50%",
+      "branches": 2,
+      "dbHits": 500160,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 136,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "undated",
+      "position": "90%",
+      "branches": 2,
+      "dbHits": 420160,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 89,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "first",
+      "branches": 2,
+      "dbHits": 1600082,
+      "rootRows": 26,
+      "availableMs": 47,
+      "consumedMs": 415,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "10%",
+      "branches": 2,
+      "dbHits": 1600082,
+      "rootRows": 26,
+      "availableMs": 48,
+      "consumedMs": 401,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "50%",
+      "branches": 2,
+      "dbHits": 1600082,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 336,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "aggregate",
+      "position": "90%",
+      "branches": 2,
+      "dbHits": 1600082,
+      "rootRows": 26,
+      "availableMs": 0,
+      "consumedMs": 248,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "first",
+      "branches": 1,
+      "dbHits": 500081,
+      "rootRows": 26,
+      "availableMs": 12,
+      "consumedMs": 170,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "10%",
+      "branches": 1,
+      "dbHits": 500081,
+      "rootRows": 26,
+      "availableMs": 13,
+      "consumedMs": 229,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "50%",
+      "branches": 1,
+      "dbHits": 500081,
+      "rootRows": 26,
+      "availableMs": 1,
+      "consumedMs": 186,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "plain",
+      "position": "90%",
+      "branches": 1,
+      "dbHits": 500081,
+      "rootRows": 26,
+      "availableMs": 17,
+      "consumedMs": 245,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "first",
+      "branches": 9,
+      "dbHits": 3800219,
+      "rootRows": 26,
+      "availableMs": 187,
+      "consumedMs": 1440,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "10%",
+      "branches": 9,
+      "dbHits": 3707220,
+      "rootRows": 26,
+      "availableMs": 198,
+      "consumedMs": 1987,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "50%",
+      "branches": 9,
+      "dbHits": 3310166,
+      "rootRows": 26,
+      "availableMs": 333,
+      "consumedMs": 1128,
+      "indexSeek": true
+    },
+    {
+      "size": 100000,
+      "readSet": "all",
+      "position": "90%",
+      "branches": 9,
+      "dbHits": 2700086,
+      "rootRows": 26,
+      "availableMs": 2,
+      "consumedMs": 851,
+      "indexSeek": true
+    }
+  ],
+  "cancel": {
+    "intervalMs": 25,
+    "timeoutMs": 5000,
+    "note": "This measurement was taken on the code of commit 293557f with the cancel change on top, before that change was rebased onto the commits that add the heavy-operation warning, the request rate limit and the precomputed degree counts. It was not repeated after the rebase.",
+    "cells": [
+      {
+        "size": 1000,
+        "attempts": 20,
+        "gone": {
+          "samples": 20,
+          "p50": 9.982041999999637,
+          "p95": 45.46137500000077,
+          "max": 47.132917000000816
+        },
+        "finishedFirst": 0,
+        "notGone": 0,
+        "uncancelled": {
+          "samples": 5,
+          "p50": 65.27899999999863,
+          "p95": 1271.5720000000001,
+          "max": 1271.5720000000001
+        }
+      },
+      {
+        "size": 10000,
+        "attempts": 20,
+        "gone": {
+          "samples": 20,
+          "p50": 10.621000000001004,
+          "p95": 49.7455829999999,
+          "max": 50.12916699999914
+        },
+        "finishedFirst": 0,
+        "notGone": 0,
+        "uncancelled": {
+          "samples": 5,
+          "p50": 210.9159579999996,
+          "p95": 512.1575830000002,
+          "max": 512.1575830000002
+        }
+      },
+      {
+        "size": 100000,
+        "attempts": 20,
+        "gone": {
+          "samples": 20,
+          "p50": 9.416083000000071,
+          "p95": 11.250291000000288,
+          "max": 11.614458000000013
+        },
+        "finishedFirst": 0,
+        "notGone": 0,
+        "uncancelled": {
+          "samples": 5,
+          "p50": 970.2352920000012,
+          "p95": 1285.1389579999995,
+          "max": 1285.1389579999995
+        }
+      }
+    ]
+  },
+  "dbHitCause": {
+    "checked": true,
+    "series": "5.26",
+    "text": "The plan the server made the first time it saw the statement after the database was built reads the whole relationship index of the type seven separate times across the four branches of the statement, so the db hits of that plan are 7 x (N + 1) plus the work of the page, N being the relationships of the type in the whole database and not the node's. Plans made later for the same statement with another parameter shape expand from the anchor instead and take about 11,000 db hits for the same rows. Which plan a request gets follows when its plan was first made, not whether it has a cursor: asked with a cursor first, the plan with a cursor scans and the one without expands. A plan, once made, is kept for the run. In a small database the later plan scans as well.",
+    "affected": [
+      "the db hits and server times of the position whose plan was made first after the database was built: in this record the first position of the dated read set, at every size"
+    ],
+    "unaffected": [
+      "the db hits of the 10 %, 50 % and 90 % positions of the dated read set",
+      "the other read sets show no extra db hits at their first position in this record; their plans were not examined"
+    ]
+  },
+  "refined": {
+    "date": "2026-12-04",
+    "commit": "0c563610",
+    "neo4j": {
+      "version": "5.26.33",
+      "edition": "enterprise"
+    },
+    "hardware": {
+      "cores": 18,
+      "memoryGb": 36
+    },
+    "cells": [
+      {
+        "size": 10000,
+        "name": "no filter, most recent (baseline)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 79.20416599999953,
+          "p95": 142.84804200000144,
+          "max": 335.1957910000019
+        },
+        "dbHits": 110266,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "rank by a relationship property, highest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 86.14391700000124,
+          "p95": 141.38537499999802,
+          "max": 334.35862500000076
+        },
+        "dbHits": 110266,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "rank by a relationship property, lowest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 89.08108300000458,
+          "p95": 185.49225000000297,
+          "max": 349.8565000000017
+        },
+        "dbHits": 110266,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "rank by a neighbor property, highest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 95.41145799999504,
+          "p95": 150.10749999999825,
+          "max": 323.4805420000048
+        },
+        "dbHits": 130266,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "rank by a neighbor property, lowest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 94.1186250000028,
+          "p95": 112.7100000000064,
+          "max": 307.92566700000316
+        },
+        "dbHits": 130266,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "selective filter (1 in 20)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 55.14837500000431,
+          "p95": 106.78658400000131,
+          "max": 305.3118340000001
+        },
+        "dbHits": 83766,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "loose filter (all)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 100.12145900000178,
+          "p95": 200.54229200000555,
+          "max": 380.42166700000234
+        },
+        "dbHits": 150266,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "selective filter, ranked by a relationship property",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 57.65337500000169,
+          "p95": 97.87545799999498,
+          "max": 288.85662500000035
+        },
+        "dbHits": 82766,
+        "result": 25
+      },
+      {
+        "size": 10000,
+        "name": "count, selective filter",
+        "kind": "count",
+        "time": {
+          "samples": 30,
+          "p50": 48.495709000002535,
+          "p95": 67.01174999999785,
+          "max": 79.86454100000265
+        },
+        "dbHits": 21003,
+        "result": 500
+      },
+      {
+        "size": 10000,
+        "name": "count, loose filter",
+        "kind": "count",
+        "time": {
+          "samples": 30,
+          "p50": 48.39454200000182,
+          "p95": 64.20154100000218,
+          "max": 66.77679199999693
+        },
+        "dbHits": 40003,
+        "result": 10000
+      },
+      {
+        "size": 100000,
+        "name": "no filter, most recent (baseline)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 434.28654200000165,
+          "p95": 473.2897079999966,
+          "max": 503.59241699999257
+        },
+        "dbHits": 1100266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "rank by a relationship property, highest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 498.4635419999977,
+          "p95": 510.0185419999907,
+          "max": 520.0898749999906
+        },
+        "dbHits": 1100266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "rank by a relationship property, lowest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 503.2662080000009,
+          "p95": 534.7127919999912,
+          "max": 537.1082080000051
+        },
+        "dbHits": 1100266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "rank by a neighbor property, highest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 560.0455000000075,
+          "p95": 820.7334580000024,
+          "max": 857.9855830000015
+        },
+        "dbHits": 1300266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "rank by a neighbor property, lowest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 507.13395799999125,
+          "p95": 595.6518330000108,
+          "max": 600.1478749999951
+        },
+        "dbHits": 1300266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "selective filter (1 in 20)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 195.70187499999884,
+          "p95": 213.72966700000688,
+          "max": 218.02291600001627
+        },
+        "dbHits": 835266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "loose filter (all)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 579.2108750000189,
+          "p95": 602.7955409999995,
+          "max": 603.6549999999988
+        },
+        "dbHits": 1500266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "selective filter, ranked by a relationship property",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 200.91112500001327,
+          "p95": 224.64241699999548,
+          "max": 243.3804999999993
+        },
+        "dbHits": 825266,
+        "result": 25
+      },
+      {
+        "size": 100000,
+        "name": "count, selective filter",
+        "kind": "count",
+        "time": {
+          "samples": 30,
+          "p50": 58.975957999995444,
+          "p95": 71.30937500001164,
+          "max": 91.73516599999857
+        },
+        "dbHits": 210003,
+        "result": 5000
+      },
+      {
+        "size": 100000,
+        "name": "count, loose filter",
+        "kind": "count",
+        "time": {
+          "samples": 30,
+          "p50": 66.6047499999986,
+          "p95": 105.75166600002558,
+          "max": 179.96241599999485
+        },
+        "dbHits": 400003,
+        "result": 100000
+      },
+      {
+        "size": 200000,
+        "name": "no filter, most recent (baseline)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 835.6150830000115,
+          "p95": 869.4039580000099,
+          "max": 872.3393339999893
+        },
+        "dbHits": 2200266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "rank by a relationship property, highest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 956.09825000001,
+          "p95": 1067.8247499999998,
+          "max": 1171.708083000005
+        },
+        "dbHits": 2200266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "rank by a relationship property, lowest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 958.9692500000237,
+          "p95": 1098.8152090000222,
+          "max": 1208.9080839999951
+        },
+        "dbHits": 2200266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "rank by a neighbor property, highest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 1099.0722079999978,
+          "p95": 1323.2502080000122,
+          "max": 1625.576624999987
+        },
+        "dbHits": 2600266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "rank by a neighbor property, lowest first",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 1050.284708000021,
+          "p95": 1213.7897079999675,
+          "max": 1221.560832999996
+        },
+        "dbHits": 2600266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "selective filter (1 in 20)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 352.99199999996927,
+          "p95": 399.11966699996265,
+          "max": 449.41212500003166
+        },
+        "dbHits": 1670266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "loose filter (all)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 1128.7202079999843,
+          "p95": 1309.470083000022,
+          "max": 1415.938375000027
+        },
+        "dbHits": 3000266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "selective filter, ranked by a relationship property",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 359.6850829999894,
+          "p95": 379.328375000041,
+          "max": 472.19062499998836
+        },
+        "dbHits": 1650266,
+        "result": 25
+      },
+      {
+        "size": 200000,
+        "name": "count, selective filter",
+        "kind": "count",
+        "time": {
+          "samples": 30,
+          "p50": 84.61770900001284,
+          "p95": 165.11558300000615,
+          "max": 200.08712500002002
+        },
+        "dbHits": 420003,
+        "result": 10000
+      },
+      {
+        "size": 200000,
+        "name": "count, loose filter",
+        "kind": "count",
+        "time": {
+          "samples": 30,
+          "p50": 99.26974999997765,
+          "p95": 108.42295800003922,
+          "max": 147.74666699999943
+        },
+        "dbHits": 800003,
+        "result": 200000
+      },
+      {
+        "size": 10000,
+        "name": "rank by a neighbor property, highest first, with an index on the property (the product statement)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 92.6186250000028,
+          "p95": 139.08633299998473,
+          "max": 329.9160409999895
+        },
+        "dbHits": 130266,
+        "result": 25,
+        "usesIndex": false
+      },
+      {
+        "size": 10000,
+        "name": "rank by a neighbor property, highest first, ordered by the index (statement for measurement only)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 507.0938329999917,
+          "p95": 584.3023749999702,
+          "max": 613.4664159999811
+        },
+        "dbHits": 1120328,
+        "result": 25,
+        "usesIndex": true
+      },
+      {
+        "size": 100000,
+        "name": "rank by a neighbor property, highest first, with an index on the property (the product statement)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 559.1266670000041,
+          "p95": 594.2168750000419,
+          "max": 631.1781250000349
+        },
+        "dbHits": 1300266,
+        "result": 25,
+        "usesIndex": false
+      },
+      {
+        "size": 100000,
+        "name": "rank by a neighbor property, highest first, ordered by the index (statement for measurement only)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 206.10074999998324,
+          "p95": 228.67620799998986,
+          "max": 232.76279199996497
+        },
+        "dbHits": 400226,
+        "result": 25,
+        "usesIndex": true
+      },
+      {
+        "size": 200000,
+        "name": "rank by a neighbor property, highest first, with an index on the property (the product statement)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 1069.8861669999314,
+          "p95": 1166.626624999917,
+          "max": 1208.0655829999596
+        },
+        "dbHits": 2600266,
+        "result": 25,
+        "usesIndex": false
+      },
+      {
+        "size": 200000,
+        "name": "rank by a neighbor property, highest first, ordered by the index (statement for measurement only)",
+        "kind": "page",
+        "time": {
+          "samples": 30,
+          "p50": 25.067500000004657,
+          "p95": 29.62954200000968,
+          "max": 29.97012499999255
+        },
+        "dbHits": 126,
+        "result": 25,
+        "usesIndex": true
+      }
+    ]
+  }
+}

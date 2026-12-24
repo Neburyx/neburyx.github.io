@@ -1,0 +1,3171 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+      
+      
+      
+        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/api-conventions/">
+      
+      
+        <link rel="prev" href="../source-state/">
+      
+      
+        <link rel="next" href="../query-timeout/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>API conventions - Neburyx documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-conventions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Neburyx documentation" class="md-header__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neburyx documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API conventions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neburyx documentation" class="md-nav__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neburyx documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try-with-demo-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install without cloning, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-seed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo data, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-locally/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neburyx user guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-neburyx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtered-expansion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered expansion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layouts and physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pattern definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aml-typologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AML typologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch the AI features on
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watchlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watchlists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-lookup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-rebind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A source pointed at another database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source state with several API copies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pagination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagination
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-unavailable-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An unavailable source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-refused-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A refused update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-start-of-an-agent-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A start of an agent run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-other-routes-of-an-agent-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The other routes of an agent run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-call-to-an-ai-route-of-a-feature-that-is-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A call to an AI route of a feature that is off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-assistant-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An assistant turn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An assistant turn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-streamed-assistant-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A streamed assistant turn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idempotency-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idempotency keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-one-stored-edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading one stored edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opening-a-source-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening a source record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-model-call-that-could-not-be-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A model call that could not be recorded
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asking-a-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking a question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permission-per-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permission per route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing a source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-definitions-in-the-template-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in definitions in the template list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-of-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit of reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-timeout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query timeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cancellation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuzz-suite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input fuzz suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/supernode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supernode benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ranked-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking the neighbors of a supernode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ai-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/audit-durable-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durable audit of a read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kit-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kit artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unused-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding unused code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working on the documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All pages, with a line on each
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pagination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagination
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-unavailable-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An unavailable source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-refused-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A refused update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-start-of-an-agent-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A start of an agent run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-other-routes-of-an-agent-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The other routes of an agent run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-call-to-an-ai-route-of-a-feature-that-is-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A call to an AI route of a feature that is off
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-assistant-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An assistant turn
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An assistant turn">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-streamed-assistant-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A streamed assistant turn
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idempotency-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idempotency keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-one-stored-edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading one stored edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#opening-a-source-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening a source record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-model-call-that-could-not-be-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A model call that could not be recorded
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asking-a-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking a question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permission-per-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permission per route
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-a-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing a source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved patterns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#built-in-definitions-in-the-template-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Built-in definitions in the template list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-of-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit of reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-conventions">API conventions<a class="headerlink" href="#api-conventions" title="Permanent link">&para;</a></h1>
+<p>The rules every endpoint follows, decided once so that each new endpoint does not invent its own. A route that cannot follow
+a rule says so in its own documentation.</p>
+<h2 id="pagination">Pagination<a class="headerlink" href="#pagination" title="Permanent link">&para;</a></h2>
+<p>Applies to every paged list backed by the application database: investigations (and deleted investigations), named views
+(across investigations and of one investigation), saved patterns, evidence packs and the assistant's list of chats. Graph reads have their own page shapes and budgets: search is described under <a href="#search">Search</a>, and expansion is described in <a href="../filtered-expansion/">filtered-expansion.md</a> (its optional request fields <code>filters</code>, at least 1 and at most 6, and <code>rank</code>, both bound by the cursor, and the meaning of <code>matchingTotal</code> when filters are given).</p>
+<ul>
+<li>Query parameters: <code>limit</code>, a positive integer, <strong>default 25, maximum 100</strong>; and <code>cursor</code>, the opaque string from the
+  previous response.</li>
+<li>Paging is by keyset, not offset. Each endpoint declares a stable total order: its sort key or keys, then the row's id.
+  Rows with a null sort value come last.</li>
+<li>The response is <code>{ items: [...], nextCursor: string | null }</code>. <code>nextCursor</code> is null on the last page. There is no total
+  unless the endpoint returns a count with its quality label (<code>exact</code>, <code>estimated</code>, <code>lowerBound</code> or <code>unknown</code>).</li>
+<li>A cursor is opaque, signed, expiring, and bound to the user, the route, the sort, the filters, the source when the list is
+  scoped to one, and the policy version. It is the text <code>v1.&lt;payload&gt;.&lt;mac&gt;</code> (base64url, HMAC-SHA256 under the key
+  <code>NEBURYX_CURSOR_KEY</code>) and is valid for 30 minutes after it is given. A client must treat it as opaque: any change to it, an
+  expired cursor, or one used for another user, route, source, policy version, sort or filter is <code>CURSOR_INVALIDATED</code>, with no
+  detail about which, and the client starts the list again. A smaller <code>limit</code> may be sent with a cursor; the limit is not bound.</li>
+<li><code>GET /v1/sources</code> is the one exception: it returns every configured source in one response, ordered by id, with <code>nextCursor</code> always <code>null</code>. The configuration file defines the list and it is small, so it is not paged, and it takes no query parameters (any is <code>INVALID_REQUEST</code>). Each item carries <code>lastTest</code>, a summary of the newest stored test made for the source's current connection and mapping, or <code>null</code>; it is read from the product's own record and never from the source.</li>
+<li><code>GET /v1/watchlists</code> returns every approved watchlist in one response (<code>items</code>), ordered by list ID, with no paging and no query parameters (any is <code>INVALID_REQUEST</code>): the lists come from the operator's files, are read once at start and are few (at most 16). Each item has the list ID, version, provenance, the SHA-256 of its file and an exact entry count, and never an entry.</li>
+<li>A limit above 100 is refused with <code>QUERY_BUDGET_EXCEEDED</code> (and the maximum in <code>details.maxPage</code>), never clamped. A limit that
+  is not a positive integer is <code>INVALID_REQUEST</code>. A request for more hops than the lower of the source's <code>max_hops</code> and the template's maximum is refused the same way, with the cap in <code>details.maxHops</code>. A cursor that is invalid, altered, expired, or whose binding (user, route,
+  source, policy version, sort or filters) does not match the request is <code>CURSOR_INVALIDATED</code>.</li>
+</ul>
+<h2 id="search">Search<a class="headerlink" href="#search" title="Permanent link">&para;</a></h2>
+<p><code>POST /v1/search/entities</code> matches one whole text against one source and answers in result groups: <code>exact</code> (the entity
+types' <code>search</code> properties), <code>related</code> (their <code>reference</code> properties) and <code>evidence</code> (the relationships' <code>evidence</code>
+properties), with facet counts. With <code>typeahead: true</code> it adds a <code>startsWith</code> group and reads neither the related nor the
+evidence group; a full request adds it with <code>startsWith: true</code>.</p>
+<ul>
+<li><strong>Matched properties.</strong> The answer holds <code>exactMatches</code>, one entry <code>{ ref, matchedProperties }</code> for each entity of <code>exact</code>, in the same
+  order: the <code>search</code> properties of the entity's type that hold the typed text, in the order of the mapping, or none when the answer
+  cannot name one. A name is never a value, a property returned masked is never named, and a personal-data property is named only
+  when the search is not masked. A related hit carries its <code>reference</code> properties the same way in <code>matchedProperties</code>.</li>
+<li><strong>Pages.</strong> A group shows at most 25 hits (or the source's <code>max_page</code> when that is lower). A group whose read found more holds
+  a cursor (<code>exactNextCursor</code> for the exact group, <code>nextCursor</code> in <code>related</code> and <code>evidence</code>) and its count is a <code>lowerBound</code> of
+  the hits held; a group with no more has no cursor and an <code>exact</code> count.</li>
+<li><strong>The next page.</strong> <code>POST /v1/search/entities/more</code> with <code>{ sourceId, text, group, cursor, mask?, entityTypes? }</code>, where
+  <code>group</code> is <code>exact</code>, <code>related</code> or <code>evidence</code>, reads the next page of that group only, with the same masking, the same searched
+  properties and the same index plan as the first page (the source's indexes are read again). The answer holds the page's hits (for
+  the exact group, <code>nodes</code> and <code>matches</code>, the matched properties of each node as in <code>exactMatches</code>),
+  <code>count</code>, <code>nextCursor</code>, <code>dropped</code> and <code>warnings</code>. <code>count</code> is the group's count: every hit of the pages read so far, this one
+  included, a <code>lowerBound</code> while <code>nextCursor</code> is present and <code>exact</code> on the last page; a client shows it as it is. Pages follow the source's element ID order, so no hit is on two pages and none is skipped, and a
+  node found through two properties is listed once.</li>
+<li><strong>The search cursor</strong> follows the cursor rules above and is also bound to the group, the text, the selection and the
+  masking; a cursor used for any other request is <code>CURSOR_INVALIDATED</code>, and the client searches again. Its position is the
+  element ID of the last row shown, an opaque value that is never used as a reference.</li>
+<li><strong>A page that fails.</strong> A read that fails with a code of its group (<code>QUERY_TIMEOUT</code> with <code>timeoutMs</code>, <code>SOURCE_BUSY</code>,
+  <code>RATE_LIMITED</code> or <code>INTERNAL_ERROR</code>) is answered with <code>200</code>, the <code>failure</code>, no hit and an <code>unknown</code> count, and the cursor that
+  was sent can be sent again. A value so common that sorting its matches passes the source's transaction timeout fails its
+  page this way. Any other failure fails the request with its own status and code.</li>
+<li><strong>Relationship context.</strong> A record in the <code>related</code> group may hold <code>context: { relationshipType, direction, with }</code>: one stored
+  relationship between it and one of the answer's exact matches, read from the record's side (<code>out</code> when the relationship
+  leaves it, <code>in</code> when it enters it; <code>with</code> is the exact match's reference). It carries no property value, so a client names
+  the exact match by the title the answer already shows. It is read once for the answer's hits and exact matches (each at
+  most the page size), after the groups, only when both hold a hit and each entity type's <code>stable_id</code> has an online index; a
+  type whose index is not online is named in <code>related.context.disabledTypes</code> and its pairs are left out. A record with no
+  such relationship holds no <code>context</code>, which says nothing about relationships to exact matches beyond the first page. A
+  read that fails with a code of its own is named as the failure group <code>context</code> (never a result group): every hit stays,
+  none holds a context, and a retry repeats the whole search. <code>POST /v1/search/entities/more</code> for the <code>related</code> group may
+  carry <code>exactRefs</code> (the references of up to the page size exact matches the client holds, none for another group); the
+  page then holds its records' contexts against them, a failed context read is named in <code>contextFailure</code> (the page keeps its
+  hits, count and cursor), and the server checks that the references belong to the source, not that they are exact matches
+  of the search.</li>
+<li><strong>Type-ahead.</strong> The <code>startsWith</code> group is read once, cut at the page and not sorted, so a short common prefix never makes the
+  source read every match. Its answer has no next page: its count is a <code>lowerBound</code> when the read was cut.</li>
+<li><strong>Starts with, on the Search results page.</strong> A full request with <code>startsWith: true</code> (unmasked, text of 2 or more characters,
+  not narrowed to one property) adds the group, paged by the matched value and then the element ID, each page a bounded read.
+  Its <code>nextCursor</code> goes to <code>/more</code> with <code>group: "startsWith"</code>; the count of the first page is a <code>lowerBound</code> while a cursor exists; the count of a <code>/more</code> page is always a <code>lowerBound</code>
+  (an entity matched through two properties can come on two pages, so it is the larger of the hits held so far and the distinct
+  entities of that page, never a sum, and a client counts the distinct entities it holds). The rows the exact group holds are left out of the first page only. A target held by a TEXT index alone has no order: it is read on
+  the first page and named in <code>notPaged</code>. <code>/more</code> refuses the group for a masked request or a text under 2 characters with
+  <code>INVALID_REQUEST</code>.</li>
+<li><strong>Facets</strong> count the whole match set, whatever is selected, each up to the source's count cap (<code>heavy_op_threshold</code>, 500 by
+  default): <code>exact</code> up to and including the cap and a <code>lowerBound</code> of the cap above it, so a facet says how far the pages go.
+  With <code>startsWith: true</code> the entity-type and total facets also count the starts-with hits, each entity once: exact only when the
+  exact, related and starts-with groups each hold all they found, otherwise a <code>lowerBound</code> that is never below the entities held.
+  An <code>exact</code> facet is never lower than the hits its group holds, a lower-bound facet below them is shown as at least the hits
+  held, and no facet is the sum of others.</li>
+<li><strong>Pattern runs.</strong> <code>POST /v1/patterns/run</code> takes <code>{ sourceId, definition, anchor, limit?, mask?, continue?, cursor? }</code> and an <code>Idempotency-Key</code> header. <code>anchor</code> is the starting entity (<code>{ entityType, stableId }</code>, the stable ID as the verified token a read gave), of the definition's anchor type. The definition is validated against the source first: any problem is <code>INVALID_REQUEST</code> (the validation route says which), and a definition with more steps than the source's <code>max_hops</code> (a cycle that closes at the anchor with too many: <code>cycle-too-long</code>) is <code>QUERY_BUDGET_EXCEEDED</code> with <code>details.maxHops</code>; the optional fields of a step that make a fan, a time order (with an optional <code>within</code> delay) or a cycle are described in <a href="../pattern-definition/">pattern-definition.md</a>; a page above <code>max_page</code> is <code>QUERY_BUDGET_EXCEEDED</code> with <code>details.maxPage</code>. The answer holds the <code>matches</code>, each with one path to it (<code>hops</code>, the entities <code>through</code> in order, <code>null</code> where an entity has no usable stable ID, and the <code>relationships</code> of each hop with their type, the entities they join as stored and their stable ID when the mapping's row has one), the <code>nodes</code> and <code>edges</code> that are shown, the <code>notices</code> (<code>stopListSkipped</code>, <code>noStopList</code>, <code>undatedExcluded</code>, <code>windowNotApplied</code>, <code>supernodesSkipped</code>, <code>readBounded</code>) and a <code>count</code> whose scope is <code>template:pattern</code> and whose quality is <code>exact</code> only when nothing cut the page, hit a bound or skipped an entity, and <code>lowerBound</code> otherwise. A match reached by several paths shows one. The key rules are those of a template run: a replay answers the stored response with <code>Idempotent-Replay: true</code>, the same key with another body is <code>CONFLICT</code>, a failure other than a rate limit is stored, a server error is not. <code>continue</code> skips the estimate and reads a first page of at most 25; the answer is <code>heavy</code> (see below) when the estimate is over the threshold. <strong>Pages.</strong> The request may carry <code>cursor</code>, the <code>nextCursor</code> of the page before, and an <code>ok</code> answer carries <code>nextCursor</code> while the read found more matches than the page (and none on the last page; a page may hold fewer matches than its limit and still carry one, because matches whose nodes are not shown are left out). Matches are paged by the end entity's stable ID as text, then its element ID, never by an offset. The cursor follows the cursor rules above: it is bound to the person, the source, the policy version, the definition, the starting entity and the masking, so a cursor used for any other request, a tampered or expired one is <code>CURSOR_INVALIDATED</code>; the limit is not bound. A request with a cursor reads no estimate and is never <code>heavy</code>; with <code>continue</code> its pages are at most 25. A relative window (the last N days) is read as whole UTC days (from 00:00 UTC of the day N days before today up to the end of today), as an expansion's is, so the cursor of one UTC day is valid for that day and is <code>CURSOR_INVALIDATED</code> after midnight. The <code>count</code> of a page after the first is the matches on that page and is a <code>lowerBound</code>, never <code>exact</code>: the total is not known, and no total is given.</li>
+<li><strong>Heavy pattern runs.</strong> <code>POST /v1/templates/{id}/run</code> reads an estimate first, in the same request, through the gate: a count of the matches the run would return, stopped at the source's count cap plus one (<code>heavy_op_threshold</code>, 500 by default). When it read more than the threshold the run does not start and the answer is <code>status: "heavy"</code> with <code>estimate</code> (a <code>lowerBound</code> whose value is the threshold, scope <code>template:&lt;template id&gt;:estimate</code>), <code>threshold</code>, <code>continueLimit</code> and no rows. <code>continueLimit</code> is the page a continue would return, the smallest of 25, the <code>limit</code> asked for and <code>max_page</code>. Sending the same request with <code>continue: true</code> (a new <code>Idempotency-Key</code>: the same key with another body is <code>CONFLICT</code>) skips the estimate and returns that first page, its cut labelled <code>lowerBound</code>. A template with no estimate runs with no warning (the estimate is <code>unknown</code>); an estimate that fails, is cancelled or runs out of time ends the request with that error and the run does not start. The count of the estimate is a separate built-in template that no list, preset or <code>{id}</code> names. <code>POST /v1/patterns/run</code> does the same with the pattern's own estimate (scope <code>template:pattern:estimate</code>): a count of the entities the last step reaches, read from the same statement fragments as the run with the run's own bounds (a step cut at the count cap, a middle entity with more relationships than the cap or on a stop-list not traversed) and stopped at the cap plus one. <code>continueLimit</code> is the smallest of 25, the <code>limit</code> asked for and <code>max_page</code>, as above. A count at or below the threshold goes on with no warning, whether or not a step was cut or an entity was left out; a heavy answer carries only the notices that hold for the request (<code>noStopList</code>, <code>undatedExcluded</code>, <code>windowNotApplied</code>) and <code>readBounded</code> when a step before the last was cut, never the entities that were left out.</li>
+<li><strong>Indexes.</strong> A property is searched only through an online index. A property that has none is left out and named in
+  <code>disabledTypes</code> (<code>disabledRelationshipTypes</code> for evidence) with its reason: <code>index-unavailable</code> (no online index),
+  <code>index-building</code> (the index is still being built) or <code>index-failed</code>. The type's other properties are still searched, and a
+  type is marked as not searched (<code>typeSearched: false</code>) only when none of its properties is. A read that reaches the source
+  for a property whose index is not online is refused as <code>SOURCE_UNAVAILABLE</code> before any data is read. A login that may not
+  list indexes is the one case this cannot check: its reads run under the source's timeout and limits.</li>
+<li><strong>Entity types that share a label.</strong> A node whose labels match several entity types is a hit of each type whose target
+  matched it, never dropped for that. The entity read and the degree preview read a node as the entity type they ask for.</li>
+<li><strong>Nodes with no usable stable ID.</strong> A hit whose stable ID property is missing, empty or not a usable ID (a fraction, an
+  integer beyond the safe range, another type) is listed in its group as an unreferenced hit <code>{ entityType, title,
+  properties, reason: 'no-stable-id' }</code>, masked as a node is, counted, and paged with the other hits; <code>dropped['no-stable-id']</code>
+  is their number. It holds no reference, no cursor and no element ID, so it cannot be opened or added, and the web marks it
+  "No usable stable ID: this item cannot be opened or added".</li>
+<li><strong>Estimated degrees.</strong> <code>POST /v1/graph/preview-expansion</code> counts each mapped (relationship type, direction) pair of a node. When the mapping declares a degree property for an entity type (see <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">domain-packs/README.md</a>), a pair whose live count stopped at the cap takes that number as <code>{ quality: 'estimated' }</code>, with <code>observedAt</code> when the mapping names a date property and it can be read. Only an <code>estimated</code> count has an <code>observedAt</code>. An exact count is never replaced. A property value that could not be used adds a <code>degree-property-ignored</code> warning for the relationship type. A total or neighbor-type count made from a single pair is that pair's count, <code>observedAt</code> included; a sum of two or more parts that includes an estimate is at best <code>estimated</code> and has no <code>observedAt</code>; a sum that includes a lower bound stays a lower bound and adds the cap, not the estimate, for an estimated part.</li>
+<li><strong>Read by references.</strong> <code>POST /v1/graph/read-refs</code> reads again the items a stored draft names, since a draft holds references and no property values: <code>entities</code> (the entity read, one statement for each run of references of one entity type, up to the lower of 100 and the source's <code>max_page</code>), <code>edges</code> (stored relationships, the relationship read, one statement for each run of references of one type and ends, of the same size), <code>aggregates</code> (each read as its two ends and one member, so an end the person may not see ends the read as missing, and then as its member count and observed range) and <code>derived</code> (the derived-support read of its rule, with the cap of the derived-neighbor read). Each list takes at most 100 references (a template list parameter); each read is made under one lease for all the references of a kind: one for entities, one for stored relationships, two for aggregates (the ends and one member, then the count) and one for derived relationships, so a call holds at most five leases one after the other, and the call counts as one request for the rate limit, whatever it holds. The answer holds the nodes and edges that resolved and <code>missing</code>, the references that did not, once each and without a reason: an item gone from the source, one whose type or rule is no longer mapped and one the person may not read give the same answer. A reference of another source is <code>SOURCE_MISMATCH</code>; a reference of a keyed entity type that is not a token of this deployment for the source and type is <code>INVALID_REQUEST</code>; a failed read (<code>QUERY_TIMEOUT</code>, <code>SOURCE_BUSY</code>, <code>SOURCE_UNAVAILABLE</code>, <code>RATE_LIMITED</code>) returns nothing. An aggregate comes with its member count and the count's quality label, and no sample; a derived relationship comes only when its rule still finds it. The audit event of the call is <code>graph.read_refs</code> and holds counts only; the reads inside it are audited by the gate under their own actions. The web app reads the starting entities of its investigations list with <code>mask: true</code>, so a keyed entity appears there with its masked title whatever the session's masking setting is; the workspace follows the setting.</li>
+<li><strong>Exports.</strong> <code>POST /v1/investigations/{id}/exports</code> (the <code>Idempotency-Key</code> header is required) builds one file of what the person is showing: the body is <code>{ kind: "view", format: "json" | "csv" | "png", entities, edges, aggregates, derived }</code>, and an optional <code>mask</code> for every format (<code>true</code> masks the fields marked <code>pii</code> in the file or the picture while the server builds it, so the stored file is the masked one; absent means <code>false</code>; a policy can mask more, never less), references only, in the shapes of the read by references. The server reads each through the gate and never uses the browser's copy; an item that no longer resolves, that the person may not read or that the person may not export is left out, with no count. JSON is one file; CSV is one zip holding <code>entities.csv</code> and <code>relationships.csv</code>. Every file begins with a header that states the source, the time (UTC, as <code>exported time: 30 Oct 2026, 10:18:24 UTC</code>), that the file is a partial view, how many entities are shown and how many are not yet retrieved (with the count quality label, and no number when it is unknown), and the masking state (<code>off</code> when masking was not asked for and nothing was masked; otherwise how many fields are masked, which reads <code>masking: on · 0 fields masked</code> when it was asked for and nothing needed it); a file that left something out adds "Some items may be hidden by your access." Spreadsheet cells that could run as a formula start with an apostrophe. A view holding more than one export can (300 entities, 300 stored relationships and 100 aggregated or derived relationships, the last because each is read on its own and costs most) is <code>INVALID_REQUEST</code> with <code>details.reason</code> <code>export-too-large</code>, the three limits (<code>maxEntities</code>, <code>maxRelationships</code>, <code>maxAggregates</code>) and <code>details.exceeded</code>, which names the limit it went over (<code>entities</code>, <code>relationships</code> or <code>aggregates</code>); nothing is cut. All the reads of one export share the request deadline. The answer is <code>201</code> with <code>{ id, status, format, filename, sizeBytes, createdAt, expiresAt }</code>; a file that cannot be written is <code>EXPORT_FAILED</code>. A closed or archived investigation can be exported. <code>GET /v1/exports/{id}</code> answers the same record whatever its status; <code>GET /v1/exports/{id}/download</code> sends the file as an attachment (<code>Cache-Control: no-store</code>) and only to the person who asked. Each download checks again that the person still owns the investigation, may still read its source and is under the policy version the file was made under; if not, the answer is <code>ACCESS_DENIED</code> with <code>details.reason</code> <code>access-changed</code>, the file is deleted and the export is expired. A download also checks that the export's source is still configured and still has the identity it had when the export was made (the identity a re-pointed source loses and the rebind command restores for investigations, never for exports); if not, or if the export was made before the identity was recorded, the answer is <code>ACCESS_DENIED</code> with <code>details.reason</code> <code>export-source-changed</code>, and the file is deleted and the export expired in the same way. Each of the two refusals is audited as <code>export.download</code> with the result <code>refused</code>. A file is kept for <code>retention.exports_days</code> (7 by default) and is then deleted by a daily task; purging an investigation deletes its files. The same daily task removes any other file named like an export that no export keeps (one a crash or a failed removal left behind) once it is a day old; the directory must therefore belong to one installation and its database alone. Files are written with mode 0600 in the directory <code>NEBURYX_EXPORT_DIR</code> and are never served by a path from a request. The coverage part of the header also carries <code>uncounted</code>, the number of exported entities the not-yet-retrieved count could not count, and the coverage line says so when the count is a lower bound or unknown. <strong>A picture (<code>png</code>)</strong> is drawn by the browser, so the server stores nothing: it checks, reads the references through the gate with the same three limits (and with the mask when asked), audits one <code>export.create</code> with the format <code>png</code> and the counts, and answers <code>201</code> with <code>{ format: "png", filename, header }</code>, the file name (<code>neburyx-export-&lt;UTC time&gt;.png</code>) and the header of the other formats, with no id; there is no record to get and nothing to download. A view in which the read left an item out (it no longer resolves, or the person may not read or export it) is <code>INVALID_REQUEST</code> with <code>details.reason</code> <code>export-view-changed</code> and no header, so the picture never shows more than a file would. The key and replay rules are those of the files, and a replay returns the first header with its first time. A replay of a key with another <code>mask</code> is <code>CONFLICT</code>, an omitted <code>mask</code> and <code>mask: false</code> being different bodies.</li>
+<li><strong>Table exports.</strong> The same route takes <code>{ kind: "table-csv", format: "csv", tab: "entities" | "relationships", columns, rows, supporting?, ends?, mask? }</code>: the table as the person lists it, never a value. <code>columns</code> are the shown column ids in their order (a property column is <code>property:&lt;key&gt;</code>); <code>rows</code> are the references of the listed rows in their order (entities on the Entities tab; stored, aggregated or rule-derived relationships on the Relationships tab). On the Entities tab, with <strong>Neighbors (loaded)</strong> or <strong>Last observed</strong> shown, <code>supporting</code> names the loaded relationships that touch a listed entity (<code>edges</code>, <code>aggregates</code>) and the loaded entities at their other ends (<code>loaded</code>); on the Relationships tab <code>ends</code> names the entities at the ends of the listed rows. Every row and every reference is read again through the gate in one call, under the same three limits (<code>export-too-large</code>, <code>exceeded</code> naming the limit: the ends count against <code>maxEntities</code>, the supporting stored relationships against <code>maxRelationships</code> and the supporting aggregated or derived ones against <code>maxAggregates</code>); nothing is cut. A row or a reference that does not come back is <code>INVALID_REQUEST</code> with <code>details.reason</code> <code>export-view-changed</code>, and no file is made. A duplicate row reference, an unknown column, a property column the listed types do not map, empty <code>rows</code>, a format other than <code>csv</code>, a <code>summaryToken</code>, and <code>ends</code> given on the Entities tab or left out on the Relationships tab are <code>INVALID_REQUEST</code>. A supporting reference that touches no listed entity, and ends that do not match the ends of the listed rows as read, are <code>INVALID_REQUEST</code> with no detail too, refused before anything is written and audited as <code>export.create</code> with the result <code>refused</code>. A Viewer is refused with <code>ACCESS_DENIED</code> and <code>details.reason</code> <code>export-not-allowed</code>, before any read, audited the same way. The file is one CSV (<code>text/csv; charset=utf-8</code>), named <code>neburyx-table-&lt;UTC time&gt;.csv</code>: the header lines of the other formats with one more line, <code>table: &lt;tab&gt; · &lt;n&gt; rows</code>, then the shown headings and one row for each listed row in the request's order, its cells by the rule the web table's <strong>Copy table as CSV</strong> uses (times in ISO 8601 UTC, numbers written as numbers, text that could run as a formula started with an apostrophe, no value as an empty cell). The success event is written in the same transaction as the export; when it cannot be written no file is kept and the answer is <code>AUDIT_UNAVAILABLE</code> (<code>503</code>, retryable). A download of a table file also checks that the requester is not now a Viewer; one who is gets <code>ACCESS_DENIED</code> with <code>details.reason</code> <code>access-changed</code>, as for any other change of access.</li>
+<li><strong>Derived neighbors.</strong> <code>POST /v1/graph/derived-neighbors</code> runs each derived rule of the mapping whose <code>from</code> type is the entity's type (one bounded read for each rule, through the gate, under one read slot): the other ends the rule finds, at most 25 (<code>DERIVED_NEIGHBOR_CAP</code>; a source that lowered <code>max_page</code> lowers it to that, and a larger <code>max_page</code> does not raise it), each with the first chain of nodes and relationships that supports it. The count of a rule is <code>exact</code> when the read found no other end beyond the cap and a <code>lowerBound</code> of the ends that remained when it did; a derived edge whose end or supporting edge is not shown is neither counted nor returned, and a count that stopped at the cap is never <code>exact</code> after one was dropped. When the read stops at the cap, the ends it returns are those the source finds first (the statement has no order, which would read every candidate). A relationship type with no <code>stable_id</code> supports as an aggregate edge whose member count is a <code>lowerBound</code>. The rule comes from the mapping, never from the request. When no rule finds anything, one entity read through the gate follows, with its own audit event, to tell an exact zero for an entity that exists from a node that is not there.</li>
+<li><strong>Evidence on relationships with no <code>stable_id</code></strong> is searched like any other. A hit is the aggregate <code>{ aggregate: { type,
+  from, to }, members, memberCount, rules }</code>: the relationship type and both ends, its members on this page, each
+  <code>{ records, observedAt? }</code>, and <code>memberCount</code>, a <code>lowerBound</code> while another page may hold more. A member has no ID: the
+  element ID of the source database never leaves the server (it can name another relationship once that one is deleted), and the
+  next page continues from a position that only the signed cursor holds. The web adds the members of the next page to the same
+  aggregate and tells a member by its records and time, or "Member n" (with "of m" only when the member count is exact) when it has neither.</li>
+<li><strong>Evidence values that cannot be read</strong> (neither text nor a number) are kept as <code>{ property, unreadable: true }</code>, so the list
+  and the count agree; the web says "Value cannot be shown" with the property name.</li>
+</ul>
+<h2 id="an-unavailable-source">An unavailable source<a class="headerlink" href="#an-unavailable-source" title="Permanent link">&para;</a></h2>
+<p><code>SOURCE_UNAVAILABLE</code> (503) always carries <code>details.reason</code>, one of a fixed set. <code>message</code> is the reason's sentence and
+<code>retryable</code> its flag, and the web offers Retry only when <code>retryable</code> is true.</p>
+<table>
+<thead>
+<tr>
+<th><code>details.reason</code></th>
+<th><code>message</code></th>
+<th><code>retryable</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unreachable</code></td>
+<td>The source did not answer. Try again shortly.</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>authentication</code></td>
+<td>The source refused the login. Ask an administrator.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>refused</code></td>
+<td>The source does not allow this read for the login.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>index-unavailable</code></td>
+<td>A needed index is not there, so the read was not run.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>index-building</code></td>
+<td>A needed index is still building, so the read is slow. Try again later.</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>index-failed</code></td>
+<td>A needed index failed, so the read was not run.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>index-list-unreadable</code></td>
+<td>The source's indexes could not be listed, so the read was not run.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>repeated-timeouts</code></td>
+<td>The source has timed out repeatedly and is being left to recover. Try again shortly.</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>run-source-unavailable</code></td>
+<td>The source cannot be read for this run.</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>unreachable</code> covers a source that did not answer for any reason that a retry can cure, and an answer that names no reason.
+A read that needs several indexes that are not online names the least recoverable: <code>index-failed</code>, then
+<code>index-unavailable</code>, then <code>index-building</code>. An index list that cannot be read whole refuses the read
+(<code>index-list-unreadable</code>) rather than run it without the check. <code>repeated-timeouts</code> is the answer while the source's circuit breaker is open, with <code>details.retryAfterMs</code>, the time left of the cool-down (see <a href="../circuit-breaker/">circuit-breaker.md</a>).</p>
+<h2 id="a-refused-update">A refused update<a class="headerlink" href="#a-refused-update" title="Permanent link">&para;</a></h2>
+<p><code>CONFLICT</code> (409) without a reason means the item was changed elsewhere. With <code>details.reason</code> it says why the update was refused; <code>message</code> is the reason's sentence and <code>retryable</code> is <code>false</code> unless the table says <code>true</code>. <code>details.status</code> is sent only with <code>investigation-read-only</code>, <code>details.sourceState</code> only with <code>source-changed</code>, and <code>details.savedListId</code> and <code>details.savedAt</code> only with <code>already-saved</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>details.reason</code></th>
+<th><code>details.status</code></th>
+<th><code>message</code></th>
+<th><code>retryable</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>none</td>
+<td>This item was changed elsewhere. Reload to continue.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>status-change-not-allowed</code></td>
+<td>none</td>
+<td>An archived investigation must be reopened before it can be closed.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>investigation-read-only</code></td>
+<td><code>closed</code> or <code>archived</code></td>
+<td>This investigation is closed or archived. Reopen it to make changes.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>source-changed</code></td>
+<td><code>details.sourceState</code>: <code>repointed</code> or <code>removed</code></td>
+<td>This source now points to a different database or is no longer configured. This investigation is read-only.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>run-in-progress</code></td>
+<td><code>details.runId</code>: the caller's own run that is in progress or waiting</td>
+<td>You already have a run in progress or waiting. Wait for it to end or cancel it, then start again.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>record-no-longer-valid</code></td>
+<td>none</td>
+<td>The access rules, the mapping or the patterns of this source changed since the run, so its result is no longer shown. Start a new run.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>run-not-ended</code></td>
+<td>none</td>
+<td>The run has not ended yet. Its checked list is available when it ends.</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>already-saved</code></td>
+<td><code>details.savedListId</code> and <code>details.savedAt</code>: the caller's own saved list of the same run and when it was saved</td>
+<td>You already saved the checked list of this run.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>pattern-name-taken</code></td>
+<td>none</td>
+<td>You already have a pattern with this name on this source. Choose another name.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>pattern-changed</code></td>
+<td>none</td>
+<td>The saved pattern changed after this question was classified, so it was not run. Ask the question again to run the pattern as it is now.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>pattern-unavailable</code></td>
+<td>none</td>
+<td>The saved pattern can no longer run against the source. Ask the question again.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>lookup-running</code></td>
+<td>none</td>
+<td>Another outside lookup of yours is still running. Wait for it to finish, then try again.</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>lookup-approval-expired</code></td>
+<td>none</td>
+<td>This lookup was prepared too long ago, so it was not sent. Prepare it again.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>lookup-approval-used</code></td>
+<td>none</td>
+<td>This lookup was already sent, cancelled or declined. Prepare it again to send it.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>lookup-changed</code></td>
+<td>none</td>
+<td>Something changed since this lookup was prepared, so it was not sent. Prepare it again to see what would be sent now.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>pack-binding-changed</code></td>
+<td>none</td>
+<td>The source or its policy changed while this pack was being made, so no pack was kept. Make the pack again.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>pack-id-taken</code></td>
+<td>none</td>
+<td>That evidence pack could not be stored. Try again.</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>The lookup reasons are described in <a href="../external-lookup/">external-lookup.md</a> and the pack reasons in <a href="../evidence-packs/">evidence-packs.md</a>.</p>
+<p>A reason of <code>SOURCE_UNAVAILABLE</code> is not valid on <code>CONFLICT</code>, and a reason of <code>CONFLICT</code> is not valid on <code>SOURCE_UNAVAILABLE</code>.</p>
+<h2 id="a-start-of-an-agent-run">A start of an agent run<a class="headerlink" href="#a-start-of-an-agent-run" title="Permanent link">&para;</a></h2>
+<p><code>POST /v1/agent/investigations/{id}/runs</code> takes <code>{ sourceId, selection, mask? }</code> and the <code>Idempotency-Key</code> header, and answers <code>{ runId }</code> while the run goes on. <code>selection</code> is 1 to 25 keys of the view, each an entity or a stored or aggregated relationship of the source, each once; any other member of the body (a limit, a plan, a prompt, a tool) is <code>INVALID_REQUEST</code>. Its refusals are exactly these:</p>
+<table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INVALID_REQUEST</code> (400)</td>
+<td>the body, the key or a selection key does not fit; with <code>details.reason</code> <code>agent-source-mismatch</code> ("The source named is not the source of this investigation.") when <code>sourceId</code> is not the investigation's own, checked before anything starts or is read</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code> (404)</td>
+<td>the investigation is deleted, unknown or another person's</td>
+</tr>
+<tr>
+<td><code>ACCESS_DENIED</code> (403)</td>
+<td>a retry with the key after the caller lost access to the source: the stored answer is checked again before it is replayed</td>
+</tr>
+<tr>
+<td><code>SOURCE_UNAVAILABLE</code> (503)</td>
+<td><code>details.reason</code> <code>run-source-unavailable</code>, not retryable: the same answer whether the source cannot be reached or the caller may no longer read it</td>
+</tr>
+<tr>
+<td><code>CONFLICT</code> (409)</td>
+<td><code>investigation-read-only</code> with no <code>details.status</code> (the investigation is closed or archived); <code>run-in-progress</code> with <code>details.runId</code>, the caller's own run, and nothing else (one run in progress or waiting per person); or, with no reason, the key's rules below</td>
+</tr>
+<tr>
+<td><code>AUDIT_UNAVAILABLE</code> (503)</td>
+<td>the start of the run could not be recorded; retryable</td>
+</tr>
+<tr>
+<td><code>INTERNAL_ERROR</code> (500)</td>
+<td>the run could not be stored, or the server failed; not kept by the key, so a retry with it starts again</td>
+</tr>
+</tbody>
+</table>
+<p>A retry with the same key and body answers the first answer with <code>Idempotent-Replay: true</code> and starts nothing, also once the run has ended; a <code>run-in-progress</code> refusal is kept like any other answer, so a later start needs a fresh key. If the stored answer could not be saved, a retry after the first run has ended may start a new run. The caller of that first start got <code>INTERNAL_ERROR</code>, and the first run's audit records <code>agent.run.answer-not-kept</code> (reason <code>idempotency-save-failed</code>) so the two runs can be told apart, and a run whose record of that cannot be written is cancelled.</p>
+<h2 id="evidence-packs">Evidence packs<a class="headerlink" href="#evidence-packs" title="Permanent link">&para;</a></h2>
+<p><code>GET /v1/evidence-packs/status</code> answers <code>{ available: true }</code> or <code>{ available: false, reason }</code> and takes no query. A call that needs the store of packs and cannot have it answers <code>EVIDENCE_UNAVAILABLE</code> (503, not retryable) with <code>details.reason</code> one of <code>not-in-this-edition</code>, <code>not-configured</code>, <code>key-not-configured</code> or <code>store-not-configured</code>. See <a href="../evidence-packs/">evidence-packs.md</a>.</p>
+<p><code>GET /v1/evidence-packs/{id}</code> answers what a stored pack is (<code>EvidencePackSummary</code>) and <code>GET /v1/evidence-packs/{id}/download</code> answers the stored zip as an attachment. Neither takes a query; <code>status</code> is not a pack id. Each checks the caller's access again, every time, and answers <code>ACCESS_DENIED</code> (403) with <code>details.reason</code> <code>pack-access-changed</code> or <code>pack-source-changed</code>, <code>NOT_FOUND</code> (404) for a pack that is not the caller's, <code>EVIDENCE_PACK_DAMAGED</code> (500, no <code>details</code>, not retryable) for a stored file that no longer matches what was stored, and <code>AUDIT_UNAVAILABLE</code> (503) when the event of the read cannot be stored. Both answers carry <code>Cache-Control: no-store</code>. See <a href="../evidence-packs/">evidence-packs.md</a>.</p>
+<p><code>POST /v1/investigations/{id}/evidence-packs</code> captures a pack; it needs the <code>Idempotency-Key</code> header and takes a body of up to 12 MiB. <code>GET /v1/evidence-packs</code> lists the caller's own packs and <code>GET /v1/investigations/{id}/evidence-packs</code> those of one investigation, paged as above (<code>limit</code> 25 by default, at most 100), newest first; each item carries <code>retentionUntilUtc</code> when a retention period is set and <code>signature</code>, <code>signed</code> or <code>stored-copy-changed</code>. A Viewer gets an empty list. See <a href="../evidence-packs/#listing-packs">evidence-packs.md</a>.</p>
+<h2 id="the-other-routes-of-an-agent-run">The other routes of an agent run<a class="headerlink" href="#the-other-routes-of-an-agent-run" title="Permanent link">&para;</a></h2>
+<p>None of these takes an <code>Idempotency-Key</code>: each reads, or a repeat changes nothing. Each is there only where the agent is available (<code>GET /v1/ai/status</code>); elsewhere it is <code>404</code>, as any path the API does not have.</p>
+<ul>
+<li><code>GET /v1/agent/plan</code> answers the plan before any start (<code>AgentPlanResponse</code>): its version, its steps in order with the one step that produces the leads, and the limits of a run. A query parameter is <code>INVALID_REQUEST</code> (400).</li>
+<li><code>GET /v1/agent/investigations/{id}/runs/{runId}</code> answers the status of a run (<code>AgentRunStatusResponse</code>). A step whose calls did not all run lists those calls in <code>notRun</code>, each a pattern's position, its reason (<code>declined</code>, <code>confirmation-expired</code> or <code>over-allowance</code>) and the pattern's label, given only while the pack's pattern list is at the run's version; the step's own state stays that of all its calls, so a step with a call that ran is never shown <code>not run</code>. An id that is not a UUID or a query parameter is <code>INVALID_REQUEST</code> (400); a run of another person, on another investigation, unknown or past its expiry is <code>NOT_FOUND</code> (404), all the same.</li>
+<li><code>GET /v1/agent/investigations/{id}/runs/{runId}/result</code> answers the result of a run that ended with one (<code>AgentRunResultResponse</code>), every reference read again through the gate for the caller. <code>INVALID_REQUEST</code> (400) and <code>NOT_FOUND</code> (404) as for the status, a run with no result included; <code>CONFLICT</code> (409) with <code>details.reason</code> <code>record-no-longer-valid</code>, not retryable, when the access rules, the mapping, the pack's patterns or the plan changed since the run; <code>SOURCE_UNAVAILABLE</code> (503) with the gate's reason when the source cannot be read now; <code>AUDIT_UNAVAILABLE</code> (503, retryable) when the read cannot be recorded.</li>
+<li><code>GET /v1/agent/investigations/{id}/runs/{runId}/checked-list</code> answers the checked list of a run that ended (<code>AgentCheckedListResponse</code>): one item per check of the plan, in the plan's order, each with its ID, its version, the pattern's label (only while the pack's pattern list is at the run's version), its state (<code>completed</code>, <code>partial</code>, <code>failed</code> or <code>not-run</code>) and, for a check that did not run, its reason and the reason's class (<code>plan</code> or <code>execution</code>); a partial check says what it did not do (<code>notDone</code>), a failed check its tool's code (<code>failure</code>) and no figure. Each figure has a kind (<code>fixed</code>, <code>read</code>, <code>source</code>, <code>finding</code>, <code>work</code>), what it counts and a count label; the header counts the checks by state. It is built from the run's record each time it is read and stored nowhere; it calls no model. On every display the run's references are read again through the gate for the viewer: a <code>read</code> figure counts only those still readable, and a check with a reference no longer readable shows no <code>source</code>, <code>finding</code> or <code>work</code> figure. When the source's policy, mapping or mask changed since the run, the states stay and only the <code>fixed</code> figures are shown; <code>planChanged</code> and <code>patternsChanged</code> say that the plan or the pack's pattern list changed since. A run that reached a limit after a completed step is listed from its record with <code>resultKind</code> <code>partial</code> and the <code>limit</code> that ended it. A run whose record was not kept (cancelled, failed, or a limit before any completed step) is listed from its audit events with <code>source</code> <code>audit</code>: each step event is a call of the check its tool names, the plan's other checks come from the run's stored phases, no figure is shown but the plan's fixed ones, and <code>incomplete</code> marks a run the audit does not hold whole, by the same rule the run's own check of its audit uses (no closing event; step or refusal counts that differ from the closing event's; a step event written twice; a step whose event was not confirmed or could not be written; a run closed by a restart; a known tool's step event that cannot be read as a call); a check the run never reached is <code>not-run</code> with reason <code>not-reached</code>. Its plan version is the one its start event names, or else the one its record kept. <code>INVALID_REQUEST</code> (400) and <code>NOT_FOUND</code> (404) as for the status, also for a scope no longer readable; <code>CONFLICT</code> (409) with <code>details.reason</code> <code>run-not-ended</code>, retryable, while the run is in progress or waiting; <code>SOURCE_UNAVAILABLE</code> or <code>AUDIT_UNAVAILABLE</code> when the references cannot be read again, and <code>AUDIT_UNAVAILABLE</code> when the run's audit events cannot be read, or name no plan version (no start event, and none kept in the record), with no list.</li>
+<li><code>POST /v1/investigations/{id}/checked-lists</code> saves the checked list of one of the caller's runs to their investigation (<code>SaveCheckedListRequest</code>: the run's ID and nothing else; the client never sends the list). The server builds the list from the run's record at the click, by the same rules as the checked list above, reads the record's references again through the gate for the caller, and stores the list with the versions it is bound to (policy, mask, mapping, plan and the source's identity) and its references, never a value. It answers 201 with the saved list's ID, <code>savedAt</code> and the run's short ID (<code>SaveCheckedListResponse</code>). A person keeps one saved list per investigation: a save of another run replaces it. The list and its <code>checked-list.save</code> event are stored in one transaction, so <code>AUDIT_UNAVAILABLE</code> (503, retryable) means nothing was stored. <code>NOT_FOUND</code> (404) for an investigation, a run or a record that is not the caller's, is unknown or has expired, or a run with no result; <code>CONFLICT</code> (409) with <code>details.reason</code> <code>investigation-read-only</code> for a closed or archived investigation, <code>source-changed</code> (with <code>details.sourceState</code>) when its source was re-pointed or removed, <code>run-not-ended</code> (retryable) while the run is in progress or waiting, <code>record-no-longer-valid</code> when the policy, the mapping, the mask, the pack's patterns or the plan changed since the run, one of its references can no longer be read by the caller, or the source was re-pointed while the references were being read (<code>source-changed</code> is answered only when the change is seen before any read), and <code>already-saved</code> (with <code>details.savedListId</code> and <code>details.savedAt</code>) when the caller's saved list is already of this run.</li>
+<li><code>GET /v1/investigations/{id}/checked-list</code> answers the saved checked list of an investigation the caller may open, the one rule every route of an investigation follows (<code>SavedCheckedListResponse</code>): the caller's own, else the investigation's newest, with <code>savedAt</code>, the saver's display name, the run's short ID and the list in the shape of the run's checked list above. It is addressed by the investigation and never by a list's ID, and is mounted wherever the AI extension is loaded, whether or not the agent is available (a build without it answers a plain 404). It is built from the stored document alone: it is shown after the run's record has expired, while the investigation is closed or archived, and after the plan changed (<code>planChanged</code>), with the stored checks. Its references are read again through the gate for the caller, in chunks of <code>MAX_READ_REFS</code>, under the mask the optional <code>mask</code> query asks for (when it asks for none, the saved mask for the saver and masked for any other reader; a mask is never a binding): a <code>read</code> figure counts only the references still readable, and a check with one withheld shows no other figure but its <code>fixed</code> ones. When the policy or the mapping changed since the save, or the source was re-pointed or removed (before the read, or seen during it), only the states, the reasons and the <code>fixed</code> figures are shown, with nothing that says so. A reader who is not the saver is shown less: a check that did not run carries no reason; a check with a figure withheld from them, or whose state or code tells of the saver's access or data, is left out; the counts are over the checks listed; and the <code>limit</code> of a partial result is named only when it is <code>time</code> or <code>steps</code>, so such a list may say it is partial with no limit. <code>NOT_FOUND</code> (404), all the same, when the investigation has no saved list, the caller may not open it, it is deleted or unknown, or the caller lost it during the read; <code>RATE_LIMITED</code> (429) and <code>AUDIT_UNAVAILABLE</code> (503) as the gate answers them, with nothing read again; <code>SOURCE_UNAVAILABLE</code> (503) when a part of the references still cannot be read after one more try; never any part of the list.</li>
+<li><code>GET /v1/agent/investigations/{id}/runs/{runId}/continuation</code> answers the step a waiting run of the caller waits on (<code>AgentRunContinuationResponse</code>), from the run's record and the same on every copy: the wait's ID, the step's key, the pattern's position and its label (only while the pack's pattern list is the version the run was bound to), the most the call may read (<code>cost</code>, quality <code>maximum</code>), the reads left at the wait, the run's time left (paused while it waits), the time left to decide and <code>decided</code> when a decision is already written. It reads no source and changes nothing. <code>INVALID_REQUEST</code> (400) and <code>NOT_FOUND</code> (404) as for the status; <code>SOURCE_UNAVAILABLE</code> (503) with <code>details.reason</code> <code>run-source-unavailable</code> when the caller may no longer read the source; <code>CONTINUATION_UNAVAILABLE</code> (409, not retryable, one body for every cause) when the access rules, the mapping, the pack's patterns, the mask or the source changed since the run, or the run is not waiting now (running, ended, cancelled, past the wait's window, or the copy running it stopped).</li>
+<li><code>POST /v1/agent/investigations/{id}/runs/{runId}/continuation</code> takes <code>{ waitId, decision }</code> (<code>confirm</code> or <code>decline</code>, nothing else) and answers <code>202</code> <code>{ accepted: true }</code> (<code>AgentRunDecisionResponse</code>) when the decision wins; it takes no <code>Idempotency-Key</code>, because a decision is single-use and a repeat is refused. The checks run in order and nothing changes before the last: <code>NOT_FOUND</code> (404) as for the status, recording nothing; <code>SOURCE_UNAVAILABLE</code> (503, <code>run-source-unavailable</code>) when the caller may no longer read the source and <code>CONTINUATION_UNAVAILABLE</code> (409) when what the run was bound to changed, both recorded as <code>agent.run.decision-refused</code> and both ending the run as access-lost; <code>CONTINUATION_UNAVAILABLE</code> (409, recorded) when the run is not waiting on that wait now (another wait, a decision already written, past the window, cancelled, ended, or the copy running it stopped) or another decision won first. A win writes the decision and its <code>agent.run.decision</code> event in one transaction; the owner applies it within a heartbeat (a confirm runs the step once on what is left of the run's reads; a decline leaves it <code>not run</code>, <code>declined</code>). When an event cannot be recorded the answer is <code>AUDIT_UNAVAILABLE</code> (503, retryable) and nothing is decided. <code>INVALID_REQUEST</code> (400) for a body its strict schema refuses.</li>
+<li><code>POST /v1/agent/investigations/{id}/runs/{runId}/cancel</code> takes <code>{}</code> and stops a run in progress (<code>AgentRunCancelResponse</code>); a run that has ended answers its state. <code>INVALID_REQUEST</code> (400) and <code>NOT_FOUND</code> (404) as for the status.</li>
+</ul>
+<h2 id="a-call-to-an-ai-route-of-a-feature-that-is-off">A call to an AI route of a feature that is off<a class="headerlink" href="#a-call-to-an-ai-route-of-a-feature-that-is-off" title="Permanent link">&para;</a></h2>
+<p>The routes of Ask, the case summary and the assistant (the paths under <code>/v1/ask</code>, <code>/v1/summary</code>, <code>/v1/assistant/</code> and <code>/v1/investigations/:id/draft/ai-notes</code>, and the screening route) are mounted only where a provider feature wants them: an AI provider key is set and at least one of Ask, the summary and the assistant is on, or the older preview switch is on. Otherwise each such path is an unknown route: <code>404</code>, as for any path the API does not have, and nothing is audited. This holds also where the extension is loaded for the agent alone (the default where no key is set and <code>NEBURYX_AGENT_ENABLED</code> is not <code>off</code>) or for evidence packs alone. <code>GET /v1/ai/status</code> is always there and says which features are available. When these routes are mounted and a feature is switched off (<code>NEBURYX_ASK_ENABLED</code>, <code>NEBURYX_SUMMARY_ENABLED</code>, <code>NEBURYX_ASSISTANT_ENABLED</code>), each call to a route of that feature is refused before its body is read: <code>ACCESS_DENIED</code> (403) with <code>details.reason</code>, and the refusal is audited (action <code>ai.route_refused</code>, result <code>refused</code>, with the detail <code>reason</code>: <code>ai-off</code> when the feature is switched off, <code>no-provider</code> when the routes are mounted while no AI provider is configured; the event holds no value, source or request text). The <code>message</code> below is the text the application sends, quoted as it is.</p>
+<table>
+<thead>
+<tr>
+<th><code>details.reason</code></th>
+<th><code>message</code></th>
+<th><code>retryable</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai-off</code></td>
+<td>This AI feature is not available in this release yet: it is switched off, or no AI provider is configured.</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="an-assistant-turn">An assistant turn<a class="headerlink" href="#an-assistant-turn" title="Permanent link">&para;</a></h2>
+<p><code>POST /v1/assistant/turns</code> takes one of four forms, never two at once (the published schema has the four): a message, <code>{ sourceId, investigationId, message, viewElementKeys, mask? }</code>; a message with the decision of a waiting confirmation, <code>{ sourceId, investigationId, message, confirmation: { pendingId, plan, decision }, viewElementKeys, mask? }</code> (the message and the view of the waiting turn); a continue, <code>{ sourceId, investigationId, continue: { intent, entities, continueToken }, viewElementKeys, mask? }</code>; or a choice, <code>{ sourceId, investigationId, choice: { intent, roles, entities, choiceToken }, viewElementKeys, mask? }</code> (the choice of an element a clarification or a follow-up offered). <code>viewElementKeys</code> holds at most 300 keys. The message form may also carry <code>summaryToken</code>, the token of an AI case summary the person keeps attached to the thread (the <code>summaryToken</code> of <code>POST /v1/summary</code>); the other three forms refuse it as <code>INVALID_REQUEST</code>. The message form may also carry <code>selectionKeys</code>, the keys of the elements the person has selected on the canvas (at most as many as <code>viewElementKeys</code> holds); the continue, choice and confirmation-decision forms refuse it as <code>INVALID_REQUEST</code>, and a key that is not one of <code>viewElementKeys</code> is dropped without an error. It always answers <code>200</code> with one body, or an error below. The table lists the main answers and is not complete: the answers <code>meaning</code>, <code>no-description</code>, <code>limit</code>, <code>confirmation</code>, <code>confirmation-invalid</code> and <code>cancelled</code>, and the <code>answered</code> forms with <code>blocks</code> (sentences, lists and tables, on the <code>view</code> route and after tool steps), are in the <code>AssistantTurnAnswer</code> schema of <code>openapi.json</code> and described in <a href="../ai-preview/#the-assistant">ai-preview.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{ status: "answered", route: "refuse", cause, sentence, overview? }</code></td>
+<td>the router refused (<code>verdict</code>, <code>raw-query</code>, <code>other-source</code>) or its reply was not a route (<code>unplaced</code>); the sentence is fixed and never the model's. A <code>verdict</code> refusal may carry <code>overview</code>: <code>{ sentences, citations, coverage, model }</code>, a neutral overview of the elements in view drafted and checked as an answer from the view is (every sentence cites elements, no verdict wording); no other cause carries one, and when none can be drawn the refusal is returned without it</td>
+</tr>
+<tr>
+<td><code>{ status: "not-answered", route, sentence }</code></td>
+<td>the message was placed on the <code>view</code> or the <code>ask</code> route and no answer could be given there: no reply passed the checks, or no reader of the view or answerer is available; the sentence is fixed</td>
+</tr>
+<tr>
+<td><code>{ status: "answered", route: "ask", answer, followUps? }</code></td>
+<td>the router placed it on an intent of the source's Ask folder; <code>answer</code> is the body <code>POST /v1/ask</code> answers (a result with its cited summary, a heavy stop with its token, or a refusal with its cause); <code>followUps</code> holds at most three other template questions of the folder the elements of the answer can be put to, each with <code>titles</code> and the <code>choice</code> to send</td>
+</tr>
+<tr>
+<td><code>{ status: "unavailable", kind, readStarted, retryAfterSeconds? }</code></td>
+<td>the model's service or the source failed; <code>readStarted</code> is false when no read began; <code>retryAfterSeconds</code> only when a wait is known</td>
+</tr>
+<tr>
+<td><code>{ status: "too-large", sentence }</code></td>
+<td>the message and the view are over the input guard; nothing was sent</td>
+</tr>
+<tr>
+<td><code>{ status: "too-long", words, limit }</code></td>
+<td>the message is over the word limit; nothing was sent and nothing was read</td>
+</tr>
+<tr>
+<td><code>{ status: "continue-invalid", sentence }</code></td>
+<td>a continue whose token is expired, altered, another person's, another investigation's, or whose intent, entities, masking or definition changed</td>
+</tr>
+<tr>
+<td><code>{ status: "clarification", question, candidates }</code></td>
+<td>the message cannot be placed on one element: the fixed question naming the entity type and, for each of at most five candidates, <code>title</code>, <code>type</code> and the <code>choice</code> to send when it is picked; nothing was read for the intent</td>
+</tr>
+<tr>
+<td><code>{ status: "summary-invalid", sentence }</code></td>
+<td>a message that carried a summary that cannot be used (an expired token, another person's, another investigation's, sealed under another policy version, altered, or the summary is off), or a summary none of whose sentences holds against the elements read again (found after the router call and the read); the one fixed sentence, whatever the cause</td>
+</tr>
+<tr>
+<td><code>{ status: "choice-invalid", sentence }</code></td>
+<td>a choice whose token is expired, altered, another person's, another investigation's or another masking's, whose intent changed since, or whose element the gate no longer reads; nothing was read</td>
+</tr>
+</tbody>
+</table>
+<p>A heavy stop carries a <code>continueToken</code>: a signature over the person, the source, the investigation, the intent, a fingerprint of the intent's definition, the entities and the masking choice, valid 15 minutes and usable more than once. A continue reads one bounded first page with no model call. Errors: <code>ACCESS_DENIED</code> with the reason <code>ai-off</code> (the assistant is off, with no provider, or with every AI feature off), <code>NOT_FOUND</code> (the source or the investigation is not the caller's, or the investigation is not of that source), <code>INVALID_REQUEST</code> (a body that is not one of the four forms, or a message of white space only), <code>AUDIT_UNAVAILABLE</code> (a model call or answer whose audit record could not be durably stored, a model answer that does not match what was sent, or a call refused for the label rule; see "A model call that could not be recorded"), <code>RATE_LIMITED</code>, and the refusals of the gate that an intent run gives as <code>POST /v1/ask</code> gives them (for example <code>QUERY_BUDGET_EXCEEDED</code> or <code>INVALID_REQUEST</code> with the reason <code>file-query-result</code>).</p>
+<h3 id="a-streamed-assistant-turn">A streamed assistant turn<a class="headerlink" href="#a-streamed-assistant-turn" title="Permanent link">&para;</a></h3>
+<p>A client that sends <code>Accept: application/x-ndjson</code> on <code>POST /v1/assistant/turns</code> gets the turn as a stream: <code>200</code>, <code>Content-Type: application/x-ndjson</code>, <code>Cache-Control: no-store</code>, one JSON object a line, never compressed. Any other client gets the JSON answer above, unchanged.</p>
+<ul>
+<li><strong><code>{"event":"step","n":1,"phase":"routing"}</code></strong> says which step is about to run. <code>n</code> counts from 1. <code>phase</code> is <code>routing</code> (the message is being placed), <code>reading-view</code> (the elements in view are read again), <code>reading</code> (a read of the source is starting, with <code>tool</code>, its <code>kind</code>, the plain-words <code>label</code> when the operator gave the intent one, and <code>subject</code>, the values accepted for it as the confirmation card shows them), <code>read-done</code> (that read has finished, with <code>read</code>: its record as the answer lists it in its steps, with the rows and the quality of the count, no number when it is not known; a read that a later trim of the conversation takes back was done and is told when it finishes, and is then not in the answer's steps) or <code>answering</code> (the answer is being checked and written). A turn sends at most twice the step limit plus four of them. A step holds nothing a model wrote.</li>
+<li><strong><code>{"event":"answer","answer":…}</code></strong> is the last line: exactly the answer the JSON route gives for the turn.</li>
+<li><strong><code>{"event":"error","code":…,"message":…,"traceId":…}</code></strong> is the last line instead, for a failure that has no turn answer after the first line; it carries what the HTTP error body would have. A failure of the model's service is an <code>answer</code> line with the <code>unavailable</code> answer, as in JSON.</li>
+</ul>
+<p>A request refused before the handler runs (an invalid body, no access, a rate limit, the feature off) is answered with its HTTP status and error body, as for any client; the stream starts with its first line. Closing the connection cancels the turn exactly as cancelling the JSON request does. A stream is never idempotent and ends with an <code>error</code> line after the longest a turn may take. A reverse proxy in front of the application must not buffer <code>application/x-ndjson</code> (for nginx, <code>proxy_buffering off</code>; the response also sends <code>X-Accel-Buffering: no</code>), or the steps arrive together with the answer.</p>
+<h2 id="field-limits">Field limits<a class="headerlink" href="#field-limits" title="Permanent link">&para;</a></h2>
+<p>Every request is checked against a strict schema: unknown fields are rejected, and a violation is <code>INVALID_REQUEST</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Investigation title</td>
+<td>200 characters</td>
+</tr>
+<tr>
+<td>Case reference</td>
+<td>100 characters</td>
+</tr>
+<tr>
+<td>View and pattern names</td>
+<td>120 characters</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>10,000 characters</td>
+</tr>
+<tr>
+<td>Search text</td>
+<td>1 to 200 characters; type-ahead (<code>typeahead: true</code>) 2 to 200</td>
+</tr>
+<tr>
+<td>Ask question</td>
+<td>1 to 1,000 characters</td>
+</tr>
+<tr>
+<td>A template parameter</td>
+<td>the limits of that template's own schema (there is no limit that every template shares)</td>
+</tr>
+<tr>
+<td>Request body</td>
+<td>1 MiB; <code>PUT /v1/investigations/{id}/draft</code> 2 MiB and 4 KiB (two documents of at most 1 MiB each, and their envelope); <code>POST /v1/investigations/{id}/evidence-packs</code> 12 MiB; the password sign-in steps, the redemption of an invite or recovery link and the password change 8 KiB</td>
+</tr>
+</tbody>
+</table>
+<p>Characters are counted as code points, as the database counts them, so the API and the database agree about a value's length.</p>
+<h2 id="idempotency-keys">Idempotency keys<a class="headerlink" href="#idempotency-keys" title="Permanent link">&para;</a></h2>
+<p>A retried create must not run twice.</p>
+<ul>
+<li>Send <code>Idempotency-Key</code>: 16 to 64 characters from letters, digits, <code>_</code> and <code>-</code> (a UUID fits). It is <strong>required</strong> on calls that
+  create or run something that a retry could repeat: export creation, evidence pack capture, template, pattern and
+  saved-pattern runs, summary runs and the start of an agent run. It is not asked of reads, of writes guarded by a version, or of deletes. A missing or malformed key is
+  <code>INVALID_REQUEST</code>.</li>
+<li>For 24 hours the server keeps, for the user, the key, a fingerprint of the request (a SHA-256 of the method, the concrete
+  path with its ids, the query string and the canonical JSON body) and the first response. A call that ended in a server error
+  (status 500 or above) is not kept, so a retry runs it again.</li>
+<li>A repeat with the same key and the same fingerprint returns the first response with <code>Idempotent-Replay: true</code> and does not
+  run the operation again. A repeat while the first call is still running is <code>CONFLICT</code>. The same key with a different
+  fingerprint is <code>CONFLICT</code>.</li>
+<li>A replay is authorized like a new call: if the user's access has been revoked since the first call, the replay is
+  <code>ACCESS_DENIED</code>. If the policy has changed since the first response, the stored response is not returned; the call is
+  <code>CONFLICT</code> (send a new key) and the operation is not run again.</li>
+<li>Example: key <code>K</code> with an export of investigation A, then key <code>K</code> with an identical body for investigation B. The paths
+  differ, so the second call is <code>CONFLICT</code>; A's export is never returned for B.</li>
+</ul>
+<h2 id="concurrency">Concurrency<a class="headerlink" href="#concurrency" title="Permanent link">&para;</a></h2>
+<p>Every edit of a resource that has a <code>version</code> is guarded, so a stale edit never overwrites a newer one.</p>
+<ul>
+<li>A response for a versioned resource carries <code>ETag: "&lt;version&gt;"</code> (a strong tag: the version as a quoted integer) and the
+  <code>version</code> in its body. A successful write returns the new version.</li>
+<li>Reopening after a mapping change: <code>GET /v1/investigations/{id}</code> answers <code>unmapped</code> whenever the source is as it was, the saved nodes and relationships the current mapping does not cover (an entity type, a relationship type, a derived rule or an end's entity type that is not mapped), and <code>mappingChange</code> only when the draft was written under another mapping than the source has now. <code>mappingChange.droppedFilters</code> names each saved property filter the mapping no longer supports as <code>&lt;type&gt;.&lt;property&gt;</code>, with one reason, the first that holds in this order: <code>property-removed</code> (the type or the property is gone, or the entry names no type and kind), <code>now-personal</code>, <code>not-filterable</code>, <code>kind-changed</code> (the kind the mapping declares for the property is not the one the filter was saved with; a range needs its kind declared, a choice keeps any stored kind while none is declared). A property filter names the entity type or relationship type it applies to and is judged against that type alone (the stored rows of a relationship type; an aggregate row carries no properties), so two types with a property of one name keep separate filters; a filter is removed by its type and property, never by the property name alone. The draft in the answer no longer holds those filters. With an unchanged mapping an entry that names no type and kind is dropped without a word and no <code>mappingChange</code> is sent. <code>POST /v1/investigations/{id}/views/{viewId}/restore</code> runs the same check on the restored draft, comparing the mapping hash the view was saved under with the source's, and answers <code>mappingChange</code> the same way. A saved type filter is never dropped: it stays as saved, so a type that is mapped again has the state it had. Nothing is read from the source, and neither key is present for a source that was removed or re-pointed.</li>
+<li>A saved checked list: where the AI extension is loaded, <code>GET /v1/investigations/{id}</code> (and so <code>POST /v1/investigations/{id}/restore</code>, which answers as it does) carries <code>savedCheckedList</code>, <code>true</code> when the investigation has a saved checked list that <code>GET /v1/investigations/{id}/checked-list</code> would show the caller and <code>false</code> when it has none, and nothing of the list itself, so the page can offer the list without reading it. It is left out when no extension is loaded, when the extension cannot tell yet, and when its store fails (that failure is logged); the investigation is answered all the same. An investigation the caller cannot open is <code>NOT_FOUND</code> before anything is asked.</li>
+<li>Drafts and views: send <code>If-Match: "&lt;version&gt;"</code>. A mismatch is <code>CONFLICTED_VIEW_VERSION</code> (409). <code>PUT /v1/investigations/{id}/draft</code> takes <code>{layout, queryContext, notes}</code> (all required; <code>notes</code> may be <code>null</code>), at most 1 MiB for each document; the version in <code>If-Match</code> is the draft's, which <code>POST</code> and <code>GET</code> of an investigation carry in <code>draft.version</code>, not the <code>ETag</code> of the investigation. A write whose content equals the stored draft, made under the mapping the draft was written under, answers 200 with the same version and changes nothing; made under another mapping, it stores the draft under the current one (the version moves, the investigation's last edit does not). A draft of an investigation whose source is no longer the one it was opened on (removed from the configuration, or pointing at another database) is not written: the answer is <code>CONFLICT</code>.</li>
+<li>Investigations: <code>GET /v1/investigations</code> is paged as above (the most recently edited first, then the larger id first) and answers <code>{items, nextCursor, counts, matching}</code>. <code>status</code> (<code>open</code>, <code>closed</code> or <code>archived</code>; <code>open</code> when left out), <code>source</code> (a source ID) and <code>q</code> (2 to 200 characters) narrow the list; <code>q</code> matches a fragment of the title or of the case reference without regard to case, and <code>%</code>, <code>_</code> and <code>\</code> in it stand for themselves. A cursor is bound to the caller and to <code>status</code>, <code>source</code> and <code>q</code>, so any other value is <code>CURSOR_INVALIDATED</code>. A row that is edited or added between two calls is never listed twice, and may be missing from the pages that follow. <code>matching</code> is the exact number of rows the filters select; <code>counts</code> describes the whole library and does not change with the filters. Each item carries <code>nodeCount</code> and <code>edgeCount</code>, the counts of the caller's draft when it was last saved, or <code>null</code> when they were made under another policy version.</li>
+<li>Named views across investigations: <code>GET /v1/views</code> is paged as above (newest first by the time the view was made, then its id) and answers <code>{items, nextCursor, count}</code>, each item a view with the investigation it belongs to (<code>id</code>, <code>title</code>, <code>sourceId</code>, <code>sourceAlias</code>, <code>status</code>). It lists the views of the caller's investigations of every status on every source the caller may read, and <code>count</code> is exact.</li>
+<li>Named views: <code>GET /v1/investigations/{id}/views</code> is paged as above (newest first by the time the view was made, then its id) and answers <code>{items, nextCursor, count, draft}</code>, with <code>count</code> exact and the same on every page; <code>PUT /v1/investigations/{id}/views/{viewId}</code> renames a view with the view's version in <code>If-Match</code> and the body <code>{name}</code>, and changes nothing else; <code>POST /v1/investigations/{id}/views/{viewId}/restore</code> (no body, the draft's version in <code>If-Match</code>) copies the view over the draft and answers <code>{draft, save}</code> with the draft's new version as the <code>ETag</code>.</li>
+<li>Deleted investigations: <code>DELETE /v1/investigations/{id}</code> takes the investigation's <code>version</code> in <code>If-Match</code> (<code>*</code>, a weak tag and anything but a quoted whole number of 1 or more is <code>INVALID_REQUEST</code>) and has no body. It works whatever the status, sets the time of the delete from the database's clock and a purge date the configured number of days later (<code>retention.deleted_investigations_days</code>, see <a href="../configuration/">configuration.md</a>), raises the <code>version</code> by one and answers <code>{id, version, deletedAt, purgeAfter}</code> with the new <code>ETag</code>. The status, the draft, the named views and <code>last_edited_at</code> are not touched. From then on the investigation is <code>NOT_FOUND</code> on every route that takes its ID, except <code>POST /v1/investigations/{id}/restore</code>, and absent from the list, the counts and <code>GET /v1/views</code>; an investigation that is already deleted is <code>NOT_FOUND</code> for a second delete, and so is another person's or an unknown one. <code>POST /v1/investigations/{id}/restore</code> takes <code>{expectedVersion}</code> and answers the investigation as <code>GET /v1/investigations/{id}</code> does, with its status as it was; a stale version is <code>CONFLICT</code>. At or after the purge date a restore is <code>NOT_FOUND</code>, whether or not the daily clean-up has run, and so is a restore of an investigation that is not deleted. <code>GET /v1/investigations?deleted=true</code> lists the caller's deleted investigations that can still be restored (any status; a <code>status</code> parameter with it is <code>INVALID_REQUEST</code>), the most recently deleted first, each with <code>deletedAt</code> and <code>purgeAfter</code>; <code>source</code> and <code>q</code> narrow it, a cursor made by the ordinary list is <code>CURSOR_INVALIDATED</code>, and <code>matching</code> is the exact number of rows the filters select. Every list answer carries <code>retention.deletedInvestigationsDays</code>.</li>
+<li>Deleted views: <code>POST /v1/investigations/{id}/views/{viewId}/delete</code> takes the view's <code>version</code> in <code>If-Match</code> and an optional body <code>{note}</code> (at most 10,000 characters, no NUL, no unpaired surrogate; none, <code>null</code> and an empty note store no note). It is a <code>POST</code> and not a <code>DELETE</code> because it carries a body, which a <code>DELETE</code> has no defined meaning for and a proxy may drop. The view is marked and not removed: from then on it is left out of every list and count, <code>PUT …/views/{viewId}</code> and <code>POST …/views/{viewId}/restore</code> answer <code>NOT_FOUND</code>, and a second delete is <code>NOT_FOUND</code>. It cannot be restored; it is removed for good with its investigation. The note is stored and is returned by no route and written to no log. The draft is not changed, so a second tab's autosave with the draft's earlier <code>ETag</code> still succeeds, but a draft that was based on the view reads <code>unsaved</code> and its <code>basedOnViewId</code> is <code>null</code>. The answer is <code>{id, version, deletedAt, draft: {version, basedOnViewId}, save, count}</code>, <code>count</code> being the exact number of the investigation's views that are not deleted. A closed or archived investigation refuses it with <code>CONFLICT</code> and the reason <code>investigation-read-only</code>, before the version is checked; a stale version is <code>CONFLICTED_VIEW_VERSION</code>.</li>
+<li>Investigations and saved patterns: send <code>expectedVersion</code> (an integer of 1 or more) in the JSON
+  body. A mismatch is <code>CONFLICT</code> (409). <code>PUT /v1/investigations/{id}</code> takes <code>{title, expectedVersion}</code> and
+  <code>POST /v1/investigations/{id}/status</code> takes <code>{status, expectedVersion}</code>; each raises the investigation's <code>version</code> by one, answers its new
+  <code>ETag</code> and leaves <code>last_edited_at</code>. A request for the status the investigation already has answers 200 with the same version and writes nothing, whatever <code>expectedVersion</code> it carries (a second tab's retry helps); a rename to the title it already has needs the current <code>expectedVersion</code>, and a stale one is <code>CONFLICT</code>. A closed or archived investigation refuses a draft write, a rename, a view save, a view rename and a view restore (listing the views still works) with <code>CONFLICT</code> and the reason
+  <code>investigation-read-only</code> (see <em>A refused update</em>); that check comes after the owner's investigation is found and before the version guard. An investigation whose source now points at another database or is no longer configured refuses the same writes with <code>source-changed</code> (<code>details.sourceState</code> <code>repointed</code> or <code>removed</code>), checked after the closed or archived one and before the version guard; opening, a status change and a delete still work, and nothing is read from the source.</li>
+<li>A delete has no body (the one deletion that carries a note is a <code>POST</code>, see <em>Deleted views</em> above), so its guard is always <code>If-Match</code>, whatever the resource; a mismatch answers the resource's own code.
+  Deleting or restoring a resource that has a version is a modification and is guarded.</li>
+<li>A missing guard on a guarded call is <code>INVALID_REQUEST</code>.</li>
+<li>Two shapes stay as they were specified: saving a view (<code>POST /v1/investigations/{id}/views</code>, body <code>{name, notes, title?, expectedInvestigationVersion?}</code>, answer 201 with the view, the draft's new <code>version</code>, <code>notes</code> and <code>basedOnViewId</code>, and <code>save</code>) is guarded by the draft's ETag in <code>If-Match</code> and also carries
+  <code>expectedInvestigationVersion</code> in the body when the title changes (a stale one is <code>CONFLICT</code> and nothing is stored); copy-to-notes takes the draft's version as <code>version</code>
+  in its body.</li>
+<li>A content-hash <code>ETag</code> (the source profile) is a cache validator, not a version: send <code>If-None-Match</code> and get 304 when it
+  still matches.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Idempotency-Key</code> required</td>
+<td>export creation, evidence pack capture, template, pattern and saved-pattern runs, summary runs, alert creation, the start of an agent run</td>
+</tr>
+<tr>
+<td><code>If-Match</code></td>
+<td>draft saves, view saves, renames, deletes and restores, and every delete of a versioned resource</td>
+</tr>
+<tr>
+<td><code>expectedVersion</code> in the body</td>
+<td>investigation edits, status changes and restores; saved-pattern edits</td>
+</tr>
+<tr>
+<td>Neither</td>
+<td>reads, and calls that create or change nothing that has a version</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading-one-stored-edge">Reading one stored edge<a class="headerlink" href="#reading-one-stored-edge" title="Permanent link">&para;</a></h2>
+<p><code>GET /v1/edges/{ref}</code> reads one stored relationship (an edge the mapping gives a <code>stable_id</code>) with its source records, or one derived relationship with its rule and supports (below), through the gate, as the calling principal. <code>{ref}</code> is one percent-encoded path segment of at most 2,048 characters:
+the unpadded base64url text of the JSON of the stored edge reference <code>{ sourceId, type, from, to, stableId }</code> (<code>from</code> and <code>to</code> are entity type names; a client writes the keys in that order with no whitespace, and any key order is accepted). The source is the one the
+reference names. <code>mask=true</code> is the only query parameter; any other, or a mask that is not <code>true</code> or <code>false</code>, is <code>INVALID_REQUEST</code>.</p>
+<ul>
+<li>A segment that is not that text, a reference with an unknown or missing key, or an edge type, entity types or <code>stable_id</code> the mapping does not hold is <code>INVALID_REQUEST</code>, and nothing is read. An unknown source, a source the person may not read and an edge the source does not hold are the same <code>NOT_FOUND</code>.</li>
+<li>The read is one fixed template of at most two rows, matched by the relationship's <code>stable_id</code> (as the text and, when canonical, as the integer too); the second row only says that another relationship has the same type, ends and ID, and the answer then carries the quality flag <code>conflicting-duplicate</code>. It needs an online index on the <code>stable_id</code> property and is refused without one (<code>SOURCE_UNAVAILABLE</code> with an <code>index-</code> reason). It takes a read slot, counts against the request rate and trips the circuit breaker like every other read.</li>
+<li>The answer is <code>200</code> with the type, the two ends (reference, title and entity type; a title is masked when <code>mask</code> asks), the time the mapping's <code>observed_at</code> gives as the source gave it, the mapped properties the edge holds other than its stable ID and observed time (which have their own fields), its quality flags and <code>evidence</code>. <code>evidence</code> is <code>{ status: "available", records }</code>, each record <code>{ sourceRecordId, linkable }</code> or <code>{ property, unreadable: true }</code>, or <code>{ status: "not-available", code: "EVIDENCE_NOT_AVAILABLE" }</code> when the source kept no record for the edge. That code is a state of an ordinary answer and is never returned as an error response. <code>linkable</code> is <code>true</code> only when the mapping gives the evidence a link, the record is held by the evidence property the link's placeholder names, and an address can be built from its value; no URL and no element ID is ever sent. There is no confidence or score.</li>
+</ul>
+<h2 id="opening-a-source-record">Opening a source record<a class="headerlink" href="#opening-a-source-record" title="Permanent link">&para;</a></h2>
+<p><code>GET /v1/source-links/{ref}</code> opens the source record of an entity, or one record of a stored edge, in the organization's own system. <code>{ref}</code> is one percent-encoded path segment of at most 2,048 characters: the unpadded base64url text of the JSON of <code>{ sourceId, entityType, stableId }</code> for an entity (the <code>stableId</code> is a keyed type's token, never its value), or of the stored edge reference for an edge, which also needs <code>record</code>, the source record ID to open. <code>mask=true</code> is the only other query parameter; any other, a <code>record</code> on an entity reference, no <code>record</code> on an edge reference, and a reference of the aggregate or derived form are <code>INVALID_REQUEST</code>.</p>
+<p>The app offers "Open source record" only where the mapping declares a <code>link</code> (for an entity type) or an <code>evidence_link</code> (for a relationship type); a source whose mapping has neither shows no such command.</p>
+<ul>
+<li>The route reads the entity or the edge through the gate as the calling principal, writes one audit event (action <code>source.link</code>, with the source, the trace ID, <code>target</code> <code>entity</code> or <code>evidence</code> and the type name; never the address, the ID or the record) and answers <code>302</code> with the address in <code>Location</code>, an empty body, <code>Cache-Control: no-store</code> and <code>Referrer-Policy: no-referrer</code>. It is the only place an address appears: no response body of any route holds one, and the profile says only whether a type has a link (<code>recordLink</code>). If the audit event cannot be written, no redirect is sent and the answer is <code>AUDIT_UNAVAILABLE</code>.</li>
+<li>Every refusal after the reference parses is the same <code>404 NOT_FOUND</code>, with the same body and headers apart from the trace ID: a source that is not configured or not readable, a type or relationship with no link template, a keyed type while masked or without <code>link_carries_value</code>, an entity or edge the source does not have, a record the edge does not carry in the property the link names, a value an address cannot be built from, and a request that another site started (<code>Sec-Fetch-Site</code> neither <code>same-origin</code> nor <code>none</code>) or that is a prefetch (<code>Sec-Purpose</code> or <code>Purpose</code>). The answer is one short page (<code>text/html</code>, the same words for every reason, the trace ID in small text, <code>Cache-Control: no-store</code>, <code>Referrer-Policy: no-referrer</code> and a <code>Content-Security-Policy</code> that allows no script), because the link opens in a new tab; a request with <code>Accept: application/json</code> and no <code>text/html</code> gets the JSON error instead, with the same <code>Cache-Control</code> and <code>Referrer-Policy</code>; the page alone carries the <code>Content-Security-Policy</code> and <code>nosniff</code>.</li>
+<li>A link is built from the mapping's template only: the request names the element, never an address. The value is percent-encoded as one path segment or query value. A value that is only dots, one with an unpaired surrogate, and one that makes the address longer than 4,096 characters give no link. A source failure answers as it does on the entity and edge routes, and a request cancelled by the client writes no <code>source.link</code> event. The route counts as a request against the source's rate and takes a read slot, like the entity read; it has no HEAD.</li>
+<li>The page opens it with <code>rel="noopener noreferrer"</code>.</li>
+</ul>
+<p><strong>A derived relationship.</strong> <code>{ref}</code> may also be the text of a derived reference <code>{ sourceId, derived: { ruleId, from, to } }</code> (<code>from</code> and <code>to</code> are entity references <code>{ sourceId, entityType, stableId }</code>, written in that key order). It is <code>INVALID_REQUEST</code>, and nothing is read, when the rule is not one of the source's, when <code>from</code> and <code>to</code> are not entities of the rule's types, when the two are the same entity or when an end names another source. An unknown source, a source the person may not read, an end that does not exist, a pair with no chain and a relationship with an end, a middle entity or a supporting relationship the person cannot see are the same <code>NOT_FOUND</code>, with nothing of the hidden element in the body.</p>
+<ul>
+<li>The read is one fixed template (<code>derived-edge-support</code>, audit action <code>edge.derived_support</code>) written by the gate from the rule's chain with both ends fixed. It returns at most one chain for each distinct tuple of middle entities, so parallel relationships between the same entities are one chain, and it stops at the same cap as the derived neighbors: the lower of 25 and the source's <code>max_page</code>, read as <code>LIMIT cap + 1</code>.</li>
+<li>The answer is <code>200</code> with <code>semantics: "derived"</code>, the rule's ID and version from the mapping, the two ends and <code>supports</code>: <code>count</code> (the number of chains found, <code>exact</code>, or <code>lowerBound</code> when the read was cut at the cap or a chain was left out because the mapping does not describe it) and <code>groups</code>, each with the <code>middle</code> entities of the chain in order and its <code>supports</code>. A support is <code>{ ref, type, from, to, evidence }</code>: a stored one carries its source records as the stored read does, and one whose relationship type has no stable ID carries its aggregate reference and <code>evidence: { status: "no-stable-id" }</code> and nothing else (no member count, time, property or record). There is no confidence or score field.</li>
+<li>Every chain the answer shows has been checked: the derived relationship is shown only if both ends, every middle entity and every supporting relationship of the chains returned are visible. A chain past the cap is neither read nor named, so the bounded read cannot check the visibility of a support it did not read.</li>
+</ul>
+<p><strong>An aggregate relationship.</strong> <code>{ref}</code> may also be the text of an aggregate reference <code>{ sourceId, aggregate: { type, from, to } }</code> (<code>from</code> and <code>to</code> are entity references, written in that key order): all relationships of one type between two entities that no stable ID tells apart (for a type that has a <code>stable_id</code>, those whose ID cannot be used). It is <code>INVALID_REQUEST</code>, and nothing is read, when the type is not mapped between the two entity types, when an end names another source, or when the stable ID of a keyed end is not a token of this source. An unknown source, a source the person may not read, a missing end, a pair with no such relationship and an end the person cannot see are the same <code>NOT_FOUND</code>.</p>
+<ul>
+<li>The answer comes from two fixed reads, one after the other, each written by the gate from the mapping row with both ends fixed, each under its own read slot and audit event (<code>edge.aggregate_sample</code>, then <code>edge.aggregate_summary</code>). The sample read returns the two ends and at most the lower of 25 and the source's <code>max_page</code> members as their observed time and the mapped <code>filterable</code> properties only: no relationship is returned, so no element ID reaches the gate's result. The summary read returns the count and the earliest and latest observed time of every member, apart from the sample, in the way the expansion counts the same pair, so a canvas label and the panel agree when no view filter applies.</li>
+<li>The answer is <code>200</code> with <code>semantics: "aggregate"</code>, the two ends, <code>members</code> (a count with the scope <code>aggregate:members</code>: every relationship of the type between the two ends, whatever filters a view applied), <code>observedFirst</code> and <code>observedLast</code> when the mapping maps an observed time, <code>sample</code> and the quality flags (<code>no-stable-id</code> for a type that has a <code>stable_id</code>, <code>mixed-time-kinds</code> when the times are of different kinds). <code>sample</code> is <code>{ order, rows, more }</code>: <code>order</code> is <code>observed-newest</code> (rows newest first, a member with no usable time last; the mapping maps an observed time) or <code>source-order</code> (the first members the source returns, in no order the product chose, which says nothing about time); a row is <code>{ observedAt?, properties }</code>; <code>more</code> is the members not shown and is absent when the count is unknown. There is no paging, and no element ID, member reference, record ID or URL is ever sent.</li>
+<li><code>members</code> is <code>exact</code>. When the summary read times out, or is refused as busy, the answer is still <code>200</code>: <code>members</code> is <code>unknown</code> with no number, the observed range and <code>more</code> are absent, a warning says why and the sample stays. A timeout of the sample read, a source that is down, an open breaker and a cancelled request fail the whole answer. Neither read is capped or bounded by the number of members: the read timeout bounds each one, and a slow read, the summary read included, counts toward the source's circuit breaker like a slow read of any other template.</li>
+</ul>
+<h2 id="a-model-call-that-could-not-be-recorded">A model call that could not be recorded<a class="headerlink" href="#a-model-call-that-could-not-be-recorded" title="Permanent link">&para;</a></h2>
+<p>A call to the model is recorded by an audit event on the durable writer, stored before the answer is released: when it cannot be stored, the answer is withheld and the call answers <code>AUDIT_UNAVAILABLE</code> (see <a href="../audit-events/">Audit events</a>). So are the closing event of an Ask or Assistant answer, the delivery events of stored thread and notes content, and the reads these routes make of a source. <code>AUDIT_UNAVAILABLE</code> (<code>503</code>, retryable, no details) is also the answer when nothing of a call may leave for another reason: the model answered a prompt other than the one sent, an AI feature has no store or sink to record to, or the action, actor or trace ID of the call does not match the label rule <code>^[A-Za-z0-9._:/-]{1,200}$</code>, in which case the call is refused before it is made. No setting turns any of this off. Only events that record an outcome or a refusal with no source data stay queued, each with its reason in the table. A privileged action keeps its own rule: when its event cannot be written the action does not happen and the call answers <code>INTERNAL_ERROR</code>; an export (a view, a PNG or a table) and the download of its file answer <code>AUDIT_UNAVAILABLE</code> instead (see Table exports).</p>
+<h2 id="asking-a-question">Asking a question<a class="headerlink" href="#asking-a-question" title="Permanent link">&para;</a></h2>
+<p>Two routes answer a question, both when an AI provider is configured and Ask is on (see <a href="../ai-preview/">Switch the AI features on</a>). With Ask switched off, both answer <code>403</code> (<code>ACCESS_DENIED</code>, reason <code>ai-off</code>). Both declare <code>principal</code>.</p>
+<p><strong><code>POST /v1/ask</code></strong> takes <code>{ sourceId, question, mask? }</code>. <code>question</code> is text that is not blank, at most 1,000 characters. In this order the route checks that the caller may read the source (a source that is not configured, or not the caller's, is <code>NOT_FOUND</code>, before any model call), classifies the question with the source's Ask folder, binds the entities to the intent's parameters, runs the intent through the gate (read-only, bounded, as the person's own reads, with <code>mask</code> as the person chose it) and builds the answer. An intent is either a built-in template or a file query of the source's Ask folder; a file query runs through the gate as the manual route for it does, with the entities as its values only, and its audit event holds the SHA-256 of the query's text (<code>querySha256</code>). A file query that returns no node and no relationship answers <code>nothing-found</code>, as a template that finds nothing does. The gate's own refusals of a file query keep their codes (<code>INVALID_REQUEST</code> with a <code>file-query-*</code> reason; <code>file-query-masked</code> is a query that <a href="../ai-preview/#file-queries-while-masking-is-on">uses personal data while masking is on</a>), and an intent whose entities do not fit its template's parameters is the cause <code>invalid-inputs</code>. A value the template accepts but the source's own checks refuse, such as an unknown entity type or a limit over the maximum page, is <code>ASK_INTENT_INVALID</code> (422).</p>
+<p>The answer is <code>200</code> with one of two shapes:</p>
+<pre><code class="language-json">{ &quot;answered&quot;: { &quot;intent&quot;: &quot;…&quot;, &quot;entities&quot;: { &quot;id&quot;: &quot;…&quot; }, &quot;outcome&quot;: &quot;complete&quot;, &quot;result&quot;: { }, &quot;summary&quot;: { } } }
+{ &quot;refused&quot;: { &quot;cause&quot;: &quot;missing-inputs&quot;, &quot;sentence&quot;: &quot;…&quot;, &quot;intent&quot;: &quot;…&quot;, &quot;parameters&quot;: [&quot;…&quot;], &quot;found&quot;: [], &quot;missing&quot;: [&quot;…&quot;], &quot;extra&quot;: [] } }
+</code></pre>
+<ul>
+<li>For a saved pattern (<code>intent</code> <code>saved-pattern</code>), <code>entities</code> is <code>{ pattern: &lt;the pattern's ID&gt;, anchor? }</code>, <code>patternName</code> is the label the owner typed (only in this answer, shown to its owner, never audited or logged), and <code>POST /v1/ask/continue</code> takes the same <code>intent</code> and <code>entities</code>; its token also binds the pattern's version, so an edited pattern is <code>continue-invalid</code>.</li>
+<li><code>answered.outcome</code> is <code>complete</code> or <code>partial</code>. <code>entities</code> are text, at most 256 characters each, as the person typed them. <code>result</code> is what the intent's template answers, and <code>summary</code> is the cited summary the server builds from it; the model does not write it.</li>
+<li>A result that would read more than the source allows without being asked (a heavy stop) answers <code>outcome: partial</code> with a <code>continueToken</code> and no <code>summary</code>; its <code>result</code> is the template's <code>status: "heavy"</code> answer, whose <code>estimate</code> is a <code>lowerBound</code> at the source's threshold (<code>heavy_op_threshold</code>), never an estimate of the full size; it holds no rows, and the page comes from the Continue route. Only the shared-attribute, linked-entities and shortest-paths templates and a saved pattern can stop this way; the Continue of a path question runs at the least of 25, the intent's <code>limit</code> and the source's limits, and its answer carries no estimate. A path question that times out after finding paths answers <code>partial</code> with the paths it found and says how many of how many were kept; one that times out with none is an error (<code>QUERY_TIMEOUT</code>), and one that finds no path between two entities that exist is the refusal <code>nothing-found</code>. The <code>summary</code> of a path answer holds a heading sentence (the number of paths and hops, the two ends, and whether the limit was reached or the search timed out) that cites the two ends, and a short sentence for each path (<code>Path 2, 3 hops.</code>, at most eleven) that carries the citations of that path's entities and relationships; the panel shows the heading as the answer and each path's citation numbers on its own card.</li>
+<li>A question that cannot be answered is <code>200</code> with <code>refused</code>, not an error. <code>cause</code> is one of the fixed set below and <code>sentence</code> is its one fixed sentence; nothing the model, the question or the folder holds can reach the person through it. <code>intent</code> and, for the three causes that concern the inputs, <code>parameters</code>, <code>found</code>, <code>missing</code> and <code>extra</code> (names only) are sent when they are known.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><code>refused.cause</code></th>
+<th><code>sentence</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no-intent</code></td>
+<td>This question does not match any question type this source offers.</td>
+</tr>
+<tr>
+<td><code>unknown-intent</code></td>
+<td>Ask picked a question type this source does not have. Nothing was run.</td>
+</tr>
+<tr>
+<td><code>bad-reply</code></td>
+<td>Ask could not use the model’s reply, so nothing was run.</td>
+</tr>
+<tr>
+<td><code>model-declined</code></td>
+<td>The model declined this question. Nothing was run.</td>
+</tr>
+<tr>
+<td><code>model-failed</code></td>
+<td>The model could not process this question. Nothing was run.</td>
+</tr>
+<tr>
+<td><code>no-ask-for-source</code></td>
+<td>Ask is not set up for this source.</td>
+</tr>
+<tr>
+<td><code>unavailable</code></td>
+<td>Ask is not available right now.</td>
+</tr>
+<tr>
+<td><code>missing-inputs</code></td>
+<td>This question needs a value Ask could not find.</td>
+</tr>
+<tr>
+<td><code>extra-inputs</code></td>
+<td>This question has a value this question type does not use.</td>
+</tr>
+<tr>
+<td><code>invalid-inputs</code></td>
+<td>A value in this question is not valid for this question type.</td>
+</tr>
+<tr>
+<td><code>nothing-found</code></td>
+<td>The question ran and nothing in this source matches.</td>
+</tr>
+<tr>
+<td><code>value-not-fit</code></td>
+<td>Built from a kind and types (below), for example "Account A-1 is an account; this question needs a customer. Nothing was run."</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A value that does not fit.</strong> A refusal of the cause <code>value-not-fit</code> also carries <code>valueNotFit</code> (and no other cause does): <code>kind</code> is <code>other-type</code> (the value is an element of another type than the one the question needs; the refusal then names the type <code>found</code> and a <code>citation</code> of the element, with the title the gate gave it, masked when the request masks), <code>not-found</code> (no element of the source's mapping has that id: "There is no customer with that id. Nothing was run.") or <code>hidden</code> (what the read showed does not say whether an element exists, so the sentence does not either: "That value does not give a customer this question can use. Nothing was run."); <code>needed</code> is the type the question needs. The sentences are fixed text built from types and a title, never from a model's words; none says that nothing was found, because nothing was run. In the assistant's turn the same refusal is the <code>answer</code> of the <code>ask</code> route and may list the <code>reads</code> of the earlier steps of a tool loop that it ended.</p>
+<p><code>unavailable</code> is not sent as a refusal: it is answered as the existing <code>ASK_UNSUPPORTED</code> error (422, reason <code>not-in-this-edition</code>). An anchor that is not there is the cause <code>nothing-found</code>. A refusal of the gate or of the source (<code>SOURCE_UNAVAILABLE</code>, a read that timed out, a budget) keeps its own code and is not turned into a cause.</p>
+<p><strong><code>POST /v1/ask/continue</code></strong> takes <code>{ sourceId, intent, entities, continueToken, mask? }</code>. It verifies the token, runs the same intent for one more bounded page without calling a model, and answers as <code>POST /v1/ask</code> does (a page that is again heavy gives a new token).</p>
+<p>The <code>continueToken</code> is <code>&lt;expiry in milliseconds&gt;.&lt;64 hex characters&gt;</code>: an HMAC over the person, the source, the intent, the entities, the <code>mask</code> choice and the expiry. It expires 15 minutes after the answer and may be used more than once. The token also binds a fingerprint of the intent's definition in the folder, so a changed folder does not continue an old token. A token of another person, source, intent, entities or <code>mask</code>, a token of an intent the folder no longer holds, an expired token and an altered one are <code>INVALID_REQUEST</code> (400) with <code>details.reason</code> <code>continue-invalid</code>, with no read.</p>
+<p>Errors: a body that does not fit is <code>INVALID_REQUEST</code>; an unknown or not-readable source is <code>NOT_FOUND</code>; the <code>ask_runs</code> row (the stored run record, not the audit event) that cannot be written never changes the answer: it is queued, and a failed write is counted in <code>GET /readyz</code> and logged by its ids. The closing event is durable (see Audit below).</p>
+<p><strong>Audit.</strong> A question writes one event <code>ask.question</code>, and a continue writes <code>ask.continue</code>, with <code>resourceType</code> <code>ask-intent</code> and <code>resourceRef</code> the intent's name. Its <code>detail.askRun</code> holds the intent, its kind, the outcome, the cause when there is one, the template id, a keyed hash of the parameters and the number of elements the result listed; for a saved pattern also <code>patternId</code> and <code>patternVersion</code> and never its name. A file query that the gate refuses by one of its rules writes its event with the result and the outcome <code>refused</code> and the rule as the cause: <code>file-query-text</code>, <code>file-query-intent</code>, <code>file-query-values</code>, <code>file-query-result</code> or <code>file-query-masked</code>. Any other run that fails, whether the gate refused it or the source or the read failed, writes its event with the result and the outcome <code>failed</code> and the error's code as the cause, in lower case with dashes (for example <code>query-timeout</code>), or <code>internal-error</code> for an error with no code the product knows. Neither holds the error's message. It never holds an entity value, the question or a sentence. The model call of the classification is audited by its own event (action <code>ask.classify</code>). The event is stored on the durable writer before the answer is released: if it cannot be stored the answer is withheld and the call answers <code>AUDIT_UNAVAILABLE</code>, except for a refusal made before any source read, which is released with only its cause and standing sentence and whose lost event is counted in <code>GET /readyz</code> and logged by its ids. Each run that is answered, or that fails, also queues a row of the table <code>ask_runs</code> (intent, outcome, row count and time), written once by a fixed id; a file query refused by a rule is a failed run in that table, which has no refused outcome. Every other refusal, a <code>nothing-found</code> and a heavy stop write none. The refusal of a Continue token writes an event with no source.</p>
+<h2 id="permission-per-route">Permission per route<a class="headerlink" href="#permission-per-route" title="Permanent link">&para;</a></h2>
+<p>Every route says who may call it, in its route options:</p>
+<pre><code class="language-ts">app.get('/v1/me', { config: { permission: 'principal', withoutRole: true } }, handler);
+</code></pre>
+<ul>
+<li><code>public</code>: no sign-in is needed (the health probes and the sign-in facts, <code>GET /v1/auth/sign-in</code>). <code>principal</code>: a signed-in principal; with no <code>auth.mode</code> that is the local one.</li>
+<li>An extension's route is <code>principal</code>. Only its sign-in routes (<code>/v1/auth/</code>) may be <code>public</code>; they alone see request headers,
+  set cookies and redirect, the application checks each whole answer before it sends any of it, and every answer of one
+  carries <code>Cache-Control: no-store</code>.</li>
+<li>There is no default. A route with no declaration, or with another value, fails a unit test that reads every route the
+  application registers (<code>services/api/src/permissions.test.ts</code>). The web build's files are public by construction and are
+  not part of the check.</li>
+<li>The person of a request is resolved once for every <code>principal</code> route, before the body is read. A request that names
+  nobody is <code>401</code> (<code>UNAUTHENTICATED</code>), and a person with no role is <code>403</code> (<code>ACCESS_DENIED</code>) everywhere but <code>GET /v1/me</code>
+  and <code>POST /v1/auth/logout</code>, which declare <code>withoutRole</code>: <code>GET /v1/me</code> answers them with no source, and the sign-out lets them sign out. Each of the two refusals queues one <code>access.denied</code>
+  event. With no <code>auth.mode</code>, every request of a <code>principal</code> route resolves to the one local person, who has a role, so neither of
+  these two refusals is answered there; a route may still answer a <code>403</code> of its own.</li>
+<li>A route of an extension's route groups is always <code>principal</code>; one that declares anything else stops the start. The sign-in
+  routes are the exception: they live under <code>/v1/auth/</code> (and <code>POST /v1/me/password</code>, the password change) and may be <code>public</code>.</li>
+</ul>
+<h2 id="testing-a-source">Testing a source<a class="headerlink" href="#testing-a-source" title="Permanent link">&para;</a></h2>
+<p><code>POST /v1/sources/{id}/test</code> runs reads on a configured source through the gate, as the calling principal (the capabilities of the server, the privileges of the login, the schema reads for the mapping: labels, relationship types, indexes and the stable-id check, and a degree probe for each entity type that has a mapped relationship),
+and returns the report. The report says whether the login can write: <code>readOnlyCheck</code> is <code>privileges-inspected</code> and <code>loginCanWrite</code> is <code>true</code> or <code>false</code>, or <code>readOnlyCheck</code> is
+<code>not-verified</code> and <code>loginCanWrite</code> is <code>null</code>, as on a Community server, which cannot list privileges. A login that can write gives outcome <code>warn</code> and the reason
+"The login can write to the source; give Neburyx a login that can only read." A run that cannot show whether the login writes is not a failure. A listing the check cannot read (a row that is not five strings) is a <code>warn</code> with the reason "The server listed privileges that could not be read, so read-only is not verified." The report also carries <code>mappingChecks</code>: whether the labels, relationship types, indexes and stable ids that the mapping names exist on the source. Its <code>status</code> is <code>pass</code>, <code>warn</code>
+(a missing sort index, an index still being built, a stable id that nothing enforces as unique), <code>not-verified</code> (the login may not list indexes, an answer that could not be read,
+a duplicate check that ran out of time), <code>fail</code> (a missing label, relationship type or index, a stable id that is not indexed or not unique) or <code>not-run</code> (the source did not answer, or its
+server version is not on the support matrix). A failure makes the outcome <code>fail</code> and the state <code>unavailable</code> with a reason that names the first problem and says what to do. A finding refuses no read by
+itself: a read of what no finding names runs, a missing label or relationship type or a stable id that is not unique gives what the source holds, and an index
+finding refuses only the reads that need that index (see <a href="#search">Search</a>). A source that no check has reached yet is read the same way, its reads checked
+against its indexes. Each finding names the entity type or relationship type, the property and the check, and never an address, a credential, a node value or a name the mapping does not use.
+The report also carries <code>degreeChecks</code>: for each entity type that has a mapped relationship, whether the server answers a count of its neighbors from the degree of the node (<code>cheap</code>), by expanding its relationships (<code>not-cheap</code>) or in a way the check could not tell (<code>could-not-tell</code>), with the basis of the result, the relationship types probed and the server version it was found on (<code>foundOn</code>). The check runs the count under <code>PROFILE</code> on one node of the entity type and reads the server's plan; it never reads a count into the report, and the plan words are the server's, so a plan the check does not recognise is <code>could-not-tell</code>, not <code>not-cheap</code>. Its <code>status</code> is <code>pass</code> (every type is cheap), <code>warn</code> (any other, with one warning for each such type, such as "Degree counts are estimated for X: no cheap per-type degree index") or <code>not-run</code> (the source did not answer, the version is not on the support matrix, the mapping check failed, or no entity type has a relationship). Degree results never change the outcome or the state. A check is at most seven gate deadlines (capabilities, privileges, the mapping reads and the degree probes).
+A source that stops answering during the schema reads or the degree probes gives an error (<code>504</code> or <code>503</code>) and no report, because that says nothing about the mapping. The route never runs the write probe,
+which only the <code>test-source</code> command runs on request (<code>readOnlyCheck</code> is then <code>write-probe</code>). It declares <code>principal</code>; every principal that the policy allows to read the source may
+call it. It takes no body and no query parameters (either is <code>INVALID_REQUEST</code>) and no version header. An unknown id is
+<code>NOT_FOUND</code>. A source that is reachable but on a server version outside the support matrix gives a report with outcome <code>warn</code>.
+The report carries a fixed, plain reason and never an address, a credential or query text.</p>
+<h2 id="saved-patterns">Saved patterns<a class="headerlink" href="#saved-patterns" title="Permanent link">&para;</a></h2>
+<p>A saved pattern is a structure the person keeps on a source: either a pattern built in the app (<code>kind</code> <code>definition</code>, a declarative definition of one to four steps that the source's mapping and the limits of a pattern allow) or a built-in run (<code>kind</code> <code>preset-run</code>, a preset of the source and its parameters without the starting entity). Neither holds query text, and none of these routes reads a source: they use the application database. A person changes only their own patterns. Another person's pattern is seen only while it is shared (see Sharing below); another person's private or deleted pattern, and an identifier that is not a pattern's, answer <code>NOT_FOUND</code>.</p>
+<ul>
+<li><strong>Save.</strong> <code>POST /v1/patterns</code> with <code>{ sourceId, kind, name, ... }</code> answers <code>201</code> with the pattern and <code>ETag: "&lt;version&gt;"</code>. A definition is checked with the same rules as <code>POST /v1/patterns/validate</code>; a refused definition is a plain <code>INVALID_REQUEST</code> (call the validate route for the list of problems). A condition on a personal-data property is <code>INVALID_REQUEST</code> with <code>details.reason</code> <code>pattern-personal-condition</code>: a saved pattern keeps no personal value. The name is 1 to 100 characters (code points) once trimmed, and is stored trimmed. A person holds at most 200 patterns on a source; the 201st is <code>INVALID_REQUEST</code> with <code>details.reason</code> <code>pattern-limit</code>. A <code>anchor</code> of <code>{ entityType, stableId }</code> holds the starting entity, of the type the pattern starts at (a keyed type's id only as a token of this deployment); without it <code>askForStartingEntity</code> is true.</li>
+<li><strong>List.</strong> <code>GET /v1/patterns?sourceId=…</code> (the source is required) lists the caller's own patterns on that source and the shared patterns of other people on it, none of them deleted, the most recently changed first and then by id, with the keyset paging above (<code>limit</code>, <code>cursor</code>, <code>{ items, nextCursor }</code>; the cursor is bound to the person, the route, the sort and the source). An unknown source, and one the person may not read, answer <code>NOT_FOUND</code>. Each item has <code>owner.name</code> (the creator's current display name) and <code>ownedByYou</code>; no id of another person is shown. A pattern that is unshared or deleted is gone from the next list, and a shared pattern of another source is not listed. A shared pattern whose conditions hold what the mapping now marks as personal data is left out for everyone but its creator, so a page may hold fewer items than <code>limit</code> while <code>nextCursor</code> is set. Each item carries <code>availability</code>: <code>{ status: 'available' }</code>, or <code>{ status: 'unavailable', reasons }</code> when the current mapping no longer supports the pattern (a type, relationship type, join or property a definition names is gone or no longer <code>filterable</code>; a definition that no longer passes the schema; a held starting entity of a type the pattern no longer starts at; a preset that is gone or now names another template; stored parameters that no longer pass). A reason is a code and, for a definition, a path, never a name or a value. It is judged from the mapping and the stored content, with no read of the source; a changed template version alone is not a reason, and neither is a step limit lowered below the pattern's steps or a personal-data condition while masking, which the run answers.</li>
+<li><strong>Run a saved pattern.</strong> <code>POST /v1/patterns/{id}/run</code> takes <code>{ anchor?, limit?, mask?, continue?, cursor? }</code> (no source and no definition: the pattern's own are used) and an <code>Idempotency-Key</code> header. The runner may run their own pattern or one whose visibility is <code>shared</code>; another person's private pattern, a deleted one, an unknown id and a mapping preset's id are <code>NOT_FOUND</code>. The run is under the runner's access, the source's budgets and the runner's <code>mask</code>. The starting entity is <code>anchor</code>, else the one the pattern holds; with neither, or with one of another type than the pattern starts at, the run is <code>INVALID_REQUEST</code>. <code>cursor</code> pages a pattern built in the app as for the run route (a cursor of <code>POST /v1/patterns/run</code> for the same definition, starting entity and masking is accepted); a saved run of a preset has no pages, and a cursor on it is <code>INVALID_REQUEST</code> with nothing read. A pattern built in the app answers what <code>POST /v1/patterns/run</code> answers for the same definition; a saved run of a preset answers what <code>POST /v1/templates/{id}/run</code> answers; an unavailable pattern answers <code>200</code> <code>{ status: 'unavailable', reasons }</code> with no read of the source, counted once and not audited (nothing was read). The pattern's <code>lastRunAt</code> is set after a run that answered <code>ok</code> without a cursor (the first page only), only for the creator's own run, without changing its version or <code>updatedAt</code>; another person's run of a shared pattern writes nothing to it. The key rules are those of a template run, a replay after the pattern was deleted or made private again is <code>NOT_FOUND</code> (the pattern is looked up before the key is), and a replay after its source left the mapping is <code>ACCESS_DENIED</code>.</li>
+<li><strong>Change.</strong> <code>PUT /v1/patterns/{id}</code> takes <code>expectedVersion</code> in the body and at least one of <code>name</code>, <code>definition</code> (a pattern built in the app), <code>params</code> (a built-in run), <code>anchor</code> (an entity sets the held starting entity, <code>null</code> clears it; whether the pattern asks for its starting entity follows from it and is not a field) and <code>visibility</code> (see Sharing). It answers the pattern at its new version with <code>ETag</code>. A stale version is <code>CONFLICT</code>; a body that changes nothing, names a field of the other kind or of the pattern's fixed part (<code>kind</code>, <code>sourceId</code>, <code>presetId</code>), or holds what save refuses is <code>INVALID_REQUEST</code>. A new definition that no longer starts at the held entity's type is refused unless the same request replaces or clears the entity. A name equal to the stored one with the current version is a change like any other.</li>
+<li><strong>Delete.</strong> <code>DELETE /v1/patterns/{id}</code> takes the version in the <code>If-Match</code> header (no body, no query) and answers <code>200</code> <code>{ id, version, deletedAt, purgeAfter }</code>. The pattern is not listed or readable afterwards, does not count towards the 200 of its person, and is removed for good once <code>purgeAfter</code> has passed (<code>retention.deleted_investigations_days</code>, 30 by default) by a daily task, which records one system event <code>pattern.purge</code> for each pattern, with the source and nothing of the pattern. A second delete is <code>NOT_FOUND</code>.</li>
+<li><strong>Sharing.</strong> <code>PUT /v1/patterns/{id}</code> with <code>visibility</code> of <code>shared</code> makes the pattern visible to everyone on its source, and <code>private</code> makes it the creator's alone again. <code>visibility</code> is sent alone (with <code>expectedVersion</code>): with another field the request is <code>INVALID_REQUEST</code>, so one request is one concern and one event (<code>shared</code> or <code>unshared</code>, also for a value equal to the stored one). Sharing a pattern whose conditions hold what the mapping now marks as personal data is <code>INVALID_REQUEST</code> with <code>details.reason</code> <code>pattern-personal-condition</code>. Another person may list and copy a shared pattern and nothing else: a change, an unshare and a delete of it are <code>ACCESS_DENIED</code> (checked after the pattern and its source are found and before the version and the content, so another person's stale version or odd body is <code>ACCESS_DENIED</code> too), while another person's private pattern is <code>NOT_FOUND</code>, as is a source the person may not read. A shared pattern shows its held starting entity as stored.</li>
+<li><strong>Names.</strong> A person's patterns on a source have names that differ: a name that another of their patterns that is not deleted holds, ignoring case, spaces at its ends and Unicode form, is <code>CONFLICT</code> with <code>details.reason</code> <code>pattern-name-taken</code> on a save and on a change that renames, with nothing written (a <code>CONFLICT</code> with no reason still means the pattern changed elsewhere). A rename to the pattern's own name in another case is allowed, a deleted pattern's name can be used again, and two people, or two sources, can use one name; so another person's shared pattern may have the same name in a list. The index of the database decides a race, not a read first.</li>
+<li><strong>Copy.</strong> <code>POST /v1/patterns/{id}/copy</code> (no body or an empty object, no query) copies a pattern the person may see, their own or another person's shared one, into a new private pattern of theirs on the same source and answers <code>201</code> with it and <code>ETag: "1"</code>. The copy is named as the original with <code>(copy)</code>, or <code>(copy 2)</code>, <code>(copy 3)</code> and so on when the person already has that name (the original's name is cut by code points when the whole would be over 100); it is refused with <code>pattern-name-taken</code> only when five tries each lose to a concurrent rename, has the same definition or parameters and the same held starting entity, version 1 and no link to the original, so a later change, unshare or delete of the original does not touch it. It counts toward the person's 200 on the source (<code>pattern-limit</code>), and a pattern that holds a condition on personal data is not copied. One <code>copied</code> event is queued for the copy and one for the original after the copy is committed.</li>
+<li><strong>No rate count.</strong> These five routes use only the application database, so they are not counted against a person's request rate to a source.</li>
+<li><strong>The record of a change.</strong> The change is committed first; its history row and its audit event are then queued, so a store that cannot take them never refuses or undoes the change, and a write that is tried again leaves one history row. The event holds the pattern's id, its source, the person, the action and the version, never a definition or a value.</li>
+</ul>
+<h2 id="built-in-definitions-in-the-template-list">Built-in definitions in the template list<a class="headerlink" href="#built-in-definitions-in-the-template-list" title="Permanent link">&para;</a></h2>
+<p><code>GET /v1/templates?sourceId=…</code> answers <code>templates</code>, <code>presets</code> and <code>builtInDefinitions</code>: the patterns the source's mapping declares as definitions (<code>{ id, name, description?, group?, tag?, definition }</code>, in the mapping's order, <code>[]</code> when it declares none). The list reads no source and has the access check it had. A built-in definition runs like a pattern a person built: the client sends its <code>definition</code> to <code>POST /v1/patterns/run</code> (or <code>preview</code>/<code>validate</code>) with the starting entity; nothing is stored by running it. The response schema is strict and the API and the web client ship in one image, so an old web bundle against this API is not a supported pairing; the field is optional in the schema, so a client that reads an answer without it (a source with none, an older answer) sees none.</p>
+<h2 id="audit-of-reads">Audit of reads<a class="headerlink" href="#audit-of-reads" title="Permanent link">&para;</a></h2>
+<p>Every route that reads a source (search, expand, paths, patterns, templates, coverage, degree preview, read by references, source links, exports, <code>POST /v1/sources/{id}/test</code> and the like) answers only after the event of its read is stored. When it cannot be stored the answer is <code>AUDIT_UNAVAILABLE</code> (<code>503</code>, retryable, no details) and no data of the read is returned; the 503 description of each of these operations in <code>openapi.json</code> lists it. A read that fails keeps its own error. A repeated request that is answered from its stored answer (<code>Idempotency-Key</code>) records a <code>request.replay</code> event first and is refused the same way. <code>GET /readyz</code> stays 200 when only the audit store is down: it is information, and the refusal is made per read.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../source-state/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Source state with several API copies">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Source state with several API copies
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../query-timeout/" class="md-footer__link md-footer__link--next" aria-label="Next: Query timeout">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Query timeout
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 &middot; <a href="https://github.com/Neburyx/neburyx">Source on GitHub</a> &middot; <a href="https://github.com/Neburyx/neburyx/releases/latest">Latest release</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

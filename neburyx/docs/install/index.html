@@ -1,0 +1,2918 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+      
+      
+      
+        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/install/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../try-with-demo-data/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Install Neburyx - Neburyx documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#install-neburyx-community" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Neburyx documentation" class="md-header__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neburyx documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Install Neburyx
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neburyx documentation" class="md-nav__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neburyx documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-path-do-i-take" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which path do I take?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#words-used-in-this-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words used in this guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-without-cloning-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install without cloning the repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install without cloning the repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-download-the-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1. Download the files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-write-the-settings-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2. Write the settings file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-start-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Start it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-check-that-it-is-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4. Check that it is ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loopback-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback only
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-your-neo4j" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect your Neo4j
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Connect your Neo4j">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-mapping-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The mapping file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-source-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-login-that-can-only-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A login that can only read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-demo-does-not-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the demo does not verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-readiness-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The readiness limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switch-the-ai-features-on-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch the AI features on (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rotate-a-sources-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotate a source's login
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-a-source-is-pointed-at-another-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a source is pointed at another database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retention
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try-it-on-demo-data-path-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try it on demo data (path B)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-from-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build from source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roll-back-by-one-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roll back by one tag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something goes wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-and-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop and remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try-with-demo-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install without cloning, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-seed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo data, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-locally/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neburyx user guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-neburyx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtered-expansion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered expansion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layouts and physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pattern definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aml-typologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AML typologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch the AI features on
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watchlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watchlists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-lookup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-rebind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A source pointed at another database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source state with several API copies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-timeout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query timeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cancellation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuzz-suite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input fuzz suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/supernode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supernode benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ranked-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking the neighbors of a supernode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ai-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/audit-durable-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durable audit of a read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kit-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kit artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unused-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding unused code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working on the documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All pages, with a line on each
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-path-do-i-take" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which path do I take?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#words-used-in-this-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words used in this guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-without-cloning-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install without cloning the repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install without cloning the repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-download-the-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1. Download the files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-write-the-settings-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2. Write the settings file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-start-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Start it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-check-that-it-is-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4. Check that it is ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#loopback-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loopback only
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-your-neo4j" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect your Neo4j
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Connect your Neo4j">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-mapping-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The mapping file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-source-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-login-that-can-only-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A login that can only read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-demo-does-not-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the demo does not verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-readiness-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The readiness limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switch-the-ai-features-on-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch the AI features on (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rotate-a-sources-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotate a source's login
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-a-source-is-pointed-at-another-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a source is pointed at another database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retention
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try-it-on-demo-data-path-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try it on demo data (path B)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-from-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build from source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roll-back-by-one-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roll back by one tag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something goes wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-and-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop and remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="install-neburyx-community">Install Neburyx Community<a class="headerlink" href="#install-neburyx-community" title="Permanent link">&para;</a></h1>
+<p>This guide puts Neburyx Community on your own machine with Docker Compose and connects it to your own Neo4j with a read-only login. It also covers what comes after: rotating a login, retention, upgrading and rolling back.</p>
+<h2 id="which-path-do-i-take">Which path do I take?<a class="headerlink" href="#which-path-do-i-take" title="Permanent link">&para;</a></h2>
+<p>Pick one. You do not need to clone the repository for the first two.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Who it is for</th>
+<th>What it needs</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Install on my own Neo4j</strong> (the default), no clone</td>
+<td>An analyst or an administrator who has a Neo4j 5 server and a read-only login for it</td>
+<td>Docker, <code>curl</code> and <code>openssl</code>; a Neo4j 5 server; <strong>no clone</strong></td>
+<td>A few minutes, most of it the download of the two images, which depends on your connection</td>
+</tr>
+<tr>
+<td><strong>B. I have no data yet: try Neburyx on demo data</strong>, no clone</td>
+<td>Anyone who wants to see Neburyx on data before pointing it at a graph of their own</td>
+<td>The install of path A, and a throwaway Neo4j that the page starts for you with one command; <strong>no clone</strong></td>
+<td>A few minutes on top of path A, most of it the download of the Neo4j image (about 1 GB)</td>
+</tr>
+<tr>
+<td><strong>C. Build from source</strong></td>
+<td>A developer, or a team that builds its own image</td>
+<td>Docker, <code>git</code> and <code>openssl</code>; <strong>a clone of the repository</strong></td>
+<td>The image build took about 40 seconds in one measured run, then the same start as path A</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Path A:</strong> go on to <a href="#install-without-cloning-the-repository">Install without cloning the repository</a>. It is also the way to start path B.</li>
+<li><strong>Path B:</strong> do steps 1 to 4 of path A (they need no Neo4j), then follow <a href="../try-with-demo-data/">Try Neburyx on demo data</a>. A bigger demo that starts its own graphs needs a clone: <a href="../demo-stack/">the demo stack</a>.</li>
+<li><strong>Path C:</strong> go on to <a href="#build-from-source">Build from source</a>. The one command to get the files is <code>git clone https://github.com/Neburyx/neburyx neburyx</code>.</li>
+</ul>
+<h2 id="words-used-in-this-guide">Words used in this guide<a class="headerlink" href="#words-used-in-this-guide" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Source:</strong> one Neo4j database that Neburyx reads. It is named in the mapping.</li>
+<li><strong>Mapping:</strong> the file <code>neburyx.yaml</code> that says where your Neo4j is and what the labels and properties of your graph mean. It holds no password.</li>
+<li><strong>Gate:</strong> the one checkpoint that every read of your Neo4j goes through. It checks, limits and records the read, and it runs only built-in templates and the read-only queries you write in your own mapping folder.</li>
+<li><strong>Domain pack:</strong> a ready-made mapping for one kind of graph (for example banking fraud), kept in <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md"><code>domain-packs</code></a>. You can copy one and change it.</li>
+<li><strong>Investigation:</strong> one saved piece of work on one source: the entity you started from, what you loaded, your filters and your notes.</li>
+<li><strong>Compose folder:</strong> the folder that holds <code>compose.yaml</code>. It is <code>neburyx-install</code> on path A and <code>deploy/compose</code> of the clone on path C. <strong>Every command in this guide runs in the Compose folder</strong> unless its step names another folder.</li>
+</ul>
+<h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Docker Engine 28 or later with Docker Compose 2.24 or later. Check with <code>docker version</code> and <code>docker compose version</code>. With an older Engine, other machines on the same network segment can reach a port published on <code>127.0.0.1</code>. The settings files in this guide are optional files, which older Compose versions refuse.</li>
+<li><code>openssl</code>, to make random passwords. macOS and most Linux systems have it. On Windows, use WSL, or make the values by hand as <a href="../compose-template/">the copy-and-paste page</a> says.</li>
+<li>Path A: <code>curl</code> (the same systems have it). Without it, use <a href="../compose-template/">the copy-and-paste page</a>. Path C: <code>git</code>.</li>
+<li>A Neo4j 5 server and a login for it, for the step <a href="#connect-your-neo4j">Connect your Neo4j</a>. You can install and start Neburyx first with no source and add the source afterwards.</li>
+<li>Port 8080 free on this machine, or another port that you set as <code>NEBURYX_PORT</code>.</li>
+<li>A mapping file that describes your graph. <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">The domain packs</a> explain how to write one.</li>
+</ul>
+<p>This guide was checked on macOS with Docker Desktop. It was not tried on Windows.</p>
+<h2 id="install-without-cloning-the-repository">Install without cloning the repository<a class="headerlink" href="#install-without-cloning-the-repository" title="Permanent link">&para;</a></h2>
+<p>Path A. You download three small files, write one settings file, and Compose pulls the published image <code>ghcr.io/neburyx/neburyx</code> at tag <code>0.2.2</code>. The files are those of the release <code>v0.2.2</code>, so they match that image.</p>
+<h3 id="step-1-download-the-files">Step 1. Download the files<a class="headerlink" href="#step-1-download-the-files" title="Permanent link">&para;</a></h3>
+<p><strong>Run in:</strong> your home folder. Open a terminal (on macOS, the Terminal app; Docker Desktop must be running) and, if it is not in your home folder, run <code>cd ~</code> first. Run this block <strong>once</strong>: it makes a folder called <code>neburyx-install</code> in your home folder and leaves you inside it. If that folder already exists it changes nothing and says so, so it cannot replace a mapping you edited; each download runs only if the one before it worked. Compose names the project <code>neburyx</code>, so a second copy of this folder on the same machine would share the first one's containers and database; keep one install on a machine, or set <code>COMPOSE_PROJECT_NAME</code> in each <code>.env</code> to a name of its own.</p>
+<pre><code class="language-bash">[ -e neburyx-install ] &amp;&amp; echo &quot;neburyx-install already exists: nothing was changed&quot; || {
+  mkdir -p neburyx-install/initdb neburyx-install/config &amp;&amp; cd neburyx-install \
+  &amp;&amp; curl -fsSLO https://raw.githubusercontent.com/Neburyx/neburyx/v0.2.2/deploy/compose/compose.yaml \
+  &amp;&amp; curl -fsSL -o initdb/10-roles.sql https://raw.githubusercontent.com/Neburyx/neburyx/v0.2.2/deploy/compose/initdb/10-roles.sql \
+  &amp;&amp; curl -fsSL -o config/neburyx.yaml https://raw.githubusercontent.com/Neburyx/neburyx/v0.2.2/deploy/compose/config/neburyx.example.yaml \
+  &amp;&amp; ls -R
+}
+</code></pre>
+<p><strong>You should see</strong> the three files and nothing else (the layout of <code>ls</code> differs between systems):</p>
+<pre><code class="language-text">compose.yaml
+config
+initdb
+
+./config:
+neburyx.yaml
+
+./initdb:
+10-roles.sql
+</code></pre>
+<p>What each file is: <code>compose.yaml</code> starts the database and the app; <code>initdb/10-roles.sql</code> makes the database's two roles the first time it starts; <code>config/neburyx.yaml</code> is the mapping, here the sample with no source. No file needs to be made executable. The reference list of every setting, <code>.env.example</code>, is at <code>https://raw.githubusercontent.com/Neburyx/neburyx/v0.2.2/deploy/compose/.env.example</code>; you do not need it to start.</p>
+<p><strong>If you cannot use <code>curl</code></strong> (for example on Windows without WSL), open <a href="../compose-template/">the copy-and-paste page</a> and save its first three blocks as files with the names it gives, then go on to step 2. (Its fourth block is the <code>.env</code> file for a reader who fills it in by hand; save it instead of running the command of step 2, never both.)</p>
+<h3 id="step-2-write-the-settings-file">Step 2. Write the settings file<a class="headerlink" href="#step-2-write-the-settings-file" title="Permanent link">&para;</a></h3>
+<p><strong>Run in:</strong> the Compose folder, <code>neburyx-install</code>. The block above left you there; if you opened a new terminal, or step 1 said that the folder already exists, run <code>cd ~/neburyx-install</code> first (<code>pwd</code> prints the folder you are in). <code>.env</code> begins with a dot, so Finder and <code>ls</code> hide it; <code>ls -a</code> shows it.</p>
+<p>This one command makes <code>.env</code> with random passwords and a cursor key, and names the published image:</p>
+<pre><code class="language-bash">[ -e .env ] &amp;&amp; echo &quot;.env exists; not overwritten&quot; || ( umask 077; cat &gt; .env &lt;&lt;EOF
+NEBURYX_DB_ADMIN_PASSWORD=$(openssl rand -hex 24)
+NEBURYX_DB_MIGRATION_PASSWORD=$(openssl rand -hex 24)
+NEBURYX_DB_APP_PASSWORD=$(openssl rand -hex 24)
+NEBURYX_CURSOR_KEY=$(openssl rand -base64 32)
+NEBURYX_IMAGE=ghcr.io/neburyx/neburyx
+NEBURYX_TAG=0.2.2
+EOF
+)
+</code></pre>
+<p><strong>You should see</strong> nothing printed, and a new file <code>.env</code> in the folder. If it prints <code>.env exists; not overwritten</code>, a <code>.env</code> is already there and was left as it is.</p>
+<p>The command refuses to touch a <code>.env</code> that already exists: Postgres sets its role passwords only when its volume is first made, so new passwords written over a running install would lock the app out of its own database, and a new cursor key would make open pages say "Start again". Changing a password after the first start is not done by this command. Never commit <code>.env</code>.</p>
+<p>The cursor key signs the cursors of paged lists. Keep the same key across restarts: with it, a page that a person has open can still load its next page after the API restarts; without it, that page says "Start again", and, with the AI features on, the keyed hashes of the parameters in the audit events of Ask runs differ from one start to the next, so two runs of one question cannot be matched across a restart. Never commit it.</p>
+<h3 id="step-3-start-it">Step 3. Start it<a class="headerlink" href="#step-3-start-it" title="Permanent link">&para;</a></h3>
+<p><strong>Run in:</strong> the Compose folder.</p>
+<pre><code class="language-bash">docker compose up --wait
+</code></pre>
+<p>The first start downloads two images, <code>ghcr.io/neburyx/neburyx:0.2.2</code> and <code>postgres:16.15</code>, so it takes longer than the next ones.</p>
+<p><strong>You should see</strong> a lot of log lines, then the command returns to your prompt. The last lines say <code>Container neburyx-api-1 Healthy</code>. During a first start the database may print a line that begins <code>ERROR:  relation "graphile_worker.migrations" does not exist</code>; it belongs to the first migration and is not a problem. Check that the command succeeded with <code>echo $?</code>, which prints <code>0</code>.</p>
+<p><code>up</code> stops before the database or the app starts if a password or the cursor key is missing or breaks its rule: the error at the end of its output names the service that failed. If <code>up</code> stops with an error that names a service after a setting, for example <code>service "NEBURYX_CURSOR_KEY-base64-of-at-least-32-bytes" didn't complete successfully</code>, run <code>docker compose logs NEBURYX_CURSOR_KEY-base64-of-at-least-32-bytes</code> with that service's name: it says what is wrong with the setting and how to make a valid one. Those services run once and then show as <code>Exited (0)</code> in <code>docker ps -a</code>: that is normal.</p>
+<h3 id="step-4-check-that-it-is-ready">Step 4. Check that it is ready<a class="headerlink" href="#step-4-check-that-it-is-ready" title="Permanent link">&para;</a></h3>
+<p><strong>Run in:</strong> any folder.</p>
+<pre><code class="language-bash">curl http://127.0.0.1:8080/readyz
+</code></pre>
+<p><strong>You should see</strong> <code>{"status":"ready","checks":{"database":"ok","migrations":"ok"},"sources":{"reachable":0,…</code> and so on. (Without <code>curl</code>, open <code>http://127.0.0.1:8080/readyz</code> in a browser.) Then open <code>http://127.0.0.1:8080</code> in a browser. With the <code>sources: []</code> mapping you downloaded, the page is titled "Investigations", carries the tag "No sign-in", says "No source connected" and "No investigations yet". Nothing is wrong: the next sections add your source. If you have no Neo4j of your own yet, go on with <a href="../try-with-demo-data/">Try Neburyx on demo data</a> instead. If you set <code>NEBURYX_PORT</code>, use that port in both places.</p>
+<h2 id="loopback-only">Loopback only<a class="headerlink" href="#loopback-only" title="Permanent link">&para;</a></h2>
+<p>The install publishes the API on <code>127.0.0.1</code> only: other machines cannot reach it, and Postgres publishes nothing. As shipped the app has no sign-in, so <strong>do not change the published address</strong>. <a href="../identity/">Set up sign-in</a> turns sign-in on, on a fresh application database. Neburyx cannot see how Docker publishes its port, so it cannot warn you if you change it.</p>
+<p>Confirm it. <strong>Run in:</strong> the Compose folder.</p>
+<pre><code class="language-bash">docker compose port api 8080
+</code></pre>
+<p><strong>You should see</strong> <code>127.0.0.1:8080</code> (or your <code>NEBURYX_PORT</code>). Any other address, such as <code>0.0.0.0</code>, means the app is open to your network: run <code>docker compose down</code>, put the compose file back as shipped and start again.</p>
+<h2 id="connect-your-neo4j">Connect your Neo4j<a class="headerlink" href="#connect-your-neo4j" title="Permanent link">&para;</a></h2>
+<p>A source is one Neo4j database, named in the mapping file. Neburyx reads it and never writes to it. Everything in this section runs in the Compose folder. You can do it after the install above has started with no source, and the install stays up while you do it.</p>
+<h3 id="the-mapping-file">The mapping file<a class="headerlink" href="#the-mapping-file" title="Permanent link">&para;</a></h3>
+<p>Open <code>config/neburyx.yaml</code> in the Compose folder with a text editor and replace its <code>sources: []</code> line with the block below (change the names to yours), or keep your mapping in another folder and set <code>NEBURYX_CONFIG_DIR</code> in <code>.env</code> to that folder; the file in it must be called <code>neburyx.yaml</code>. The folder is mounted read-only. <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">The domain packs</a> describe how to write the mapping. This is the smallest one that loads:</p>
+<pre><code class="language-yaml">sources:
+  - id: my-graph
+    uri: &quot;bolt://neo4j.internal.example:7687&quot;
+    database: neo4j
+    auth: { kind: basic, username_env: MY_GRAPH_USER, password_env: MY_GRAPH_PASSWORD }
+    entities:
+      - type: account
+        label: Account
+        stable_id: accountId
+</code></pre>
+<ul>
+<li><code>uri</code> is read <strong>inside the <code>api</code> container</strong>. <code>localhost</code> there is the container, not your machine. Give an address that the container can reach, and give an address, not a name that is slow to resolve (see <a href="#the-readiness-limit">The readiness limit</a>). For a Neo4j that runs on the same Mac as Docker Desktop, use <code>bolt://host.docker.internal:7687</code> (a name Docker Desktop gives to your machine; on Linux it is not set, so give the machine's own address).</li>
+<li>The login is never in the mapping. <code>username_env</code> and <code>password_env</code> name two variables, which you set in the next step.</li>
+</ul>
+<h3 id="the-source-login">The source login<a class="headerlink" href="#the-source-login" title="Permanent link">&para;</a></h3>
+<p><strong>Run in:</strong> the Compose folder. Put the two variables in a file named <code>source.env</code> next to <code>.env</code>. The command adds to the file, so that nothing already in it is lost; if it already holds these names, edit them instead:</p>
+<pre><code class="language-bash">( umask 077; touch source.env ) &amp;&amp; chmod 600 source.env &amp;&amp; cat &gt;&gt; source.env &lt;&lt;'EOF'
+
+MY_GRAPH_USER=neburyx_reader
+MY_GRAPH_PASSWORD=replace-with-the-password
+EOF
+</code></pre>
+<p><strong>Open <code>source.env</code> in a text editor now and replace both values with the real login</strong> (<code>replace-with-the-password</code> is a placeholder, not a password). Write each value as it is. A password that holds a <code>$</code>, a space or a <code>#</code> needs care: Compose reads a <code>$</code> in an env file as the start of a variable. Put such a value between single quotes (<code>MY_GRAPH_PASSWORD='pass$word'</code>), which Compose takes literally, or use a password of letters and digits. Never commit the file (git ignores it in a clone). <code>docker compose config</code> prints the values of this file once it exists, so never paste or share its output. Apply the change, together with the mapping you edited above (Compose does not notice a change inside the mounted mapping file by itself, so recreate the service):</p>
+<pre><code class="language-bash">docker compose up --wait --force-recreate api
+</code></pre>
+<p><strong>You should see</strong> the <code>api</code> service restart and the command return to your prompt. <code>curl http://127.0.0.1:8080/v1/sources</code> (or <code>http://127.0.0.1:8080/v1/sources</code> in a browser) then lists the source. If <code>source.env</code> is missing, or a variable it needs is not set, the API still starts, logs <code>source.credentials_missing</code> for that source and does not read it.</p>
+<h3 id="a-login-that-can-only-read">A login that can only read<a class="headerlink" href="#a-login-that-can-only-read" title="Permanent link">&para;</a></h3>
+<p>Give Neburyx a login that can read and nothing else. On a Neo4j that has roles, that is a role with access to the database, the right to traverse and read its graph, and the rights to list its indexes and constraints so the index checks can run. A Neo4j administrator makes it with the statements below, run on the Neo4j server in the database <code>system</code>: connect with <code>cypher-shell -d system</code>, or type <code>:use system</code> first in <code>cypher-shell</code> or Neo4j Browser. Neo4j refuses an administration command in a session on any other database. They grant read privileges only (replace <code>&lt;database&gt;</code> and the password):</p>
+<pre><code>CREATE ROLE neburyx_read_only;
+GRANT ACCESS ON DATABASE &lt;database&gt; TO neburyx_read_only;
+GRANT MATCH {*} ON GRAPH &lt;database&gt; TO neburyx_read_only;
+GRANT SHOW INDEX ON DATABASE &lt;database&gt; TO neburyx_read_only;
+GRANT SHOW CONSTRAINT ON DATABASE &lt;database&gt; TO neburyx_read_only;
+CREATE USER neburyx_reader SET PASSWORD 'replace-with-the-password' CHANGE NOT REQUIRED;
+GRANT ROLE neburyx_read_only TO neburyx_reader;
+</code></pre>
+<p>Neburyx never writes, but it does not take the login's word for it: <code>test-source</code> checks what the login can do. A login that holds any privilege beyond access, traverse, read, match, execute, load, and listing indexes and constraints is reported as one that can write.</p>
+<h3 id="check-the-source">Check the source<a class="headerlink" href="#check-the-source" title="Permanent link">&para;</a></h3>
+<p><strong>Run in:</strong> the Compose folder.</p>
+<pre><code class="language-bash">docker compose run --rm --no-deps api test-source --name my-graph
+</code></pre>
+<p><strong>You should see</strong> the server version, a summary of the mapping, whether the login can write, whether the mapping fits the source, and how the server counts the neighbors of each entity type, then an <code>Outcome:</code> line (<code>pass</code> or <code>warn</code>) and an exit code of 0. Read the <code>Read-only:</code> line <strong>and the <code>Login can write:</code> line under it</strong>. You want <code>Login can write: no</code>. <code>Login can write: yes</code> comes with <code>Outcome: warn</code> and exit code 0, so it does not stop anything: do not investigate your data until you have a login that can only read.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Read-only: privileges inspected</code></td>
+<td>The server listed the login's privileges. The next line, <code>Login can write: no</code> or <code>yes</code>, says what they allow.</td>
+</tr>
+<tr>
+<td><code>Read-only: not verified</code></td>
+<td>The server cannot list privileges, or the list could not be read. Nothing is claimed about the login.</td>
+</tr>
+<tr>
+<td><code>Read-only: write probe</code></td>
+<td>You ran <code>--write-probe</code>, which tries one write in a transaction that is always rolled back. Use it only in a test environment, never on a source you cannot afford to touch.</td>
+</tr>
+</tbody>
+</table>
+<p>The exit code is <code>0</code> for pass and warn, <code>1</code> for fail (and for a configuration or database problem), and <code>2</code> for a usage error or a source name that is not in the mapping.</p>
+<p>If it does not work:</p>
+<table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>The source passed or warned. Read the <code>Mapping checks:</code> lines for any warning.</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>The check failed, or the configuration or the database could not be read. Read the <code>Reason:</code> line: a refused sign-in means the values in <code>source.env</code>; an unreachable source means the <code>uri</code> (an address the container can reach); a mapping finding names the part of the mapping to fix.</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>A usage error, or a source name that is not in the mapping file. Check the name after <code>--name</code> against the <code>id</code> in <code>config/neburyx.yaml</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>When the check passes, refresh the app in your browser, open <strong>Search</strong>, choose the source and search for an ID you know is in your graph (a value of the property you gave as <code>stable_id</code>, or of a property you listed as searchable). If nothing is found, the mapping does not yet describe what the graph holds: <a href="../mapping-guide/">the mapping guide</a> says how to check each key.</p>
+<h3 id="what-the-demo-does-not-verify">What the demo does not verify<a class="headerlink" href="#what-the-demo-does-not-verify" title="Permanent link">&para;</a></h3>
+<p>The Community demo prints <code>Read-only: not verified</code> for both of its sources. Neo4j Community cannot list privileges, and the demo's logins are ordinary logins that can write. The product only reads, but the demo does not prove that a login cannot write, and this guide claims nothing more for it. A source on a server that lists privileges reports what it found. On Community the start also logs an info line (level 30) <code>source.read_failed</code> with <code>UnsupportedAdministrationCommand</code> for each source (<code>docker compose logs api</code> shows it): the start check asks for the login's privileges, the server refuses, and Neburyx goes on with <code>not verified</code>. That is expected.</p>
+<h3 id="the-readiness-limit">The readiness limit<a class="headerlink" href="#the-readiness-limit" title="Permanent link">&para;</a></h3>
+<p><code>/readyz</code> allows 2 seconds for its check of the database. The API looks the database name up once and keeps the address, so a database name that is slow to resolve (a <code>.local</code> name can take about 5 seconds on macOS) costs one lookup at start and <code>/readyz</code> stays ready; a start or a <code>neburyx migrate</code> that cannot open a connection within 10 seconds stops and says the name lookup or the connection took too long. In this install the database is <code>db</code>, so a slow name does not arise. To change them, set <code>NEBURYX_READINESS_LIMIT_MS</code> (500 to 60000, for <code>/readyz</code>) or <code>NEBURYX_DATABASE_CONNECT_TIMEOUT_MS</code> (1000 to 120000, for a connection; the <code>migrate</code> service reads it too) in <code>.env</code>: the compose file passes both on, and an empty value counts as not set. The <a href="https://github.com/Neburyx/neburyx/blob/main/services/api/README.md">API README</a> (<em>Probes</em>) describes them. A source's <code>uri</code> is a different path: give it an address, as above.</p>
+<h2 id="switch-the-ai-features-on-optional">Switch the AI features on (optional)<a class="headerlink" href="#switch-the-ai-features-on-optional" title="Permanent link">&para;</a></h2>
+<p>Nothing here is needed to run Neburyx. Ask, the assistant and the AI case summary are unavailable until you give an AI provider a key; the agent's plan run needs no key. With an Anthropic key, Ask, the assistant and the AI case summary can run; each needs a little more than the key. The steps, in the Compose folder:</p>
+<ol>
+<li>Put <code>NEBURYX_ASK_API_KEY=&lt;your key&gt;</code> in <code>source.env</code> (mode 0600; not in <code>.env</code>, which never reaches the <code>api</code> service).</li>
+<li>Make the Ask folder (it may be empty): <code>mkdir -p config/ask</code>. Without it the <code>api</code> service stops at start and <code>docker compose logs api</code> names <code>NEBURYX_ASK_MAPPING_FOLDER</code>. A source gets its Ask files in <code>config/ask/&lt;source id&gt;/</code> (<code>classification.md</code> and <code>intents.json</code>; the packs under <code>domain-packs/&lt;pack&gt;/ask/</code> have working ones to copy), and once the mapping has a source, the folder must hold a subfolder for at least one of them.</li>
+<li>For the summary only: make its token key under <code>config/</code> and name it in <code>source.env</code>.</li>
+<li>Recreate the two services that read <code>source.env</code>: <code>docker compose up --wait --force-recreate migrate api</code>.</li>
+</ol>
+<p><a href="../ai-preview/#first-run-with-one-anthropic-key">First run with one Anthropic key</a> gives each step in full, what <code>GET /v1/ai/status</code> then says, and what you see when the key is wrong. The agent's plan run needs no key.</p>
+<h2 id="rotate-a-sources-login">Rotate a source's login<a class="headerlink" href="#rotate-a-sources-login" title="Permanent link">&para;</a></h2>
+<p>Rotating the login of a source needs a restart of the <code>api</code> container, because it reads the login when it starts.</p>
+<ol>
+<li>On your Neo4j, create the new login with the same role as the old one (see <a href="#a-login-that-can-only-read">A login that can only read</a>).</li>
+<li>Put the new values in <code>source.env</code>.</li>
+<li>Recreate the container: <code>docker compose up --wait --force-recreate api</code>.</li>
+<li>Check it: <code>docker compose run --rm --no-deps api test-source --name my-graph</code>. A wrong value shows as <code>Outcome: fail</code> with <code>Reason: The source refused the sign-in.</code></li>
+<li>Only then revoke the old login on your Neo4j.</li>
+</ol>
+<p>The cursor key is kept, so a page that a person has open still loads its next page after the recreate.</p>
+<h2 id="if-a-source-is-pointed-at-another-database">If a source is pointed at another database<a class="headerlink" href="#if-a-source-is-pointed-at-another-database" title="Permanent link">&para;</a></h2>
+<p>If you change a source's <code>uri</code> or <code>database</code> in the mapping, its investigations open read-only until you confirm the change, so that none quietly shows another graph. After you test the new connection with <code>test-source</code>, confirm it:</p>
+<pre><code class="language-bash">docker compose run --rm --no-deps api source rebind my-graph --confirm my-graph
+</code></pre>
+<p>What a person sees meanwhile, and what the command checks, is in <a href="../source-rebind/">source-rebind.md</a>.</p>
+<h2 id="retention">Retention<a class="headerlink" href="#retention" title="Permanent link">&para;</a></h2>
+<p>How long deleted investigations stay restorable and how long export files are kept are set by an optional <code>retention</code> block in the mapping file:</p>
+<pre><code class="language-yaml">retention:
+  deleted_investigations_days: 30
+  exports_days: 7
+</code></pre>
+<p>The defaults are 30 and 7 days, and each takes 1 to 365. A value that is out of range or of the wrong type stops the API at start and names the key. A change applies to what is deleted after the API restarts. See <a href="../configuration/">configuration.md</a>.</p>
+<h2 id="try-it-on-demo-data-path-b">Try it on demo data (path B)<a class="headerlink" href="#try-it-on-demo-data-path-b" title="Permanent link">&para;</a></h2>
+<p>You have installed Neburyx and have no Neo4j of your own to connect yet. <a href="../try-with-demo-data/">Try Neburyx on demo data</a> starts a throwaway Neo4j with one command, loads a few hundred synthetic nodes into it with one script, points the install you just made at it and walks you through an investigation. It needs no clone. It changes nothing in your own Neo4j, because it does not touch it.</p>
+<p>Once an investigation opens, <a href="../guide/">the user guide</a> shows how to read it, task by task.</p>
+<h2 id="build-from-source">Build from source<a class="headerlink" href="#build-from-source" title="Permanent link">&para;</a></h2>
+<p>Path C. You clone the repository, build the image yourself and run it with the same compose file.</p>
+<p><strong>Run in:</strong> any folder where you want the clone to live. This makes a folder called <code>neburyx</code>:</p>
+<pre><code class="language-bash">git clone https://github.com/Neburyx/neburyx neburyx
+cd neburyx
+</code></pre>
+<p><strong>Run in:</strong> <code>neburyx</code>, the repository root. This builds the image and names it <code>neburyx</code>:</p>
+<pre><code class="language-bash">docker build -f deploy/docker/Dockerfile -t neburyx .
+docker image ls neburyx
+</code></pre>
+<p><strong>You should see</strong> build output, then a table with one row whose repository is <code>neburyx</code> and whose tag is <code>latest</code>. The build took about 40 seconds in one measured run.</p>
+<p><strong>Run in:</strong> <code>neburyx</code>. This goes to the Compose folder of the clone, makes the mapping file (git ignores it, so your mapping is never committed) and writes the settings file:</p>
+<pre><code class="language-bash">cd deploy/compose
+[ -e config/neburyx.yaml ] || cp config/neburyx.example.yaml config/neburyx.yaml
+[ -e .env ] &amp;&amp; echo &quot;.env exists; not overwritten&quot; || ( umask 077; cat &gt; .env &lt;&lt;EOF
+NEBURYX_DB_ADMIN_PASSWORD=$(openssl rand -hex 24)
+NEBURYX_DB_MIGRATION_PASSWORD=$(openssl rand -hex 24)
+NEBURYX_DB_APP_PASSWORD=$(openssl rand -hex 24)
+NEBURYX_CURSOR_KEY=$(openssl rand -base64 32)
+EOF
+)
+</code></pre>
+<p>The settings file names no image: Compose then runs the image <code>neburyx</code> at the tag <code>latest</code>, which is the one you just built. The same refusal to overwrite a <code>.env</code> holds as in path A, for the same reason, and the same cursor-key rule.</p>
+<p>To fill <code>.env</code> in by hand instead of the command above, run <code>cp .env.example .env</code> and <code>chmod 600 .env</code> in the Compose folder, then make the values with <code>openssl rand -hex 24</code> (run it three times, one for each password; letters and digits only, because the passwords are put into connection strings) and <code>openssl rand -base64 32</code> (the cursor key). Leave <code>NEBURYX_IMAGE</code> and <code>NEBURYX_TAG</code> commented out, as the file has them.</p>
+<p>Then run steps 3 and 4 of path A above, in <code>neburyx/deploy/compose</code>. Without the build, or with the image under another name, Compose says it cannot find <code>neburyx:latest</code>.</p>
+<p>To run the published image from a clone instead, skip the build and add <code>NEBURYX_IMAGE=ghcr.io/neburyx/neburyx</code> and <code>NEBURYX_TAG=0.2.2</code> to <code>.env</code>.</p>
+<h2 id="upgrade">Upgrade<a class="headerlink" href="#upgrade" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder, except where a block says otherwise.</p>
+<p><em>Path A (published image).</em> Each release has its own tag. To upgrade to a newer one, download <code>compose.yaml</code> of that release again (the same address as in step 1 with the new tag in place of <code>v0.2.2</code>; the other files of the folder stay as they are, and the database keeps its data: what is in <code>initdb</code> runs only when the database is first made, so an install that has <code>initdb/10-roles.sh</code> from an earlier release needs no change there), set <code>NEBURYX_TAG</code> in <code>.env</code> to the new tag without the <code>v</code>, and run:</p>
+<pre><code class="language-bash">docker compose up --wait
+</code></pre>
+<p><em>Path C (your own build).</em> Build the new image with a tag of your own, so that the earlier one stays: go to the repository root, update the clone, build, and come back (here with the tag <code>0.3.0</code> as an example):</p>
+<pre><code class="language-bash">cd ../..
+git pull
+docker build -f deploy/docker/Dockerfile -t neburyx:0.3.0 .
+cd deploy/compose
+</code></pre>
+<p>Then set <code>NEBURYX_TAG</code> in <code>.env</code> to that tag and run the same command as above.</p>
+<p>The database migrations run before the API starts. Where the AI code is loaded (a provider key is set and Ask or the summary is on, or the older preview switch is on), they include the enterprise migrations, which are applied last and recorded in their own history; the <code>migrate</code> service reads the same provider key, on/off settings, mapping and <code>NEBURYX_PROFILE</code> as the <code>api</code> service, so with only one of the two older switch settings <code>migrate</code> stops first and says which is missing (see <a href="https://github.com/Neburyx/neburyx/blob/main/deploy/compose/README.md">the compose README</a>). If an enterprise migration fails, the others of that run stay applied. <a href="../ai-preview/">Switch the AI features on</a> says how to set them up.</p>
+<h2 id="roll-back-by-one-tag">Roll back by one tag<a class="headerlink" href="#roll-back-by-one-tag" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder. Set <code>NEBURYX_TAG</code> back to the previous tag (on path A, put the <code>compose.yaml</code> of that release back too) and run <code>docker compose up --wait</code> again. The older image's migrate step accepts a database that has migrations it does not ship: it applies only what is pending, prints <code>nothing to apply</code> when nothing is, and never undoes a migration.</p>
+<ul>
+<li>Going back one tag is supported. Going back further is not: the command cannot tell how far back an image is, so it accepts any, but compatibility is promised for the previous tag only.</li>
+<li>A migration file of the older image that is not applied yet but sorts before one that is applied is refused: the run stops, names the file and applies nothing, because it would run after migrations that on every other database run after it.</li>
+<li>From 0.2.2 the previous tag is 0.2.1. 0.2.2 changes no migration (it changes the web app, two log levels, the role script of a new install and the documentation), so its database is the one 0.2.1 makes; going back to 0.2.1 was not run by hand for this release.</li>
+<li>From 0.2.1 the previous tag was 0.2.0. 0.2.1 changed no migration and no behaviour of the product, so its database was the one 0.2.0 makes; going back to 0.2.0 was not run by hand for that release.</li>
+<li>From 0.2.0 the previous tag was 0.1.0. Going back to it was run by hand: a stack started on 0.1.0 with its own mapping, upgraded to 0.2.0 and put back on 0.1.0 kept its saved work, and the migrate step printed <code>nothing to apply</code>. Exports, saved patterns, evidence packs, sign-in accounts and saved property filters were not tried. The 0.1.0 image refuses a mapping that uses keys added since it (for example <code>description</code>, <code>analysis_role</code>, <code>screening</code> and <code>property_display</code>): remove them before going back, as <a href="../mapping-guide/">the mapping guide</a> says for <code>property_display</code>.</li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Permanent link">&para;</a></h2>
+<p>Run each fix in the Compose folder.</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step 1 says <code>neburyx-install already exists: nothing was changed</code>, but an earlier try stopped at a failed download</td>
+<td>The folder is half made and holds nothing of yours yet. Go back to your home folder with <code>cd ~</code>, check with <code>ls -R neburyx-install</code> that you changed nothing in it, remove it with <code>rm -rf neburyx-install</code> and run the block again.</td>
+</tr>
+<tr>
+<td><code>curl: (22) The requested URL returned error: 404</code> in step 1</td>
+<td>The address is wrong or the tag does not exist. Copy the line again from this page; each address names the tag <code>v0.2.2</code>.</td>
+</tr>
+<tr>
+<td><code>up</code> stops with <code>set NEBURYX_… in the .env file</code></td>
+<td><code>.env</code> is missing or a value is empty. Compose reads <code>.env</code> from the folder you run it in: change to the Compose folder, and write <code>.env</code> as in step 2.</td>
+</tr>
+<tr>
+<td><code>up</code> stops and names a service after a setting, such as <code>NEBURYX_CURSOR_KEY-base64-of-at-least-32-bytes</code></td>
+<td>That setting breaks its rule. Run <code>docker compose logs</code> with the service's name: it says what is wrong and how to make a valid value.</td>
+</tr>
+<tr>
+<td>The <code>db</code> service keeps restarting (<code>exited with code 126</code>), its log says <code>bad interpreter: Permission denied</code>, and <code>migrate</code> says <code>the database could not be reached</code></td>
+<td>You are using the script <code>initdb/10-roles.sh</code> of release 0.2.0 or 0.2.1, which has to be executable. Run <code>chmod +x initdb/10-roles.sh</code> (or take <code>initdb/10-roles.sql</code> of a later release instead and delete the script), then <code>docker compose down -v</code> (this removes the half-made database, which holds nothing yet) and <code>docker compose up --wait</code>. Running <code>up</code> again alone does not help: the database was already half made.</td>
+</tr>
+<tr>
+<td><code>pull access denied</code> or <code>manifest unknown</code> for the image</td>
+<td>On path A, check <code>NEBURYX_IMAGE</code> and <code>NEBURYX_TAG</code> in <code>.env</code> against step 2. On path C, the image was not built, or has another name: build it as above.</td>
+</tr>
+<tr>
+<td>Port 8080 is in use</td>
+<td>Set <code>NEBURYX_PORT</code> in <code>.env</code> to a free port, run <code>docker compose up --wait</code> again and open that port.</td>
+</tr>
+<tr>
+<td><code>up</code> refuses the optional settings file, or an option it does not know</td>
+<td>Your Compose is older than 2.24. Upgrade Docker Compose.</td>
+</tr>
+<tr>
+<td>A service did not become healthy</td>
+<td><code>docker compose ps</code> shows which one; <code>docker compose logs api</code>, with that service's name in place of <code>api</code>, says why.</td>
+</tr>
+<tr>
+<td><code>/readyz</code> answers but your source is listed as unreachable</td>
+<td>Run <a href="#check-the-source"><code>test-source</code></a> and read its <code>Reason:</code> line.</td>
+</tr>
+<tr>
+<td>You want to start over</td>
+<td><code>docker compose down -v</code> in the Compose folder removes this install's containers and its database. It cannot be undone.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stop-and-remove">Stop and remove<a class="headerlink" href="#stop-and-remove" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder. <code>docker compose stop</code> stops the stack and keeps everything; start it again with <code>docker compose up --wait</code>. <code>docker compose down</code> stops and removes the containers and keeps the database and the export files. <code>docker compose down -v</code> also removes them. Do not use <code>-v</code> to upgrade or roll back.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../try-with-demo-data/" class="md-footer__link md-footer__link--next" aria-label="Next: Try with demo data">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Try with demo data
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 &middot; <a href="https://github.com/Neburyx/neburyx">Source on GitHub</a> &middot; <a href="https://github.com/Neburyx/neburyx/releases/latest">Latest release</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

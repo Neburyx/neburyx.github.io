@@ -1,0 +1,2370 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+      
+      
+      
+        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/try-with-demo-data/">
+      
+      
+        <link rel="prev" href="../install/">
+      
+      
+        <link rel="next" href="../compose-template/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Try with demo data - Neburyx documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#try-neburyx-on-demo-data" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Neburyx documentation" class="md-header__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neburyx documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Try with demo data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neburyx documentation" class="md-nav__button md-logo" aria-label="Neburyx documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neburyx documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Neburyx/neburyx" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Neburyx/neburyx
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try with demo data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-choose-a-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1. Choose a pack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-start-a-throwaway-neo4j" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2. Start a throwaway Neo4j
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-load-the-demo-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Load the demo data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-point-neburyx-at-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4. Point Neburyx at it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-open-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5. Open the app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walk-through-the-banking-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk through the banking data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walk-through-the-insurance-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk through the insurance data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something goes wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-a-question-of-this-data-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask a question of this data (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clean up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-bigger-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A bigger demo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compose-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install without cloning, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-seed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo data, the files to copy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The demo stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-locally/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run it locally
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neburyx user guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-neburyx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Neburyx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtered-expansion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtered expansion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layouts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layouts and physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-definition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pattern definition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aml-typologies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AML typologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch the AI features on
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watchlists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Watchlists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-lookup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audit-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-rebind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A source pointed at another database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source state with several API copies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../query-timeout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query timeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cancellation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling a request
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuit breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concurrency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrency limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fuzz-suite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input fuzz suite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/supernode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supernode benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ranked-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranking the neighbors of a supernode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/ai-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/audit-durable-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Durable audit of a read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kit-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kit artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding guidelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unused-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding unused code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Working on the documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../all-pages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All pages, with a line on each
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-choose-a-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1. Choose a pack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-start-a-throwaway-neo4j" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2. Start a throwaway Neo4j
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-load-the-demo-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3. Load the demo data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-point-neburyx-at-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4. Point Neburyx at it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-open-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5. Open the app
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walk-through-the-banking-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk through the banking data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walk-through-the-insurance-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk through the insurance data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-something-goes-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If something goes wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ask-a-question-of-this-data-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask a question of this data (optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clean up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-bigger-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A bigger demo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="try-neburyx-on-demo-data">Try Neburyx on demo data<a class="headerlink" href="#try-neburyx-on-demo-data" title="Permanent link">&para;</a></h1>
+<p>Path B. You have installed Neburyx but have no graph to point it at yet. This page gives you one: a few hundred made-up nodes that you load into a <strong>throwaway</strong> Neo4j with one script. Then it walks you through the data in the app. Nothing here is real, and nothing here touches a Neo4j of your own.</p>
+<p>You need no clone of the repository. You do four things: start a throwaway Neo4j, load the demo data into it, point Neburyx at it, and open the app.</p>
+<p><strong>Before you start.</strong></p>
+<ul>
+<li>Neburyx runs, from steps 1 to 4 of <a href="../install/#install-without-cloning-the-repository">path A of the install guide</a>. They need no Neo4j. The folder you made there, <code>neburyx-install</code> in your home folder, is the <strong>Compose folder</strong>. Every command on this page runs in it: in a new terminal, start with <code>cd ~/neburyx-install</code>.</li>
+<li>As installed, the app has no sign-in and answers on <code>127.0.0.1</code> only, so only this machine reaches it (<a href="../install/#loopback-only">Loopback only</a> shows how to check). Nothing on this page changes that, and all the data is made up.</li>
+<li>Docker, <code>curl</code> and <code>openssl</code>, as in the install guide.</li>
+<li>Room for one more image: the Neo4j image is about 1 GB.</li>
+<li><strong>A fresh install with the standard settings.</strong> Use this page only on the install you made in steps 1 to 4 of path A and have not changed: no source of your own yet, no sign-in, no AI settings and no custom mapping folder. Step 4 replaces the mapping file <code>config/neburyx.yaml</code> (it keeps the sample as <code>neburyx.yaml.before</code>, and the clean-up puts it back). If your install holds anything of yours, do not use it for this page.</li>
+</ul>
+<p><strong>Words used here.</strong> A <strong>throwaway Neo4j</strong> is a database for trying only: it keeps nothing when you remove it. The <strong>script</strong> is a file of statements that <code>cypher-shell</code>, the Neo4j command line, runs to create the data. A <strong>pack</strong> is a ready-made mapping for one kind of graph; this page uses one of two, banking fraud or insurance claims. The <strong>mapping</strong> is the file that tells Neburyx what the labels and properties of the graph mean. A <strong>source</strong> is one Neo4j database that Neburyx reads. An <strong>investigation</strong> is one saved piece of work on one source. <a href="../install/#words-used-in-this-guide">The install guide</a> says more.</p>
+<h2 id="step-1-choose-a-pack">Step 1. Choose a pack<a class="headerlink" href="#step-1-choose-a-pack" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder, <code>neburyx-install</code>.</p>
+<p>For the banking pack (accounts, devices, addresses, payments), run:</p>
+<pre><code class="language-bash">PACK=banking-fraud
+GRAPH=demo-banking-graph
+</code></pre>
+<p>For the insurance pack (claims, claimants, phones, addresses), run these two lines instead:</p>
+<pre><code class="language-bash">PACK=insurance-claims
+GRAPH=demo-insurance-graph
+</code></pre>
+<p><strong>You should see</strong> nothing printed. These two lines set shell variables that the next steps use, so use the <strong>same terminal</strong> until you reach the end of the page. If you open a new one, <code>cd ~/neburyx-install</code>, run your two lines again, and read <a href="#if-something-goes-wrong">If something goes wrong</a> for the password.</p>
+<h2 id="step-2-start-a-throwaway-neo4j">Step 2. Start a throwaway Neo4j<a class="headerlink" href="#step-2-start-a-throwaway-neo4j" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder.</p>
+<pre><code class="language-bash">NET=$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}' &quot;$(docker compose ps -q api)&quot;)
+echo &quot;network: $NET&quot;
+</code></pre>
+<p><strong>You should see</strong> <code>network: neburyx_default</code>. It is the network of your install (another name only if you set <code>COMPOSE_PROJECT_NAME</code>). If it prints nothing after <code>network:</code>, the install is not running: start it (<code>docker compose up --wait</code>) and run the block again. Then start Neo4j:</p>
+<pre><code class="language-bash">NEO4J_PW=$(openssl rand -hex 16); READY=no
+if docker run -d --name &quot;$GRAPH&quot; --network &quot;$NET&quot; -e NEO4J_AUTH=&quot;neo4j/$NEO4J_PW&quot; neo4j:5.26; then
+  for i in $(seq 1 45); do docker exec &quot;$GRAPH&quot; cypher-shell -u neo4j -p &quot;$NEO4J_PW&quot; &quot;RETURN 1&quot; &gt;/dev/null 2&gt;&amp;1 &amp;&amp; READY=yes &amp;&amp; break; sleep 2; done
+fi
+echo &quot;Neo4j ready: $READY&quot;
+</code></pre>
+<p><strong>You should see</strong> a long container ID, then, after the first download and about half a minute of start-up, <code>Neo4j ready: yes</code>. If <code>docker run</code> printed an error (for example that the name is in use), no readiness check runs and the last line says <code>Neo4j ready: no</code>: read the error and see <a href="#if-something-goes-wrong">If something goes wrong</a>. If the line says <code>no</code> after about two minutes and <code>docker run</code> printed no error, run <code>docker logs "$GRAPH"</code> to see why, then wait and check again with this (it prints the result, like the block above):</p>
+<pre><code class="language-bash">READY=no; for i in $(seq 1 45); do docker exec &quot;$GRAPH&quot; cypher-shell -u neo4j -p &quot;$NEO4J_PW&quot; &quot;RETURN 1&quot; &gt;/dev/null 2&gt;&amp;1 &amp;&amp; READY=yes &amp;&amp; break; sleep 2; done; echo &quot;Neo4j ready: $READY&quot;
+</code></pre>
+<p>Do not go on until it says <code>yes</code>.</p>
+<p>What the lines do:</p>
+<ul>
+<li><code>NEO4J_PW</code> is a random password for this database. It lives in your terminal and, in step 4, in <code>source.env</code>.</li>
+<li><code>--name "$GRAPH"</code>: the pack's mapping reaches its Neo4j at <code>bolt://demo-banking-graph:7687</code> (banking) or <code>bolt://demo-insurance-graph:7687</code> (insurance), so the container must have that name.</li>
+<li><code>--network "$NET"</code> puts the container on the network that your install made, so the app can reach it. Nothing is published to your machine.</li>
+<li><code>neo4j:5.26</code> is the Neo4j image that the repository's own demo and tests use. It is for <strong>trying only</strong>: it has no password you chose and no backup. The image keeps its data in volumes of its own, and the clean-up step removes them together with the container (<code>docker rm -fv</code>). Do not use it for real data.</li>
+</ul>
+<h2 id="step-3-load-the-demo-data">Step 3. Load the demo data<a class="headerlink" href="#step-3-load-the-demo-data" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder. This downloads the script, runs it inside the throwaway Neo4j and counts the nodes. Each command runs only if the one before it worked:</p>
+<pre><code class="language-bash">curl -fsSL -o demo-data.cypher https://raw.githubusercontent.com/Neburyx/neburyx/v0.2.2/tools/demo-graph/seeds/$PACK.cypher \
+  &amp;&amp; docker exec -i &quot;$GRAPH&quot; cypher-shell -u neo4j -p &quot;$NEO4J_PW&quot; &lt; demo-data.cypher \
+  &amp;&amp; docker exec &quot;$GRAPH&quot; cypher-shell -u neo4j -p &quot;$NEO4J_PW&quot; &quot;MATCH (n) RETURN count(n) AS nodes&quot;
+</code></pre>
+<p><strong>You should see</strong> nothing from the load itself, which takes a few seconds, and then:</p>
+<pre><code class="language-text">nodes
+192
+</code></pre>
+<p>for the banking pack, or <code>266</code> for the insurance pack. Go on only when the count is right. The script was made by the repository's generator from a small definition, so it is the same every time; the dates in it are written as distances from the moment you run it, so the newest records are as new as your run.</p>
+<p>You can run the script again against this throwaway database: it merges every node by its ID, and every relationship by its ID or, where the pack gives that type none, by its two ends, so a second run adds nothing and moves the dates to the new time. It writes nothing but the nodes and relationships of the pack and the constraints and indexes the app needs. <strong>Run it only on an empty throwaway database like this one</strong>, never on a Neo4j of your own: it would change any record that has one of its IDs. If you cannot use <code>curl</code>, <a href="../demo-seed/">the page of copies</a> holds the script in full to copy and paste. The password is visible to other users of this machine for the moment the command runs, which is why this is for a throwaway database only.</p>
+<h2 id="step-4-point-neburyx-at-it">Step 4. Point Neburyx at it<a class="headerlink" href="#step-4-point-neburyx-at-it" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder. The first line replaces the sample mapping with the pack's mapping, the second writes the login of the throwaway Neo4j into <code>source.env</code> (the mapping names it as <code>DEMO_NEO4J_USER</code> and <code>DEMO_NEO4J_PASSWORD</code>, and holds no password), and the third applies both:</p>
+<pre><code class="language-bash">{ [ -e neburyx.yaml.before ] || { cp config/neburyx.yaml neburyx.yaml.before.part &amp;&amp; mv neburyx.yaml.before.part neburyx.yaml.before; }; } \
+  &amp;&amp; curl -fsSL -o config/neburyx.yaml https://raw.githubusercontent.com/Neburyx/neburyx/v0.2.2/domain-packs/$PACK/neburyx.yaml \
+  &amp;&amp; ( umask 077; T=; touch source.env &amp;&amp; T=$(mktemp ./.env.XXXXXX) \
+    &amp;&amp; { awk '!/^DEMO_NEO4J_/' source.env &gt; &quot;$T&quot; &amp;&amp; printf 'DEMO_NEO4J_USER=neo4j\nDEMO_NEO4J_PASSWORD=%s\n' &quot;$NEO4J_PW&quot; &gt;&gt; &quot;$T&quot; &amp;&amp; mv &quot;$T&quot; source.env; } \
+    || { [ -z &quot;$T&quot; ] || rm -f &quot;$T&quot;; false; } ) \
+  &amp;&amp; docker compose up --wait --force-recreate api
+</code></pre>
+<p>The first line keeps the sample mapping as <code>neburyx.yaml.before</code> in the Compose folder, outside <code>config/</code> (a copy made earlier is left alone, so you can run the step again; a copy that was cut short never gets that name), and every later line runs only if the one before it worked. The <code>source.env</code> line keeps anything already in the file, replaces earlier demo lines, ends the last line it keeps with a line break so the new lines never join it, works in a private temporary file of its own (<code>.env.XXXXXX</code>, made by <code>mktemp</code>, which it removes on failure) and leaves <code>source.env</code> as it was if anything fails. The last line recreates the <code>api</code> service, because Compose does not notice a change inside the mounted mapping file by itself.</p>
+<p><strong>You should see</strong> the <code>api</code> service restart and the command return to your prompt. Check the source:</p>
+<pre><code class="language-bash">curl http://127.0.0.1:8080/v1/sources
+</code></pre>
+<p>(Without <code>curl</code>, open <code>http://127.0.0.1:8080/v1/sources</code> in a browser.) <strong>You should see</strong> one item, <code>banking-demo</code> or <code>insurance-demo</code>, with <code>"state":"connected"</code> and <code>"synthetic":true</code>, and inside its <code>lastTest</code> the line <code>"readOnlyCheck":"not-verified"</code>. If <code>lastTest</code> is <code>null</code>, wait a few seconds and ask again. <code>not-verified</code> is expected here: Neo4j Community cannot list the privileges of a login, so Neburyx cannot prove that this login is read-only. It still only reads. If you set <code>NEBURYX_PORT</code>, use that port.</p>
+<h2 id="step-5-open-the-app">Step 5. Open the app<a class="headerlink" href="#step-5-open-the-app" title="Permanent link">&para;</a></h2>
+<p>Open <code>http://127.0.0.1:8080/search</code> in a browser. If you set <code>NEBURYX_PORT</code>, use that port.</p>
+<p><strong>You should see</strong> a page titled "Search results" with a search box, and a line that says <code>Searches only configured, indexed properties in banking-demo.</code> (or <code>insurance-demo</code>). The first page, <code>http://127.0.0.1:8080</code>, still says "No investigations yet" and "No source of your own connected": the app counts a source marked synthetic as not your own. That page has a search box for the demo source, which opens the same search page; or open the search page as above.</p>
+<h2 id="walk-through-the-banking-data">Walk through the banking data<a class="headerlink" href="#walk-through-the-banking-data" title="Permanent link">&para;</a></h2>
+<p>These are things the data was made to hold. Each is a question an investigator asks of a graph. Each example starts a <strong>new investigation</strong>: open <code>http://127.0.0.1:8080/search</code> again (the first page shows the first-run text while your only source is synthetic), type the ID and choose <strong>Open in graph</strong>. The first example says each step; the later ones say only what differs.</p>
+<p><strong>1. Start from an account.</strong> In the search box, type <code>AC-0000050</code> and press Enter. <strong>You should see</strong> one result under "Exact ID match (1)": <code>Account AC-0000050</code>. Choose <strong>Open in graph</strong>. The graph holds that one account.</p>
+<p><strong>2. Expand it.</strong> Click the account, then press <code>e</code> (or right-click it and choose <strong>Expand neighbors</strong>). <strong>You should see</strong> its devices, addresses and payments appear, joined by lines named for what they are (<code>USES_DEVICE</code>, <code>CONNECTS_FROM</code>, <code>INITIATED</code>). In the inspector, on the right, the <strong>Overview</strong> lists its relationship ends by type: 2 devices, 2 addresses and 11 transactions, each labelled <code>exact</code>. The line at the top left, for example <code>14 shown · ≥ 2 not yet retrieved (lower bound · …)</code>, says that something is left out; the figures you see depend on the day. An expansion reads a relationship type that has an observed time in the mapping (<code>USES_DEVICE</code>, <code>CONNECTS_FROM</code>, <code>INITIATED</code> and <code>TRANSFERRED_TO</code> in this pack) only for the last 7 days, so older records of those types stay out until you ask for them: <strong>Expand with filters…</strong> has a window field with <strong>All time</strong>. Types with no observed time (<code>HOLDS_ACCOUNT</code>, <code>PAID_TO</code>) are not limited. Nothing is hidden: the line says what is not retrieved and how it counted.</p>
+<p><strong>3. A group that shares a device.</strong> Six accounts, <code>AC-0000050</code> to <code>AC-0000055</code>, use one device, <code>DV-000010</code>, and one address, <code>ip-00010</code>. Search <code>DV-000010</code>, choose <strong>Open in graph</strong>, select the device and press <code>e</code>. <strong>You should see</strong> the six accounts around it. That is a group that shares a device: the sign that Neburyx's <code>shared-device</code> rule looks for. In the first account's inspector, the lines that start <code>Linked Account</code> and say <code>rule-derived</code> count the accounts reached through a shared device or address; a dashed line in the graph is derived by a rule, a solid one is stored in the source. To see the group from the account's side, open <code>AC-0000050</code> as in example 2, select it and press <strong>Show</strong> next to <code>Linked Account · 7 · rule-derived (shared-device)</code> in the inspector: it draws the seven accounts that share a device with it (the other five of the group, and two that use another device it uses).</p>
+<p><strong>4. A hub with more links than a page.</strong> Forty accounts use one device, <code>DV-000000</code>, which the data marks as shared. Search <code>DV-000000</code>, open it in the graph and select it. The line at the top left reads <code>1 shown · 40 not yet retrieved (exact)</code>: the count of 40 is exact. Press <code>e</code>. <strong>You should see</strong> a line like <code>26 shown · ≥ 15 not yet retrieved (lower bound · …)</code>: Neburyx loaded one page of 25 accounts and said that at least 15 more are left. It expands in pages and never fetches an unbounded neighborhood.</p>
+<p><strong>5. A loop of transfers.</strong> <code>AC-0000040</code> sends to <code>AC-0000041</code>, which sends to <code>AC-0000042</code>, which sends back to <code>AC-0000040</code>, within one hour. Search <code>AC-0000040</code>, open it in the graph, select it and press <code>e</code>. <strong>You should see</strong> <code>TRANSFERRED_TO</code> lines to <code>AC-0000041</code> and from <code>AC-0000042</code>. Select <code>AC-0000041</code> and press <code>e</code> to see the line on to <code>AC-0000042</code>: the three accounts form a loop.</p>
+<p><strong>6. Ask why a link is there.</strong> Open <code>AC-0000050</code> in a new investigation and expand it as in example 2. Right-click one of its <code>USES_DEVICE</code> lines and choose <strong>Why is this relationship here?</strong>. <strong>You should see</strong> the <strong>Relationship evidence</strong> panel: <code>Stored relationship</code>, the sentence "The source records this USES_DEVICE relationship from Account AC-0000050 to DV-000010." (or the other device), and under <strong>Supporting source records</strong> an ID that starts <code>SRC-UD-</code>. The link on that ID uses <code>events.example.test</code>, a name that is not real, so it opens nothing. In this data the <code>USES_DEVICE</code> and <code>CONNECTS_FROM</code> records carry such an ID; the other relationship types do not.</p>
+<p><strong>7. Keep your work.</strong> Choose <strong>Save</strong> at the top right of the investigation. A dialog <strong>Save investigation</strong> opens with a name already filled in; keep it or type your own (no customer names), and choose <strong>Save investigation</strong>. <strong>You should see</strong> the header change from <code>Unsaved</code> to <code>Saved</code> with a time in UTC, and the investigation on the <strong>Investigations</strong> page. It is stored in Neburyx's own database and holds which items are shown, your filters and your notes, not the data.</p>
+<h2 id="walk-through-the-insurance-data">Walk through the insurance data<a class="headerlink" href="#walk-through-the-insurance-data" title="Permanent link">&para;</a></h2>
+<p>Each example starts a new investigation: open <code>http://127.0.0.1:8080/search</code> again for each.</p>
+<ol>
+<li>Search <code>CT-00010</code>, open the claimant in the graph, select it and press <code>e</code>. <strong>You should see</strong> its address and its two phones, and the claims it filed in the last 7 days: it has three claims in all, and the 7-day window leaves out those filed earlier (use <strong>Expand with filters…</strong> and <strong>All time</strong> to read them). Three groups of four claimants share an address each: <code>CT-00010</code> to <code>CT-00013</code> live at <code>AD-00020</code>, <code>CT-00014</code> to <code>CT-00017</code> at <code>AD-00021</code>, <code>CT-00018</code> to <code>CT-00021</code> at <code>AD-00022</code>. Two groups of four share a phone: <code>CT-00010</code> to <code>CT-00013</code> reach <code>+1-555-000005</code> and <code>CT-00014</code> to <code>CT-00017</code> reach <code>+1-555-000006</code>.</li>
+<li>A hub with more links than a page: thirty claimants, <code>CT-00020</code> to <code>CT-00049</code>, reach one phone, <code>+1-555-000000</code>, which the data marks as shared. Search <code>+1-555-000000</code>, open it, select it and press <code>e</code>. <strong>You should see</strong> a page of 25 claimants and a line that says more are not retrieved.</li>
+<li>Claims carry dates in the last weeks (<code>filedOn</code>), so a question about recent filings finds data.</li>
+</ol>
+<h2 id="if-something-goes-wrong">If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker run</code> fails with <code>Conflict. The container name ... is already in use</code></td>
+<td>The names are <code>demo-banking-graph</code> and <code>demo-insurance-graph</code>. If an earlier try of this page left the container, remove it with <code>docker rm -fv "$GRAPH"</code> and run step 2 again. If you did not start it from this page, do not remove it: it is someone else's. Stop here and use path A with your own Neo4j, or ask whoever owns it.</td>
+</tr>
+<tr>
+<td><code>curl</code> fails with <code>404</code> or <code>The requested URL returned error: 404</code></td>
+<td>The tag in the address (<code>v0.2.2</code>) names a release that does not hold the file. Use <a href="../demo-seed/">the page of copies</a>: save its blocks as <code>demo-data.cypher</code> and <code>config/neburyx.yaml</code>.</td>
+</tr>
+<tr>
+<td><code>docker: Error response ... network neburyx_default not found</code></td>
+<td>The install is not running, or its project has another name. Start it (<code>docker compose up --wait</code>), or list the networks with <code>docker network ls</code> and use the one that ends <code>_default</code> and belongs to your install.</td>
+</tr>
+<tr>
+<td>Step 2 waits for more than two minutes</td>
+<td>Look at <code>docker logs "$GRAPH"</code>. Docker may be out of memory: give it more.</td>
+</tr>
+<tr>
+<td><code>The client is unauthorized due to authentication failure</code></td>
+<td><code>NEO4J_PW</code> is not the password of the container: you opened a new terminal. Read it back with <code>NEO4J_PW=$(grep '^DEMO_NEO4J_PASSWORD=' source.env \| cut -d= -f2)</code> if step 4 is done, or remove the container and start again from step 2.</td>
+</tr>
+<tr>
+<td><code>/v1/sources</code> lists the source with <code>"state":"unavailable"</code></td>
+<td><code>stateReason</code> says why. "The source could not be reached.": the app cannot reach the container; check that <code>docker network inspect "$NET"</code> lists it, and that <code>GRAPH</code> is the name in the mapping's <code>uri</code>. "The source refused the sign-in.": the login in <code>source.env</code> is not the container's password; see the row above. "The credentials named in the mapping are not set.": <code>source.env</code> lacks the two <code>DEMO_NEO4J_</code> lines; run step 4 again.</td>
+</tr>
+<tr>
+<td><code>/v1/sources</code> lists no source</td>
+<td>The <code>api</code> service did not restart with the new mapping. Run <code>docker compose up --wait --force-recreate api</code> in the Compose folder, and read <code>docker compose logs api</code>.</td>
+</tr>
+<tr>
+<td><code>docker compose logs api</code> shows an info line (level 30) <code>source.read_failed</code> with <code>UnsupportedAdministrationCommand</code></td>
+<td>Expected, and harmless: the throwaway Neo4j is a Community server, which refuses the start check's request for the login's privileges, so the source shows <code>not-verified</code>.</td>
+</tr>
+<tr>
+<td>The search finds nothing for <code>AC-0000050</code></td>
+<td>The script did not load: run the count in step 3 again.</td>
+</tr>
+<tr>
+<td>After a few days the expansions load fewer relationships</td>
+<td>The dates are distances from the time you ran the script, and the expansion reads 7 days. Run step 3's script again to move them.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ask-a-question-of-this-data-optional">Ask a question of this data (optional)<a class="headerlink" href="#ask-a-question-of-this-data-optional" title="Permanent link">&para;</a></h2>
+<p>With an Anthropic key, Ask can answer a question such as "Which accounts use the same device as account AC-0000050?" on this data. <a href="../ai-preview/#ask-on-the-demo-data-of-path-b-no-clone">Ask on the demo data of path B</a> gives the files and the steps; nothing on this page needs a key.</p>
+<h2 id="clean-up">Clean up<a class="headerlink" href="#clean-up" title="Permanent link">&para;</a></h2>
+<p><strong>Run in:</strong> the Compose folder, in the terminal where <code>GRAPH</code> is set (or set it again as in step 1). If you did the optional Ask section, first remove the question files it made (Ask refuses a folder for a source that no longer exists):</p>
+<pre><code class="language-bash">rm -rf config/ask/banking-demo config/ask/insurance-demo
+</code></pre>
+<p>Then put the sample mapping back, remove the demo login from <code>source.env</code> (and, if you did the optional Ask section, its AI settings, so that the next source you connect does not meet an Ask folder it does not have), recreate the app and, last, remove the throwaway Neo4j with its data and the copies of the demo files. Each line runs only if the one before it worked, and the copy of the sample mapping is the last thing removed, so you can run the block again if a line fails:</p>
+<pre><code class="language-bash">cp neburyx.yaml.before config/neburyx.yaml \
+  &amp;&amp; ( umask 077; T=; touch source.env &amp;&amp; T=$(mktemp ./.env.XXXXXX) \
+    &amp;&amp; { awk '!/^(DEMO_NEO4J_|NEBURYX_ASK_|NEBURYX_SUMMARY_TOKEN_KEY_FILE=)/' source.env &gt; &quot;$T&quot; &amp;&amp; mv &quot;$T&quot; source.env; } \
+    || { [ -z &quot;$T&quot; ] || rm -f &quot;$T&quot;; false; } ) \
+  &amp;&amp; docker compose up --wait --force-recreate api \
+  &amp;&amp; docker rm -fv &quot;$GRAPH&quot; \
+  &amp;&amp; rm -f demo-data.cypher neburyx.yaml.before
+</code></pre>
+<p>If the <code>cp</code> line says that <code>neburyx.yaml.before</code> does not exist, step 4 never replaced the mapping, so there is nothing to put back: remove only the throwaway Neo4j and the script, with <code>docker rm -fv "$GRAPH" &amp;&amp; rm -f demo-data.cypher</code>. If step 4 replaced the mapping and the copy is gone, put your mapping back by hand (the sample is the third block of <a href="../compose-template/#3-configneburyxyaml">the page of copies</a>). <strong>You should see</strong> the command return to your prompt; <code>curl http://127.0.0.1:8080/v1/sources</code> then answers with an empty list of items. Your saved investigations stay in Neburyx's database; they belong to a source that no longer exists.</p>
+<h2 id="a-bigger-demo">A bigger demo<a class="headerlink" href="#a-bigger-demo" title="Permanent link">&para;</a></h2>
+<p><a href="../demo-stack/">The demo stack</a> starts Neburyx and two larger synthetic graphs together. It needs a clone of the repository.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../install/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Install Neburyx">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Install Neburyx
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../compose-template/" class="md-footer__link md-footer__link--next" aria-label="Next: Install without cloning, the files to copy">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Install without cloning, the files to copy
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 &middot; <a href="https://github.com/Neburyx/neburyx">Source on GitHub</a> &middot; <a href="https://github.com/Neburyx/neburyx/releases/latest">Latest release</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
