@@ -1,0 +1,1 @@
+import{t as e}from"./field.B6cJ7YQU.js";document.querySelectorAll(`[data-backdrop]`).forEach(t=>{let n=new IntersectionObserver(([r])=>{r.isIntersecting&&(n.disconnect(),e(t.parentElement,void 0,t.dataset.backdrop))},{rootMargin:`500px`});n.observe(t)});
