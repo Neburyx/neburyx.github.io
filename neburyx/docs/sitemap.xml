@@ -1,207 +1,207 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/ai-preview/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/ai-preview/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/aml-typologies/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/aml-typologies/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/api-conventions/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/api-conventions/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/architecture-checks/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/architecture-checks/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/audit-events/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/audit-events/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/cancellation/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/cancellation/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/circuit-breaker/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/circuit-breaker/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/coding-guidelines/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/coding-guidelines/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/compose-template/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/compose-template/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/concurrency/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/concurrency/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/configuration/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/configuration/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/contributing-docs/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/contributing-docs/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/demo-seed/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/demo-seed/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/demo-stack/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/demo-stack/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/evidence-packs/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/evidence-packs/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/external-lookup/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/external-lookup/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/filtered-expansion/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/filtered-expansion/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/fuzz-suite/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/fuzz-suite/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/identity/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/identity/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/install/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/install/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/kit-artifacts/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/kit-artifacts/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/layouts/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/layouts/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/mapping-guide/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/mapping-guide/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/pattern-definition/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/pattern-definition/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/query-timeout/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/query-timeout/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/run-locally/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/run-locally/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/source-rebind/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/source-rebind/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/source-state/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/source-state/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/technical-architecture/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/technical-architecture/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/try-with-demo-data/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/try-with-demo-data/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/unused-code/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/unused-code/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/using-neburyx/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/using-neburyx/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/watchlists/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/watchlists/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/benchmarks/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/benchmarks/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/benchmarks/ai-runtime/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/benchmarks/ai-runtime/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/benchmarks/audit-durable-read/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/benchmarks/audit-durable-read/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/benchmarks/ranked-read/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/benchmarks/ranked-read/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/benchmarks/supernode/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/benchmarks/supernode/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/ask-and-the-assistant/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/ask-and-the-assistant/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/evidence/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/evidence/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/expand-safely/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/expand-safely/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/find-a-starting-point/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/find-a-starting-point/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/find-connections/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/find-connections/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/first-run-and-tour/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/first-run-and-tour/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/help-and-shortcuts/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/help-and-shortcuts/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/questions-and-limits/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/questions-and-limits/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/read-the-canvas/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/read-the-canvas/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/guide/save-reopen-export/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/guide/save-reopen-export/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://neburyx.github.io/neburyx/docs/all-pages/</loc>
-         <lastmod>2026-12-24</lastmod>
+         <loc>https://neburyx.com/neburyx/docs/all-pages/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
 </urlset>

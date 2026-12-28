@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://neburyx.github.io/neburyx/docs/contributing-docs/">
+        <link rel="canonical" href="https://neburyx.com/neburyx/docs/contributing-docs/">
       
       
         <link rel="prev" href="../unused-code/">
@@ -1931,7 +1931,7 @@
 
 
 <h1 id="working-on-the-documentation">Working on the documentation<a class="headerlink" href="#working-on-the-documentation" title="Permanent link">&para;</a></h1>
-<p>The pages in <code>docs/</code> are also published as a website at <a href="https://neburyx.github.io/neburyx/docs/">https://neburyx.github.io/neburyx/docs/</a>. The pages are plain Markdown and read the same on GitHub and on the site. This page says how to preview the site and how it is deployed.</p>
+<p>The pages in <code>docs/</code> are also published as a website at <a href="https://neburyx.com/neburyx/docs/">https://neburyx.com/neburyx/docs/</a>. The pages are plain Markdown and read the same on GitHub and on the site. This page says how to preview the site and how it is deployed.</p>
 <h2 id="what-is-published">What is published<a class="headerlink" href="#what-is-published" title="Permanent link">&para;</a></h2>
 <p>The site holds the pages of <code>docs/</code> and nothing else: <code>docs/index.md</code> is the home page, the navigation is the <code>nav</code> list in <code>docs-site/mkdocs.yml</code>, and the user guide is the folder <code>docs/guide/</code>. A page you add must be listed in that <code>nav</code> (a page of <code>docs/guide/</code> is reached from the guide's index and need not be, but the guide's index must link to it). The build fails on a page that is not listed, or that no chain of links from the home page reaches, so a page is not left out by mistake.</p>
 <p>A link from a page to a file outside <code>docs/</code> (source, <code>deploy/</code>, <code>tools/</code>) keeps its relative form in the Markdown, which works on GitHub. On the site the build (<code>docs-site/hooks.py</code>) turns it into a link to that file on GitHub, at the <code>main</code> branch, and checks the anchor when the target is a Markdown file. A link to a file that git does not track (missing, ignored or not added yet) fails the build. The build also checks every link of the built pages, raw HTML links included, so a link written as raw HTML to a file outside <code>docs/</code> fails: write it as a Markdown link. A symbolic link in <code>docs/</code> is refused, so nothing outside <code>docs/</code> can reach the site. In Markdown text, write a literal placeholder such as <code>&lt;name&gt;</code> in backticks or as <code>&amp;lt;name&amp;gt;</code>; a bare one is read as an HTML tag, and the build fails on one that swallows the rest of the page.</p>
