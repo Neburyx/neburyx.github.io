@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -420,6 +420,17 @@
     <span class="md-ellipsis">
       
         Words used in this guide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-graph-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported graph databases
       
     </span>
   </a>
@@ -2211,6 +2222,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#supported-graph-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported graph databases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-you-need" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2507,7 +2529,7 @@
 
 
 <h1 id="install-neburyx-community">Install Neburyx Community<a class="headerlink" href="#install-neburyx-community" title="Permanent link">&para;</a></h1>
-<p>This guide puts Neburyx Community on your own machine with Docker Compose and connects it to your own Neo4j with a read-only login. It also covers what comes after: rotating a login, retention, upgrading and rolling back.</p>
+<p>This guide puts Neburyx Community on your own machine with Docker Compose and connects it to your own graph database with a read-only login. It also covers what comes after: rotating a login, retention, upgrading and rolling back.</p>
 <h2 id="which-path-do-i-take">Which path do I take?<a class="headerlink" href="#which-path-do-i-take" title="Permanent link">&para;</a></h2>
 <p>Pick one. You do not need to clone the repository for the first two.</p>
 <table>
@@ -2521,9 +2543,9 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>A. Install on my own Neo4j</strong> (the default), no clone</td>
-<td>An analyst or an administrator who has a Neo4j 5 server and a read-only login for it</td>
-<td>Docker, <code>curl</code> and <code>openssl</code>; a Neo4j 5 server; <strong>no clone</strong></td>
+<td><strong>A. Install on my own graph database</strong> (the default), no clone</td>
+<td>An analyst or an administrator who has a graph database that speaks Bolt and Cypher, such as Neo4j, and a read-only login for it</td>
+<td>Docker, <code>curl</code> and <code>openssl</code>; the graph database; <strong>no clone</strong></td>
 <td>A few minutes, most of it the download of the two images, which depends on your connection</td>
 </tr>
 <tr>
@@ -2542,24 +2564,27 @@
 </table>
 <ul>
 <li><strong>Path A:</strong> go on to <a href="#install-without-cloning-the-repository">Install without cloning the repository</a>. It is also the way to start path B.</li>
-<li><strong>Path B:</strong> do steps 1 to 4 of path A (they need no Neo4j), then follow <a href="../try-with-demo-data/">Try Neburyx on demo data</a>. A bigger demo that starts its own graphs needs a clone: <a href="../demo-stack/">the demo stack</a>.</li>
+<li><strong>Path B:</strong> do steps 1 to 4 of path A (they need no graph database), then follow <a href="../try-with-demo-data/">Try Neburyx on demo data</a>. A bigger demo that starts its own graphs needs a clone: <a href="../demo-stack/">the demo stack</a>.</li>
 <li><strong>Path C:</strong> go on to <a href="#build-from-source">Build from source</a>. The one command to get the files is <code>git clone https://github.com/Neburyx/neburyx neburyx</code>.</li>
 </ul>
 <h2 id="words-used-in-this-guide">Words used in this guide<a class="headerlink" href="#words-used-in-this-guide" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Source:</strong> one Neo4j database that Neburyx reads. It is named in the mapping.</li>
-<li><strong>Mapping:</strong> the file <code>neburyx.yaml</code> that says where your Neo4j is and what the labels and properties of your graph mean. It holds no password.</li>
-<li><strong>Gate:</strong> the one checkpoint that every read of your Neo4j goes through. It checks, limits and records the read, and it runs only built-in templates and the read-only queries you write in your own mapping folder.</li>
+<li><strong>Source:</strong> one graph database that Neburyx reads. It is named in the mapping.</li>
+<li><strong>Mapping:</strong> the file <code>neburyx.yaml</code> that says where your graph database is and what the labels and properties of your graph mean. It holds no password.</li>
+<li><strong>Gate:</strong> the one checkpoint that every read of your graph database goes through. It checks, limits and records the read, and it runs only built-in templates and the read-only queries you write in your own mapping folder.</li>
 <li><strong>Domain pack:</strong> a ready-made mapping for one kind of graph (for example banking fraud), kept in <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md"><code>domain-packs</code></a>. You can copy one and change it.</li>
 <li><strong>Investigation:</strong> one saved piece of work on one source: the entity you started from, what you loaded, your filters and your notes.</li>
 <li><strong>Compose folder:</strong> the folder that holds <code>compose.yaml</code>. It is <code>neburyx-install</code> on path A and <code>deploy/compose</code> of the clone on path C. <strong>Every command in this guide runs in the Compose folder</strong> unless its step names another folder.</li>
 </ul>
+<h2 id="supported-graph-databases">Supported graph databases<a class="headerlink" href="#supported-graph-databases" title="Permanent link">&para;</a></h2>
+<p>Neburyx supports graph databases that speak Bolt and Cypher. It connects over Bolt and reads with Cypher.</p>
+<p>Neo4j is one of them: use 5.26 LTS or a 2026 release. The examples in this guide, such as the statements that create a read-only login, are written for Neo4j. On another database, create the login the way that database's own documentation says.</p>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Docker Engine 28 or later with Docker Compose 2.24 or later. Check with <code>docker version</code> and <code>docker compose version</code>. With an older Engine, other machines on the same network segment can reach a port published on <code>127.0.0.1</code>. The settings files in this guide are optional files, which older Compose versions refuse.</li>
 <li><code>openssl</code>, to make random passwords. macOS and most Linux systems have it. On Windows, use WSL, or make the values by hand as <a href="../compose-template/">the copy-and-paste page</a> says.</li>
 <li>Path A: <code>curl</code> (the same systems have it). Without it, use <a href="../compose-template/">the copy-and-paste page</a>. Path C: <code>git</code>.</li>
-<li>A Neo4j 5 server and a login for it, for the step <a href="#connect-your-neo4j">Connect your Neo4j</a>. You can install and start Neburyx first with no source and add the source afterwards.</li>
+<li>A graph database that speaks Bolt and Cypher (<a href="#supported-graph-databases">supported graph databases</a>) and a login for it, for the step <a href="#connect-your-neo4j">Connect your Neo4j</a>. You can install and start Neburyx first with no source and add the source afterwards.</li>
 <li>Port 8080 free on this machine, or another port that you set as <code>NEBURYX_PORT</code>.</li>
 <li>A mapping file that describes your graph. <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">The domain packs</a> explain how to write one.</li>
 </ul>
@@ -2624,7 +2649,7 @@ EOF
 </code></pre>
 <p><strong>You should see</strong> <code>127.0.0.1:8080</code> (or your <code>NEBURYX_PORT</code>). Any other address, such as <code>0.0.0.0</code>, means the app is open to your network: run <code>docker compose down</code>, put the compose file back as shipped and start again.</p>
 <h2 id="connect-your-neo4j">Connect your Neo4j<a class="headerlink" href="#connect-your-neo4j" title="Permanent link">&para;</a></h2>
-<p>A source is one Neo4j database, named in the mapping file. Neburyx reads it and never writes to it. Everything in this section runs in the Compose folder. You can do it after the install above has started with no source, and the install stays up while you do it.</p>
+<p>A source is one graph database, named in the mapping file. Neburyx reads it and never writes to it. Everything in this section runs in the Compose folder. You can do it after the install above has started with no source, and the install stays up while you do it.</p>
 <h3 id="the-mapping-file">The mapping file<a class="headerlink" href="#the-mapping-file" title="Permanent link">&para;</a></h3>
 <p>Open <code>config/neburyx.yaml</code> in the Compose folder with a text editor and replace its <code>sources: []</code> line with the block below (change the names to yours), or keep your mapping in another folder and set <code>NEBURYX_CONFIG_DIR</code> in <code>.env</code> to that folder; the file in it must be called <code>neburyx.yaml</code>. The folder is mounted read-only. <a href="https://github.com/Neburyx/neburyx/blob/main/domain-packs/README.md">The domain packs</a> describe how to write the mapping. This is the smallest one that loads:</p>
 <pre><code class="language-yaml">sources:
@@ -2732,11 +2757,11 @@ GRANT ROLE neburyx_read_only TO neburyx_reader;
 <h2 id="rotate-a-sources-login">Rotate a source's login<a class="headerlink" href="#rotate-a-sources-login" title="Permanent link">&para;</a></h2>
 <p>Rotating the login of a source needs a restart of the <code>api</code> container, because it reads the login when it starts.</p>
 <ol>
-<li>On your Neo4j, create the new login with the same role as the old one (see <a href="#a-login-that-can-only-read">A login that can only read</a>).</li>
+<li>On your graph database, create the new login with the same role as the old one (see <a href="#a-login-that-can-only-read">A login that can only read</a>).</li>
 <li>Put the new values in <code>source.env</code>.</li>
 <li>Recreate the container: <code>docker compose up --wait --force-recreate api</code>.</li>
 <li>Check it: <code>docker compose run --rm --no-deps api test-source --name my-graph</code>. A wrong value shows as <code>Outcome: fail</code> with <code>Reason: The source refused the sign-in.</code></li>
-<li>Only then revoke the old login on your Neo4j.</li>
+<li>Only then revoke the old login on your graph database.</li>
 </ol>
 <p>The cursor key is kept, so a page that a person has open still loads its next page after the recreate.</p>
 <h2 id="if-a-source-is-pointed-at-another-database">If a source is pointed at another database<a class="headerlink" href="#if-a-source-is-pointed-at-another-database" title="Permanent link">&para;</a></h2>
@@ -2752,7 +2777,7 @@ GRANT ROLE neburyx_read_only TO neburyx_reader;
 </code></pre>
 <p>The defaults are 30 and 7 days, and each takes 1 to 365. A value that is out of range or of the wrong type stops the API at start and names the key. A change applies to what is deleted after the API restarts. See <a href="../configuration/">configuration.md</a>.</p>
 <h2 id="try-it-on-demo-data-path-b">Try it on demo data (path B)<a class="headerlink" href="#try-it-on-demo-data-path-b" title="Permanent link">&para;</a></h2>
-<p>You have installed Neburyx and have no Neo4j of your own to connect yet. <a href="../try-with-demo-data/">Try Neburyx on demo data</a> starts a throwaway Neo4j with one command, loads a few hundred synthetic nodes into it with one script, points the install you just made at it and walks you through an investigation. It needs no clone. It changes nothing in your own Neo4j, because it does not touch it.</p>
+<p>You have installed Neburyx and have no graph database of your own to connect yet. <a href="../try-with-demo-data/">Try Neburyx on demo data</a> starts a throwaway Neo4j with one command, loads a few hundred synthetic nodes into it with one script, points the install you just made at it and walks you through an investigation. It needs no clone. It changes nothing in your own graph database, because it does not touch it.</p>
 <p>Once an investigation opens, <a href="../guide/">the user guide</a> shows how to read it, task by task.</p>
 <h2 id="build-from-source">Build from source<a class="headerlink" href="#build-from-source" title="Permanent link">&para;</a></h2>
 <p>Path C. You clone the repository, build the image yourself and run it with the same compose file.</p>

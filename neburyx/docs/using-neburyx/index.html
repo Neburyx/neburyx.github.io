@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -2177,7 +2177,7 @@
 <h1 id="using-neburyx">Using Neburyx<a class="headerlink" href="#using-neburyx" title="Permanent link">&para;</a></h1>
 <p>What a person sees and can do in the app, and what each part needs from whoever runs it. To follow one investigation step by step on made-up data, use <a href="../try-with-demo-data/">Try Neburyx on demo data</a>. For a task-by-task walk through the app, with pictures, read <a href="../guide/">the user guide</a>. To set the app up, see <a href="../install/">Install</a>; to switch the AI features on, see <a href="../ai-preview/">Switch the AI features on</a>.</p>
 <p>This page is background. You do not need it to install or start the app. Read it when you want to know what a screen does.</p>
-<p><strong>Words used here.</strong> A <strong>source</strong> is one Neo4j database the operator named. The <strong>mapping</strong> is the file that tells Neburyx which labels, relationship types and properties of that database to show. The <strong>gate</strong> is the one checked path every read takes (it validates, authorizes, bounds, redacts and records the read). A <strong>domain pack</strong> is a ready-made mapping for one kind of data. An <strong>investigation</strong> is a saved view of one network around one entity, and it belongs to one source. The <strong>operator</strong> is whoever runs the install.</p>
+<p><strong>Words used here.</strong> A <strong>source</strong> is one graph database the operator named. The <strong>mapping</strong> is the file that tells Neburyx which labels, relationship types and properties of that database to show. The <strong>gate</strong> is the one checked path every read takes (it validates, authorizes, bounds, redacts and records the read). A <strong>domain pack</strong> is a ready-made mapping for one kind of data. An <strong>investigation</strong> is a saved view of one network around one entity, and it belongs to one source. The <strong>operator</strong> is whoever runs the install.</p>
 <p>The app reads one source at a time. Neburyx never writes to the source.</p>
 <h2 id="the-pages">The pages<a class="headerlink" href="#the-pages" title="Permanent link">&para;</a></h2>
 <p>The sidebar lists <strong>Home</strong>, <strong>Investigations</strong>, <strong>Assistant</strong>, <strong>Patterns</strong> and <strong>Sources</strong>. The <strong>Help</strong> menu holds <strong>Take the tour</strong>, <strong>Keyboard shortcuts</strong> and links to the documentation and the page that tries Neburyx on demo data. In a release image these links, and the first-run page's link to the install guide, open the documents of that release; a build from source opens <code>main</code>.</p>
@@ -2273,7 +2273,7 @@
 </table>
 <h2 id="what-neburyx-does-not-do">What Neburyx does not do<a class="headerlink" href="#what-neburyx-does-not-do" title="Permanent link">&para;</a></h2>
 <ul>
-<li>It does not write to your Neo4j. It reads with the login the operator gave it, and <code>test-source</code> reports whether that login could be shown to be read-only.</li>
+<li>It does not write to your graph database. It reads with the login the operator gave it, and <code>test-source</code> reports whether that login could be shown to be read-only.</li>
 <li>It does not run a query you type, and no model writes a query. Reads come from built-in templates and from read-only, parameterised queries in the <code>intents.json</code> of the operator's Ask folder; they run through one gate and values reach the database only as parameters.</li>
 <li>It does not combine sources: an investigation reads one source.</li>
 <li>It does not guess a number. Every count says whether it is exact, estimated, a lower bound or unknown.</li>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -2043,16 +2043,16 @@
 
 
 <h1 id="neburyx-user-guide">Neburyx user guide<a class="headerlink" href="#neburyx-user-guide" title="Permanent link">&para;</a></h1>
-<p>This guide is for the person who investigates: a fraud, special investigations unit (SIU) or risk analyst who has Neburyx running and a Neo4j to look at. It tells you what you can do and how, one task at a time, with pictures.</p>
+<p>This guide is for the person who investigates: a fraud, special investigations unit (SIU) or risk analyst who has Neburyx running and a graph database to look at. It tells you what you can do and how, one task at a time, with pictures.</p>
 <p>Every picture is taken from the real app on the made-up demo data that Neburyx ships. <strong>The data is synthetic.</strong> Every name, account, device and record in this guide is invented, so you can follow along without touching anything real. The counts, labels and limits you see are the app's real behaviour on that data.</p>
 <h2 id="what-neburyx-is">What Neburyx is<a class="headerlink" href="#what-neburyx-is" title="Permanent link">&para;</a></h2>
 <p>Neburyx is a workbench for looking at a graph. You start from one thing you already know, such as an account number, a device or a referral. Neburyx draws the small network around it, tells you how each link is known, and helps you decide where to look next. When you are done, you save what you found or export it.</p>
-<p>It runs on top of the Neo4j your organisation already has. It does not copy your graph and it does not replace it.</p>
+<p>It runs on top of the graph database your organisation already has. It does not copy your graph and it does not replace it.</p>
 <h2 id="what-neburyx-is-not-and-what-it-promises">What Neburyx is not, and what it promises<a class="headerlink" href="#what-neburyx-is-not-and-what-it-promises" title="Permanent link">&para;</a></h2>
 <p>A few promises hold on every screen. They are why you can trust what you see, and why some things work differently from other tools.</p>
 <ul>
-<li><strong>It only reads.</strong> Neburyx never writes to your Neo4j. The header of every investigation says <strong>read-only</strong>.</li>
-<li><strong>One investigation, one source.</strong> An investigation reads one Neo4j source. Neburyx never silently mixes two.</li>
+<li><strong>It only reads.</strong> Neburyx never writes to your graph database. The header of every investigation says <strong>read-only</strong>.</li>
+<li><strong>One investigation, one source.</strong> An investigation reads one source. Neburyx never silently mixes two.</li>
 <li><strong>Nothing is drawn until you choose it.</strong> A new investigation draws one item. You decide what to open next. Neburyx may read counts and previews so it can tell you what is left, but it never fetches a whole neighborhood: a busy item is loaded one page at a time.</li>
 <li><strong>Every number says how sure it is.</strong> A count is labelled <strong>exact</strong>, <strong>estimated</strong>, <strong>lower bound</strong> (at least this many) or <strong>unknown</strong>. Neburyx does not guess and show the guess as a fact.</li>
 <li><strong>Every link can be explained.</strong> You can ask why a relationship is there and see the source records behind it, or the rule that derived it, where the source holds them. When it holds none, the app says so.</li>
@@ -2061,12 +2061,12 @@
 </ul>
 <h2 id="the-words-used-here">The words used here<a class="headerlink" href="#the-words-used-here" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A <strong>source</strong> is one Neo4j database that your operator connected to Neburyx.</li>
+<li>A <strong>source</strong> is one graph database that your operator connected to Neburyx.</li>
 <li>An <strong>entity</strong> is one thing on the canvas: an account, a device, a payment. A <strong>relationship</strong> is a line between two entities.</li>
 <li>The <strong>canvas</strong> is the picture of the network. The <strong>inspector</strong> is the panel on the right that explains what you select.</li>
 <li>An <strong>investigation</strong> is your work on one source: what is on the canvas, your filters and your notes.</li>
 <li>A <strong>property</strong> is a field on an entity or a relationship, such as an account's status.</li>
-<li>The <strong>mapping</strong> is the file that tells Neburyx which kinds of entity, relationship and property of your Neo4j to show. The <strong>gate</strong> is the one checked path that every read of your Neo4j takes.</li>
+<li>The <strong>mapping</strong> is the file that tells Neburyx which kinds of entity, relationship and property of your graph database to show. The <strong>gate</strong> is the one checked path that every read of your graph database takes.</li>
 <li>The <strong>operator</strong> is the person who installed Neburyx and connected the source. Some things in this guide are settings only the operator can change, and the guide says so.</li>
 </ul>
 <h2 id="map-of-the-guide">Map of the guide<a class="headerlink" href="#map-of-the-guide" title="Permanent link">&para;</a></h2>

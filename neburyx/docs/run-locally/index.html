@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -2155,12 +2155,12 @@
 
 
 <h1 id="run-it-locally">Run it locally<a class="headerlink" href="#run-it-locally" title="Permanent link">&para;</a></h1>
-<p>One command runs the app on your machine in watch mode, against a Neo4j and a Postgres that you run yourself. It starts no container and never calls Docker.</p>
+<p>One command runs the app on your machine in watch mode, against a graph database and a Postgres that you run yourself. It starts no container and never calls Docker.</p>
 <p>For a trial that needs no setup of your own, use the demo environment instead: <a href="https://github.com/Neburyx/neburyx/blob/main/deploy/demo/README.md"><code>deploy/demo</code></a> brings up the product and two synthetic demo graphs.</p>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Node 24 (<code>.nvmrc</code>; with nvm, <code>nvm use</code>) and pnpm through Corepack (<code>corepack enable</code>).</li>
-<li>A Neo4j you can reach, a mapping file for it, and a login for it. Use a read-only login.</li>
+<li>A <a href="../install/#supported-graph-databases">supported graph database</a> you can reach, a mapping file for it, and a login for it. Use a read-only login.</li>
 <li>A Postgres 16 with the <code>pg_trgm</code> extension available, with the database and two logins set up as described below.</li>
 <li>Nothing listening on fixed ports: the tool chooses free ports for the API and the web app, unless <code>NEBURYX_DEV_WEB_PORT</code> <a href="#single-sign-on-against-the-test-provider">fixes the web app's</a>. Both listen on <code>127.0.0.1</code> only.</li>
 </ul>

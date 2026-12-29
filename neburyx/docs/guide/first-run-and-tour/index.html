@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -1914,7 +1914,7 @@
 
 <h1 id="first-run-and-the-tour">First run and the tour<a class="headerlink" href="#first-run-and-the-tour" title="Permanent link">&para;</a></h1>
 <p>This page walks you through the first minute: what the app shows when you open it, how to check that your source is healthy, and how to take the built-in tour.</p>
-<p>The examples use the demo data. If you have not loaded it yet, see <a href="../../try-with-demo-data/">Try Neburyx on demo data</a>. To install Neburyx and connect your own Neo4j, see <a href="../../install/">Install</a>.</p>
+<p>The examples use the demo data. If you have not loaded it yet, see <a href="../../try-with-demo-data/">Try Neburyx on demo data</a>. To install Neburyx and connect your own graph database, see <a href="../../install/">Install</a>.</p>
 <h2 id="open-the-app">Open the app<a class="headerlink" href="#open-the-app" title="Permanent link">&para;</a></h2>
 <p>Open Neburyx in your browser. A default install answers at <code>http://127.0.0.1:8080</code>. Your operator may have given you another address.</p>
 <p>On the very first visit, with the demo source connected, no source of your own and no investigations yet, you land on the first-run page of <strong>Home</strong>. (If a source of your own is connected, Home shows the dashboard described <a href="#home-once-you-have-started-work">below</a> instead.)</p>
@@ -1925,14 +1925,14 @@
 <li><strong>The search box</strong> is where you start. <a href="../find-a-starting-point/">The next page</a> covers it.</li>
 <li><strong>The words "No source of your own connected"</strong> appear because the demo source is marked as synthetic, and Neburyx does not count a synthetic source as your own. They go away once you connect a source of your own. Nothing is wrong.</li>
 </ul>
-<p>If the page instead says <strong>No source connected</strong>, Neburyx has no Neo4j to read yet. That is the operator's step: see <a href="../../install/#connect-your-neo4j">Connect your Neo4j</a>.</p>
+<p>If the page instead says <strong>No source connected</strong>, Neburyx has no graph database to read yet. That is the operator's step: see <a href="../../install/#connect-your-neo4j">Connect your Neo4j</a>.</p>
 <h2 id="check-that-the-source-is-healthy">Check that the source is healthy<a class="headerlink" href="#check-that-the-source-is-healthy" title="Permanent link">&para;</a></h2>
 <p>Choose <strong>Sources</strong> in the sidebar.</p>
 <p><img alt="The Sources page. The banking-demo source is shown as Connected and Read-only. A table lists the last test time, the Neo4j version, Read-only verified: Not verified, and the mapping summary: 6 entity types, 6 relationship types, 2 derived rules. Below is the mapping, shown as read-only YAML and labelled not a query." src="../../images/guide/sources-page.png" /></p>
 <p>The page lists each source Neburyx can read, with:</p>
 <ul>
 <li><strong>Connected</strong> or not, and <strong>Read-only</strong>. The second tag means Neburyx only reads. It is always shown.</li>
-<li><strong>Last test</strong>, the Neo4j version, and <strong>Test source</strong>, which checks the connection again.</li>
+<li><strong>Last test</strong>, the database version, and <strong>Test source</strong>, which checks the connection again.</li>
 <li><strong>Read-only verified</strong>. This one needs a closer look, and <a href="../evidence/#what-read-only-verified-and-not-verified-mean">Evidence</a> explains it. On the demo data it says <strong>Not verified</strong>, which is expected.</li>
 <li><strong>Mapping valid</strong>: how many kinds of entity and relationship Neburyx reads from this source, and how many rules derive extra links.</li>
 <li>A <strong>mapping example</strong>: the mapping is the file that tells Neburyx how to read your graph, and the page shows it for reference. It is not editable here and it is not a query. Your operator edits it as a file.</li>

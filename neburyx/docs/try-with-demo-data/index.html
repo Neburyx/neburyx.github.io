@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -2163,7 +2163,7 @@
 <li>Room for one more image: the Neo4j image is about 1 GB.</li>
 <li><strong>A fresh install with the standard settings.</strong> Use this page only on the install you made in steps 1 to 4 of path A and have not changed: no source of your own yet, no sign-in, no AI settings and no custom mapping folder. Step 4 replaces the mapping file <code>config/neburyx.yaml</code> (it keeps the sample as <code>neburyx.yaml.before</code>, and the clean-up puts it back). If your install holds anything of yours, do not use it for this page.</li>
 </ul>
-<p><strong>Words used here.</strong> A <strong>throwaway Neo4j</strong> is a database for trying only: it keeps nothing when you remove it. The <strong>script</strong> is a file of statements that <code>cypher-shell</code>, the Neo4j command line, runs to create the data. A <strong>pack</strong> is a ready-made mapping for one kind of graph; this page uses one of two, banking fraud or insurance claims. The <strong>mapping</strong> is the file that tells Neburyx what the labels and properties of the graph mean. A <strong>source</strong> is one Neo4j database that Neburyx reads. An <strong>investigation</strong> is one saved piece of work on one source. <a href="../install/#words-used-in-this-guide">The install guide</a> says more.</p>
+<p><strong>Words used here.</strong> A <strong>throwaway Neo4j</strong> is a database for trying only: it keeps nothing when you remove it. The <strong>script</strong> is a file of statements that <code>cypher-shell</code>, the Neo4j command line, runs to create the data. A <strong>pack</strong> is a ready-made mapping for one kind of graph; this page uses one of two, banking fraud or insurance claims. The <strong>mapping</strong> is the file that tells Neburyx what the labels and properties of the graph mean. A <strong>source</strong> is one graph database that Neburyx reads. An <strong>investigation</strong> is one saved piece of work on one source. <a href="../install/#words-used-in-this-guide">The install guide</a> says more.</p>
 <h2 id="step-1-choose-a-pack">Step 1. Choose a pack<a class="headerlink" href="#step-1-choose-a-pack" title="Permanent link">&para;</a></h2>
 <p><strong>Run in:</strong> the Compose folder, <code>neburyx-install</code>.</p>
 <p>For the banking pack (accounts, devices, addresses, payments), run:</p>
@@ -2254,7 +2254,7 @@ echo &quot;Neo4j ready: $READY&quot;
 <tbody>
 <tr>
 <td><code>docker run</code> fails with <code>Conflict. The container name ... is already in use</code></td>
-<td>The names are <code>demo-banking-graph</code> and <code>demo-insurance-graph</code>. If an earlier try of this page left the container, remove it with <code>docker rm -fv "$GRAPH"</code> and run step 2 again. If you did not start it from this page, do not remove it: it is someone else's. Stop here and use path A with your own Neo4j, or ask whoever owns it.</td>
+<td>The names are <code>demo-banking-graph</code> and <code>demo-insurance-graph</code>. If an earlier try of this page left the container, remove it with <code>docker rm -fv "$GRAPH"</code> and run step 2 again. If you did not start it from this page, do not remove it: it is someone else's. Stop here and use path A with your own graph database, or ask whoever owns it.</td>
 </tr>
 <tr>
 <td><code>curl</code> fails with <code>404</code> or <code>The requested URL returned error: 404</code></td>

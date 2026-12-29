@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -2256,7 +2256,7 @@
 <p>The demo stack is a Compose file that starts Neburyx <strong>and</strong> two synthetic demo graphs (148,500 nodes in the banking graph) in one go. It builds the loader of those graphs from a clone of the repository, so it needs <code>git</code> and takes longer to start than the other paths. It is for evaluating Neburyx at scale and for people who work on it.</p>
 <p><strong>If you only want to see Neburyx on data</strong>, use <a href="../try-with-demo-data/">Try Neburyx on demo data</a> instead: no clone, a few hundred nodes, and a throwaway Neo4j that the page starts for you.</p>
 <p><strong>Warning.</strong> The demo has no sign-in. It publishes the app on <code>127.0.0.1</code> only, so only this machine reaches it: do not change the published address. All the data is synthetic.</p>
-<p><strong>Words used here.</strong> A <em>source</em> is one Neo4j database that Neburyx reads. The <em>mapping</em> is the file that says where it is and what its labels and properties mean. The <em>gate</em> is the one checkpoint every read goes through. A <em>domain pack</em> is a ready-made mapping for one kind of graph. An <em>investigation</em> is one saved piece of work on one source.</p>
+<p><strong>Words used here.</strong> A <em>source</em> is one graph database that Neburyx reads. The <em>mapping</em> is the file that says where it is and what its labels and properties mean. The <em>gate</em> is the one checkpoint every read goes through. A <em>domain pack</em> is a ready-made mapping for one kind of graph. An <em>investigation</em> is one saved piece of work on one source.</p>
 <h2 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h2>
 <p>Run Neburyx on two synthetic demo graphs, on your own machine, with the demo compose file in
 <code>deploy/demo</code>. The data is synthetic: nothing in it is real. There are five steps: get the files, build

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -6017,13 +6017,13 @@
 <li><a href="#what-is-not-built">What is not built</a></li>
 </ul>
 <h2 id="scope-and-invariants">Scope and invariants<a class="headerlink" href="#scope-and-invariants" title="Permanent link">&para;</a></h2>
-<p>Neburyx is a graph investigation workbench that runs on top of an organization's existing Neo4j database. It turns a starting entity into a bounded, readable network, explains each link with its source evidence, and keeps what an analyst finds in saved investigations, exports and evidence packs. Everything in the repository, <code>ee/</code> included, is Apache-2.0 and ships in one image.</p>
+<p>Neburyx is a graph investigation workbench that runs on top of an organization's existing graph database, over Bolt and Cypher; Neo4j is one of the databases it supports. It turns a starting entity into a bounded, readable network, explains each link with its source evidence, and keeps what an analyst finds in saved investigations, exports and evidence packs. Everything in the repository, <code>ee/</code> included, is Apache-2.0 and ships in one image.</p>
 <p>Six invariants hold in every part of the code; the sections below say where each is enforced.</p>
 <ol>
 <li><strong>Neburyx never owns or mutates the customer graph.</strong> All source access is read-only. The one statement that writes is the opt-in write probe of <code>neburyx test-source --write-probe</code>, which creates one empty node in a transaction it always rolls back; no route, setting or screen reaches it.</li>
 <li><strong>One investigation, one source.</strong> There is no implicit federation: a reference that names another source is refused, and a saved investigation is bound to the source it was opened on.</li>
 <li><strong>Every source read goes through one gate</strong>: resolve context, validate, authorize, execute, normalize, redact, audit. Search, expansion, paths, patterns, Ask, the assistant, agent runs, exports and evidence packs all use it. An architecture check fails the build on a call to the driver from anywhere else (<a href="../architecture-checks/">architecture checks</a>).</li>
-<li><strong>No arbitrary query text reaches Neo4j.</strong> Statements come from built-in templates, or from parameterised, read-only queries in the operator's own mapping folder, which the gate runs bounded. Values travel only as parameters. A model maps a question to an intent and its inputs and never writes Cypher.</li>
+<li><strong>No arbitrary query text reaches the graph database.</strong> Statements come from built-in templates, or from parameterised, read-only queries in the operator's own mapping folder, which the gate runs bounded. Values travel only as parameters. A model maps a question to an intent and its inputs and never writes Cypher.</li>
 <li><strong>Never fetch a full neighborhood.</strong> Expansion and search are paged and bounded, supernodes are summarised by counts and facets first, and every count is labelled <code>exact</code>, <code>estimated</code>, <code>lowerBound</code> or <code>unknown</code>. A number is never invented.</li>
 <li><strong>Boring to operate.</strong> One image, config-driven, no customer-specific code. Domain words live in <code>domain-packs/</code>, never in code; a check fails the build if a pack's entity type, label, relationship type or property key appears as a string literal in <code>services/api</code>, <code>apps/web</code>, <code>packages/contracts</code>, <code>ee/ask</code>, <code>ee/audit</code>, <code>ee/auth</code> or <code>ee/evidence</code>.</li>
 </ol>
@@ -12901,7 +12901,7 @@ openssl pkey -in evidence-key.pem -pubout -out evidence-key.pub.pem
 <td>Compound nodes, grouping and edge styling are built in, and the renderer stays replaceable</td>
 </tr>
 <tr>
-<td><strong>Neo4j only</strong>, behind one narrow read seam (<code>ReadExecutor</code>), with the product's operations as templates rather than a query language</td>
+<td><strong>Graph databases that speak Bolt and Cypher</strong>, Neo4j among them, behind one narrow read seam (<code>ReadExecutor</code>), with the product's operations as templates rather than a query language</td>
 <td>No premature multi-engine work; unsupported operations are refused, not faked</td>
 </tr>
 <tr>
@@ -12938,7 +12938,7 @@ openssl pkey -in evidence-key.pem -pubout -out evidence-key.pub.pem
 </tr>
 <tr>
 <td><strong>Single tenant</strong></td>
-<td>The product runs next to the customer's Neo4j; no tenancy isolation to build or test</td>
+<td>The product runs next to the customer's graph database; no tenancy isolation to build or test</td>
 </tr>
 <tr>
 <td><strong>Two identity modes, one per deployment</strong>: single sign-on (OpenID Connect) or user-based local accounts with a mandatory authenticator code</td>

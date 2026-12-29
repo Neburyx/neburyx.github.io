@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -2021,13 +2021,13 @@
 
 
 <h1 id="install-without-cloning-the-files-to-copy">Install without cloning: the files to copy<a class="headerlink" href="#install-without-cloning-the-files-to-copy" title="Permanent link">&para;</a></h1>
-<p>This page holds every file the Community install needs, in full, for a reader who prefers to copy and paste instead of downloading. It is the same install as <a href="../install/#install-without-cloning-the-repository">Install on your own Neo4j</a>; read that page first for what you need and what to expect. Use this page when <code>curl</code> is not available (for example on Windows without WSL) or when you want to read each file before you save it.</p>
-<p><strong>Words used here.</strong> A <em>mapping</em> is the file that tells Neburyx how your graph is laid out and where your Neo4j is. A <em>source</em> is one Neo4j database named in the mapping.</p>
+<p>This page holds every file the Community install needs, in full, for a reader who prefers to copy and paste instead of downloading. It is the same install as <a href="../install/#install-without-cloning-the-repository">Install on your own graph database</a>; read that page first for what you need and what to expect. Use this page when <code>curl</code> is not available (for example on Windows without WSL) or when you want to read each file before you save it.</p>
+<p><strong>Words used here.</strong> A <em>mapping</em> is the file that tells Neburyx how your graph is laid out and where your graph database is. A <em>source</em> is one graph database named in the mapping.</p>
 <p><strong>What to do.</strong></p>
 <ol>
 <li>Make a folder anywhere, for example <code>neburyx-install</code> in your home folder. This page calls it the Compose folder.</li>
 <li>Save each of the first three blocks below in it, under the name in its heading, in the sub-folder the heading names. Use a plain-text editor, not a word processor.</li>
-<li>Write the settings file by <strong>one</strong> of two routes. Either follow <a href="../install/#step-2-write-the-settings-file">Install on your own Neo4j</a> from step 2 on, which writes <code>.env</code> with random passwords for you (this needs <code>openssl</code>); or, without <code>openssl</code>'s help, save the fourth block as <code>.env</code> and replace each value that says <code>REPLACE</code> as that block says, then start with <code>docker compose up --wait</code> and check as <a href="../install/#step-4-check-that-it-is-ready">step 4</a> says. Do not do both: the command of step 2 leaves an existing <code>.env</code> alone.</li>
+<li>Write the settings file by <strong>one</strong> of two routes. Either follow <a href="../install/#step-2-write-the-settings-file">Install on your own graph database</a> from step 2 on, which writes <code>.env</code> with random passwords for you (this needs <code>openssl</code>); or, without <code>openssl</code>'s help, save the fourth block as <code>.env</code> and replace each value that says <code>REPLACE</code> as that block says, then start with <code>docker compose up --wait</code> and check as <a href="../install/#step-4-check-that-it-is-ready">step 4</a> says. Do not do both: the command of step 2 leaves an existing <code>.env</code> alone.</li>
 </ol>
 <p>The blocks are checked against the files of the repository by a test, so they are the files of the release that <a href="../install/#install-without-cloning-the-repository">Install</a> names.</p>
 <h2 id="1-composeyaml">1. <code>compose.yaml</code><a class="headerlink" href="#1-composeyaml" title="Permanent link">&para;</a></h2>
@@ -2209,7 +2209,7 @@ CREATE ROLE neburyx_app LOGIN PASSWORD :'app_password';
 CREATE DATABASE neburyx OWNER neburyx_migrate;
 </code></pre>
 <h2 id="3-configneburyxyaml">3. <code>config/neburyx.yaml</code><a class="headerlink" href="#3-configneburyxyaml" title="Permanent link">&para;</a></h2>
-<p>Save as <code>neburyx.yaml</code> in a sub-folder called <code>config</code> of the Compose folder. The block is the sample file <code>neburyx.example.yaml</code>. <strong>Change nothing to start</strong>: with no source the app starts and lists none. To connect your own Neo4j, replace <code>sources: []</code> as <a href="../install/#the-mapping-file">Install</a> says.</p>
+<p>Save as <code>neburyx.yaml</code> in a sub-folder called <code>config</code> of the Compose folder. The block is the sample file <code>neburyx.example.yaml</code>. <strong>Change nothing to start</strong>: with no source the app starts and lists none. To connect your own graph database, replace <code>sources: []</code> as <a href="../install/#the-mapping-file">Install</a> says.</p>
 <pre><code class="language-yaml"># The mapping file of the Community install. Copy this file to neburyx.yaml in this folder and add your sources.
 # With no sources the API starts and lists none. See docs/install.md.
 sources: []

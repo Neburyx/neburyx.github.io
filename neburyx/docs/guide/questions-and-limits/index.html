@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -1905,7 +1905,7 @@
 <h2 id="what-neburyx-does-not-do">What Neburyx does not do<a class="headerlink" href="#what-neburyx-does-not-do" title="Permanent link">&para;</a></h2>
 <p>Knowing the limits helps you trust the rest.</p>
 <ul>
-<li><strong>It does not write to your Neo4j.</strong> It only reads, with the login the operator gave it. The header of an investigation says <strong>read-only</strong>, always.</li>
+<li><strong>It does not write to your graph database.</strong> It only reads, with the login the operator gave it. The header of an investigation says <strong>read-only</strong>, always.</li>
 <li><strong>It does not run a query you type.</strong> There is no query box. Reads come from built-in templates and from approved, read-only, parameterised queries that the operator keeps in the mapping folder. No model writes a query either.</li>
 <li><strong>It does not combine sources.</strong> One investigation reads one source. If you have two sources, you have two investigations.</li>
 <li><strong>It does not guess a number.</strong> Every count says whether it is exact, estimated, a lower bound or unknown. If you see <code>≥</code>, the number is a floor, not the total.</li>
@@ -1960,7 +1960,7 @@
 </tr>
 <tr>
 <td>A reopened investigation looks different from when you saved it</td>
-<td>A saved view stores the view, not the data. Reopening reads the graph again, so your Neo4j may have changed.</td>
+<td>A saved view stores the view, not the data. Reopening reads the graph again, so your graph database may have changed.</td>
 </tr>
 <tr>
 <td>Buttons such as <strong>Views</strong>, <strong>Export</strong> or <strong>Save</strong> are out of sight</td>
@@ -1973,7 +1973,7 @@
 </tbody>
 </table>
 <h2 id="a-few-questions">A few questions<a class="headerlink" href="#a-few-questions" title="Permanent link">&para;</a></h2>
-<p><strong>Can I break my data by clicking around?</strong> No. Nothing in the app changes your Neo4j. <strong>Hide</strong>, <strong>Collapse</strong> and <strong>Delete</strong> act on your view and your investigations, not on your graph.</p>
+<p><strong>Can I break my data by clicking around?</strong> No. Nothing in the app changes your graph database. <strong>Hide</strong>, <strong>Collapse</strong> and <strong>Delete</strong> act on your view and your investigations, not on your graph.</p>
 <p><strong>Why did my investigation appear in the list when I did not save it?</strong> Every investigation you open is listed and autosaved as a draft, and marked <strong>Unsaved</strong> in its header until you save it (and again after a later change). See <a href="../save-reopen-export/#your-draft-saves-itself">Save, reopen and export</a>. See <a href="../save-reopen-export/">Save, reopen and export</a>.</p>
 <p><strong>Can I type a person's name into the notes?</strong> Please do not. The save dialog warns: "Don't type customer names; others may see this text." Use identifiers and referral references.</p>
 <p><strong>What is the "Look up outside…" item?</strong> Where the operator has named a destination, it shows exactly what would be sent and where, and sends nothing until you confirm. Without a destination it says <strong>Not set up</strong>. See <a href="../../external-lookup/">External lookup</a>.</p>

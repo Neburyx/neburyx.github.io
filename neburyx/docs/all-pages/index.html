@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of an existing Neo4j database.">
+        <meta name="description" content="Documentation of Neburyx, a graph investigation workbench that runs on top of the graph database you already have.">
       
       
       
@@ -1868,7 +1868,7 @@
 <ul>
 <li><a href="../guide/">guide/index.md</a>: the user guide for an analyst: first run and tour, finding a starting point, reading the canvas, expanding safely, evidence, finding connections, saving and exporting, the optional AI features, with pictures from the synthetic demo data.</li>
 <li><a href="../using-neburyx/">using-neburyx.md</a>: what a person sees and can do in the app: search, an investigation, expanding, filters and grouping, the table, compare, paths, saved views, patterns, exports, the tour, Ask, the summary, the assistant, the agent and evidence packs, with the setting each needs and what the app does not do.</li>
-<li><a href="../install/">install.md</a>: choose a path (install on your own Neo4j without cloning, demo data, build from source), then install Community with Docker Compose on your own machine, keep it loopback-only, connect your Neo4j with a read-only login, rotate a login, set retention, upgrade and roll back.</li>
+<li><a href="../install/">install.md</a>: choose a path (install on your own graph database without cloning, demo data, build from source), then install Community with Docker Compose on your own machine, keep it loopback-only, connect your graph database with a read-only login, rotate a login, set retention, upgrade and roll back.</li>
 <li><a href="../try-with-demo-data/">try-with-demo-data.md</a>: no data of your own yet: start a throwaway Neo4j, load a few hundred synthetic nodes with one script, point your install at it and walk through the data. <a href="../demo-seed/">demo-seed.md</a> holds the scripts and mappings in full to copy; <a href="../demo-stack/">demo-stack.md</a> is the bigger demo that needs a clone.</li>
 <li><a href="../compose-template/">compose-template.md</a>: the files of the install without cloning, in full, to copy and paste instead of downloading them: the compose file, the database script, the sample mapping and the settings file.</li>
 <li><a href="../identity/">identity.md</a>: turn on sign-in on a fresh install, user-based or single sign-on at your identity provider: the authenticator key, loopback or TLS at a reverse proxy, the first invite, joining and signing in, lockout, limits and sessions, the break-glass account and the known limits.</li>
@@ -1877,8 +1877,8 @@
 <li><a href="../technical-architecture/">technical-architecture.md</a>: how Neburyx is built: the gate, the schema mapping, the templates, the API, security, deployment and testing, with the decisions behind them.</li>
 <li><a href="../kit-artifacts/">kit-artifacts.md</a>: where the vendored Neburyx Kit libraries come from, the checksum and licence checks (<code>pnpm check:kit-artifacts</code>, <code>pnpm check:kit-licences</code>) and how to move to a new version.</li>
 <li><a href="../unused-code/">unused-code.md</a>: find unused files, exports, types and dependencies with knip, and how to add an entry or an ignore.</li>
-<li><a href="../run-locally/">run-locally.md</a>: run the whole app on your machine with one command, against your own Neo4j and Postgres.</li>
-<li><a href="../mapping-guide/">mapping-guide.md</a>: write a mapping for your own Neo4j: every key, how to check it with <code>test-source</code>, what each check means, a worked example on the demo graph and what happens to saved investigations when a mapping changes.</li>
+<li><a href="../run-locally/">run-locally.md</a>: run the whole app on your machine with one command, against your own graph database and Postgres.</li>
+<li><a href="../mapping-guide/">mapping-guide.md</a>: write a mapping for your own graph database: every key, how to check it with <code>test-source</code>, what each check means, a worked example on the demo graph and what happens to saved investigations when a mapping changes.</li>
 <li><a href="../coding-guidelines/">coding-guidelines.md</a>: how code is written here (TypeScript rules, comments, tests, API and web client).</li>
 <li><a href="../architecture-checks/">architecture-checks.md</a>: the checks that fail the build (nothing outside the gate reaches the adapter; no domain words in code) and what they cannot see.</li>
 <li><a href="../external-lookup/">external-lookup.md</a>: the operator's lookup destinations file, the address policy, the limits and the request format a destination receives.</li>
